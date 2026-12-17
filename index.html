@@ -2610,9 +2610,12 @@ const iceCry=new THREE.InstancedMesh(icicleGeo,iceSolidM,ICE_CMAX);iceCry.count=
 const _iq35=new THREE.Object3D();var iceCI=0;
 function iceCrystals(x,y,z,n,s){for(let i=0;i<n;i++){const a=rnd()*6.28,r=rnd()*0.5*s;_iq35.position.set(x+Math.cos(a)*r,y+0.4*s,z+Math.sin(a)*r);_iq35.scale.set(s*(0.6+rnd()*0.6),s*(0.8+rnd()*1.2),s*(0.6+rnd()*0.6));_iq35.rotation.set((rnd()-0.5)*0.8,rnd()*6,(rnd()-0.5)*0.8);_iq35.updateMatrix();
  iceCry.setMatrixAt(iceCI%ICE_CMAX,_iq35.matrix);iceCI++}iceCry.count=Math.min(ICE_CMAX,iceCI);iceCry.instanceMatrix.needsUpdate=true}
-function iceTile(x,top,z){if(iceTiles.count>=ICE_TMAX)return false;const k=iceTiles.count;_iq35.position.set(x,top-0.25-0.004*(k%9),z);_iq35.rotation.set(0,0,0);_iq35.scale.set(1+0.003*(k%5),1,1+0.003*(k%7));_iq35.updateMatrix();
- iceTiles.setMatrixAt(k,_iq35.matrix);iceTiles.count=k+1;iceTiles.instanceMatrix.needsUpdate=true;solid(new THREE.Object3D(),x,top,z,2.2,0.5,2.2,'ice');return true}
-function iceReset(){iceTiles.count=0;iceCry.count=0;iceCI=0;iceTiles.instanceMatrix.needsUpdate=true;iceCry.instanceMatrix.needsUpdate=true}
+var iceTI=0;const iceTS=[];
+function iceTile(x,top,z){const k=iceTI%ICE_TMAX;iceTI++;
+ const old=iceTS[k];if(old){old.active=false;const j=solids.indexOf(old);if(j>=0)solids.splice(j,1);if(state==='play')for(let i=0;i<3;i++)spawn(old.cx+(rnd()-0.5)*2,old.cy+0.3,old.cz+(rnd()-0.5)*2,0,1.5,0,0.5,0.4,0.05,5)}
+ _iq35.position.set(x,top-0.25-0.004*(k%9),z);_iq35.rotation.set(0,0,0);_iq35.scale.set(1+0.003*(k%5),1,1+0.003*(k%7));_iq35.updateMatrix();
+ iceTiles.setMatrixAt(k,_iq35.matrix);iceTiles.count=Math.min(ICE_TMAX,iceTI);iceTiles.instanceMatrix.needsUpdate=true;iceTS[k]=solid(new THREE.Object3D(),x,top,z,2.2,0.5,2.2,'ice');return true}
+function iceReset(){iceTiles.count=0;iceCry.count=0;iceCI=0;iceTI=0;iceTS.length=0;iceTiles.instanceMatrix.needsUpdate=true;iceCry.instanceMatrix.needsUpdate=true}
 // 長押しを離す：地上なら平らな道、ジャンプの上りなら上り階段、落ちながらなら下り階段
 function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.5;const [fx,fz]=aimFace(16,0.6);
  const slope=P.vel.y>1.5?0.34:P.vel.y<-2.5?-0.34:0;
