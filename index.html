@@ -2878,7 +2878,7 @@ function clearFX34(){if(!window.FX34)return;for(const D of FX34.drag)lvl.remove(
 // 難易度：近くのザコがプレイヤーに寄ってくる
 const HARD_K=['beetle','spiky','hinoko','tsurara','biri','tsumuji','bat','yugami','mamoribi'];
 function stepHard(dt){if(state!=='play')return;for(const e of enemies){if(!e.alive||e.free||!HARD_K.includes(e.kind))continue;
- const dx=P.pos.x-e.base.x,dz=P.pos.z-e.base.z,d=Math.hypot(dx,dz);if(d>10||d<1.2||Math.abs(P.pos.y-e.base.y)>(e.fly?4:2.2))continue;
+ const dx=P.pos.x-e.base.x,dz=P.pos.z-e.base.z,d=Math.hypot(dx,dz);if(d>10||d<0.4||Math.abs(P.pos.y-e.base.y)>(e.fly?4:2.2))continue;
  const sp=(e.fly?2.6:2.2)*dt;let nx=e.base.x+dx/d*sp,nz=e.base.z+dz/d*sp;
  if(Math.hypot(nx-e.home.x,nz-e.home.z)>10)continue;
  if(!e.fly){let g=false;for(const s of solids)if(s.active&&s.kind==='ground'&&nx>s.min.x+0.4&&nx<s.max.x-0.4&&nz>s.min.z+0.4&&nz<s.max.z-0.4&&Math.abs(s.max.y-e.base.y)<0.1){g=true;break}if(!g)continue}
