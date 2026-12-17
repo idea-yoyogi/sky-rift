@@ -139,7 +139,10 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  #tb button{width:62px;height:62px}
  #tAtk,#tJump{width:78px!important;height:78px!important}
  #tAtk{background:linear-gradient(#ff8a5a,#c8203a)!important;border:0!important;color:#fff!important}
- #power{transform:scale(.7);transform-origin:top left;top:max(52px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+ #power{transform:scale(.62);transform-origin:top left;top:max(48px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));min-width:0;width:230px;padding:4px 10px 6px 8px;gap:3px;background:linear-gradient(90deg,#0a0c18a0,#0a0c1800);border-left-width:3px}
+ #power small,#spready{display:none}
+ #power b{font-size:18px}
+ #sa span{max-width:9em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 }
 #rot{display:none!important}
 @media (pointer:coarse) and (orientation:portrait){
