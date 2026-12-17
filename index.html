@@ -3606,7 +3606,7 @@ function loop(){
   if(LOOK&&state==='play'){const R=Math.hypot(oy,oz)*camZoom,hc=Math.cos(camPitch)*R,fx=Math.sin(camYaw),fz=Math.cos(camYaw);
    camPos.set(P.pos.x-fx*hc,tyy+1+Math.sin(camPitch)*R,P.pos.z-fz*hc);camLook.set(P.pos.x,tyy+1.2,P.pos.z)}
  }
- cam.position.set(camPos.x+(rnd()-0.5)*shake*0.5,camPos.y+(rnd()-0.5)*shake*0.5,camPos.z);
+ cam.position.copy(camPos);
  cam.lookAt(camLook);
  fovKick=Math.max(0,fovKick-rdt*2.2);
  const spk=state!=='play'?0:Math.max(P.dashT>0?1:0,P.slideT>0?0.55:0,P.pound===2?0.8:0,clamp((Math.hypot(P.vel.x,P.vel.z)-8.5)/5,0,1)*0.7,fovKick);
