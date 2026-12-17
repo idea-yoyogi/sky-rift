@@ -186,7 +186,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <span><b>移動</b>：WASD・矢印キー（スマホは左のスティック）</span>
  <span><b>ジャンプ</b>：スペース。空中でもう一度押すと翼で空中ジャンプ、長押しで滑空</span>
  <span><b>こうげき</b>：J・F。竜ごとに技が変わる（長押しで別の技）</span>
- <span><b>特技</b>：Q・U。キャラごとの特殊アクション（ホムラ：昇竜／竜爪・炎牙砕、シナト：疾風突進、ヨミ：時空手裏剣、ヒョウガ：氷柱の波、カゲロウ：連続瞬殺、ソラ：光の雨）</span>
+ <span><b>特技</b>：Q・U。キャラごとの特殊アクション（ホムラ：昇竜／竜爪・炎牙砕、シナト：風分身、ヨミ：時空手裏剣、ヒョウガ：氷柱の波、カゲロウ：雷渡り、ソラ：光の雨）</span>
  <span><b>近接</b>：H。剣・爪の3連撃（3段目はキャラ別の大技、空中3段目は叩きつけ）。敵の弾を打ち返せる</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
@@ -221,22 +221,22 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('skyrift')||'{}'))}catch(e)
 const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){}};
 let MAXH=5,PUFFS=5;
 const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice',biri:'spark',tsumuji:'wind',yugami:'warp',mamoribi:'soul',rock:'none'};
-const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',shadow:'シャドウ',kage:'影分身',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
+const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',shadow:'シャドウ',kage:'雷竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
 const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 冷気／長押しで凍える息',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
- wind:'J 長押しでためて、はなすと風刃しゅりけん',warp:'J で時空ねじれ／長押しですり抜け',soul:'J で竜霊のツメ／長押しで霊槍',
- aura:'J で炎竜王の爪／長押しで突進',shadow:'J 瞬影斬／長押しで影爆',kage:'分身も一緒に斬る　分身は自動で攻撃',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
+ wind:'J 旋風玉で突進／長押しでためて風刃しゅりけん',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと黒雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
+ aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
  {name:'ホムラ',title:'炎竜爪の獅子',main:'fire',sp:'aura',spName:'炎竜王',spDur:12,spd:8,jump:12,puffs:4,hp:5,skill:'炎竜爪／ためて火拳砲',
   col:{skin:'#b8261a',belly:'#2a1416',wing:'#ff5a1a',horn:'#ffd27a',eye:'#ff9a2a'},cs:11,desc:'格闘型。炎の竜の爪で敵をつかんで爆砕し、ためると巨大な炎の拳を撃ち出す。必殺技で炎竜王の衣をまとい、巨大な竜の爪で暴れる'},
- {name:'シナト',title:'嵐の隼',main:'wind',sp:'sage',spName:'星導',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'突風／ためて風刃しゅりけん（敵へ曲がる）',
-  col:{skin:'#1a3f8a',belly:'#dceaff',wing:'#4aa8ff',horn:'#eaf4ff',eye:'#6ac0ff'},cs:8,desc:'スピード型。足が速く空中ジャンプが多い。必殺技で空を自在に飛び、追尾する星を放つ'},
- {name:'ヨミ',title:'時空竜',main:'warp',sp:'soul',spName:'竜霊顕現',spDur:7,spd:7.8,jump:11.8,puffs:4,hp:5,skill:'時空ねじれ／長押しですり抜け',
-  col:{skin:'#0b0b0f',belly:'#16161a',wing:'#3a3a42',horn:'#d8c89a',eye:'#e8cf8a'},cs:9,rim:0.3,desc:'トリック型。渦で敵を消し、攻撃をすり抜ける。必殺技で巨大な竜霊をまとう'},
+ {name:'シナト',title:'嵐の隼',main:'wind',sp:'sage',spName:'星導',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'旋風玉／ためて風刃しゅりけん（敵へ曲がる）',
+  col:{skin:'#1a3f8a',belly:'#dceaff',wing:'#4aa8ff',horn:'#eaf4ff',eye:'#6ac0ff'},cs:8,desc:'スピード型。手に風の玉を作って突っ込む旋風玉と、敵へ曲がる風刃しゅりけん。特技で風の分身を呼ぶ。足が速く空中ジャンプが多い。必殺技で空を自在に飛び、追尾する星を放つ'},
+ {name:'ヨミ',title:'時空竜',main:'warp',sp:'soul',spName:'竜霊顕現',spDur:7,spd:7.8,jump:11.8,puffs:4,hp:5,skill:'時空ねじれ／長押しですり抜け＋黒雷穿',
+  col:{skin:'#0b0b0f',belly:'#16161a',wing:'#3a3a42',horn:'#d8c89a',eye:'#e8cf8a'},cs:9,rim:0.3,desc:'トリック型。渦で敵を消し、攻撃をすり抜ける。すり抜け中に手へ雷をため、はなすと一直線に突き抜ける黒雷穿。必殺技で巨大な竜霊をまとう'},
  {name:'ヒョウガ',title:'氷雷の白熊',main:'ice',sp:'spark',spName:'雷氷結界',spDur:10,spd:7.4,jump:11.4,puffs:4,hp:6,skill:'冷気／長押しで凍える息',
   col:{skin:'#1d4c8a',belly:'#dcecff',wing:'#6ac8ff',horn:'#ffffff',eye:'#7ae0ff'},cs:5,desc:'パワー型。体力が多く、敵を凍らせて足場にできる。必殺技で雷の結界をまとって突撃'},
- {name:'カゲロウ',title:'影狼の忍',main:'shadow',sp:'kage',spName:'影分身',spDur:12,spd:8.8,jump:12.2,puffs:5,hp:4,skill:'瞬影斬／長押しで影爆',cs:13,
-  col:{skin:'#17141d',belly:'#2a1a24',wing:'#c01e3c',horn:'#e6e6f0',eye:'#ff2a4a'},desc:'テクニック型。一瞬で敵を斬り抜け、残像を残す。長押しで爆発する分身を置く。必殺技で影の分身3体と共に戦う'},
+ {name:'カゲロウ',title:'雷狼の剣士',main:'shadow',sp:'kage',spName:'雷竜',spDur:12,spd:8.8,jump:12.2,puffs:5,hp:4,skill:'雷閃／ためて雷神一閃',cs:13,
+  col:{skin:'#e8b830',belly:'#fff2c8',wing:'#ff9a1a',horn:'#ffffff',eye:'#ffd84a'},desc:'居合の雷剣士。稲妻のように一瞬で敵を斬り抜ける。ためて放つ雷神一閃は、斬った後に落雷が走る。必殺技で雷の竜を放ち、雷の残像と共に戦う'},
  {name:'ソラ',title:'天光の兎',main:'light',sp:'tenkou',spName:'天光',spDur:10,spd:8.2,jump:12.4,puffs:5,hp:5,skill:'光の矢／長押しで極太レーザー',cs:12,
   col:{skin:'#efe8d6',belly:'#ffd56a',wing:'#ffe89a',horn:'#ffcf3a',eye:'#ffe27a'},desc:'射撃型。追尾する光の矢を連射し、長押しで敵を貫く極太レーザー。必殺技で天から光の柱を降らせる'}
 ];
@@ -375,7 +375,7 @@ const COLS=[
  [lin('#fff2a0'),lin('#ff8a1a'),lin('#c02a0a')],[lin('#ffffff'),lin('#f0ece4'),lin('#d8d0c4')],[lin('#ffffff'),lin('#ffe25a'),lin('#ffb01a')],
  [lin('#e0b070'),lin('#b07a40'),lin('#7a5028')],[lin('#ff7aa0'),lin('#7ad0ff'),lin('#ffe25a')],[lin('#ffffff'),lin('#aee8ff'),lin('#5ab8f0')],
  [lin('#ffffff'),lin('#fff26a'),lin('#ffc81a')],[lin('#ffffff'),lin('#e8f6ff'),lin('#c8e4f8')],
- [lin('#ffffff'),lin('#a8d4ff'),lin('#2a62f0')],[lin('#e8e0cc'),lin('#8a7a58'),lin('#000000')],[lin('#ffffff'),lin('#9ad0ff'),lin('#3a5ad8')],[lin('#fff6c0'),lin('#ffb030'),lin('#ff5a00')],[lin('#ffffff'),lin('#fff0a0'),lin('#d0b040')],[lin('#ffffff'),lin('#ff3a5a'),lin('#2a0010')]
+ [lin('#ffffff'),lin('#a8d4ff'),lin('#2a62f0')],[lin('#e8e0cc'),lin('#8a7a58'),lin('#000000')],[lin('#ffffff'),lin('#9ad0ff'),lin('#3a5ad8')],[lin('#fff6c0'),lin('#ffb030'),lin('#ff5a00')],[lin('#ffffff'),lin('#fff0a0'),lin('#d0b040')],[lin('#ffffff'),lin('#ffe84a'),lin('#ff8a10')]
 ];
 function spawn(x,y,z,vx,vy,vz,max,s0,s1,cs,g=0){
  const i=ps.cur=(ps.cur+1)%PN;
@@ -501,7 +501,7 @@ function ghostFX(c,d=0.42){
 }
 // 影分身・影爆の体
 const kageDark=new THREE.MeshBasicMaterial({color:0x07040c,transparent:true,opacity:0.82});
-const kageRim=fresM('#ff2a4a',{a:0.9,k:1.8});
+const kageRim=fresM('#ffd84a',{a:0.9,k:1.8});
 function shadowBody(){const w=new THREE.Group(),a=cloneSk(body,true),b=cloneSk(body,true);a.traverse(o=>{if(o.isMesh)o.material=kageDark});b.traverse(o=>{if(o.isMesh)o.material=kageRim});b.scale.multiplyScalar(1.06);w.add(a,b);return w}
 // 炎・冷気・レーザーのメッシュ
 const coneGeo=new THREE.ConeGeometry(1,1,28,10,true);coneGeo.rotateX(-Math.PI/2);coneGeo.translate(0,0,0.5);
@@ -636,7 +636,7 @@ const stdArm=(g,s,mU,mF,mH)=>{mk(limb(0.062,0.052,0.3),mU,g);mk(limb(0.054,0.046
   if(state==='play'&&Math.hypot(P.vel.x,P.vel.z)>2&&rnd()<0.7)for(const n of noz){n.getWorldPosition(_tv);spawn(_tv.x,_tv.y,_tv.z,-P.vel.x*0.25+(rnd()-0.5),-1.5-rnd(),-P.vel.z*0.25+(rnd()-0.5),0.45,0.22,0.02,5)}})}
 
 // --- 4 カゲロウ：影狼の忍 ---
-{const R=rig(4),fu=hmS('#1d1a24'),f2=hmA('#4a4452'),cl=hmA('#221822'),rd=hmA('#b0001c',Object.assign({emissive:lin('#5a0010')},DS)),mt=hmA('#e6e6f0',{metalness:0.85,roughness:0.2}),ey=hmG('#ff2a4a',3),dk=hmA('#0a080c');
+{const R=rig(4),fu=hmS('#1d1a24'),f2=hmA('#4a4452'),cl=hmA('#221822'),rd=hmA('#b0001c',Object.assign({emissive:lin('#5a0010')},DS)),mt=hmA('#e6e6f0',{metalness:0.85,roughness:0.2}),ey=hmG('#ffd84a',3),dk=hmA('#0a080c');
  const b=R.b;mk(Cy(0.19,0.14,0.36,9),cl,b,0,1.1,0,0,0,0,1,1,0.8);mk(Cn(0.09,0.2,6),f2,b,0,1.2,0.1,Math.PI+0.2,0,0,1,1,0.4);mk(Bx(0.05,0.44,0.02),dk,b,0,1.1,0.14,0,0,0.75);
  mk(Cy(0.15,0.14,0.1,8),rd,b,0,0.9,0);mk(Cy(0.145,0.13,0.14,8),cl,b,0,0.8,0);for(const x of [-0.08,0.08])mk(Bx(0.13,0.22,0.03),cl,b,x,0.68,0.1,0.1);
  mk(Cy(0.06,0.07,0.1,7),fu,b,0,1.33,0);
@@ -792,7 +792,7 @@ const MX=[
    const cr=mk(new THREE.OctahedronGeometry(0.08,0),hmG('#f4ecd4',2.2),tg,0,-0.36,-1.0,0,0,0,1,1,1.8);an.f.push(o=>cr.rotation.z=o*3)}},
  null,
  // 4 カゲロウ：影狼の忍（狼耳・黒鉄の忍面・片目の残光・ロングマフラー・小太刀とクナイ・逆手の紅蓮の影刃・房尾）
- (H,mg,an)=>{const dk=hmA('#050307'),ey=hmG('#ff2a4a',3),fr=hmG('#ff3040',2.2),rd=hmA('#b0001c',Object.assign({emissive:lin('#5a0010')},DS)),mt=mtl('#e6e6f0'),im=mtl('#1c1a20'),
+ (H,mg,an)=>{const dk=hmA('#050307'),ey=hmG('#ffd84a',3),fr=hmG('#ff3040',2.2),rd=hmA('#b0001c',Object.assign({emissive:lin('#5a0010')},DS)),mt=mtl('#e6e6f0'),im=mtl('#1c1a20'),
   fur=hmA('#16121a',{roughness:0.9}),ft=hmA('#5a0a14',{emissive:lin('#3a0008'),roughness:0.9}),bl=mtl('#3a0008',{emissive:lin('#4a0008')});
   const hd=H('Head');mk(Sp(0.092,12,10),dk,hd,0,0.1,0.035);
   // 黒鉄の忍面（鼻先まで）
@@ -942,6 +942,9 @@ const fan=(par,n,L0,dL,w,mA,mB,z0=0,spread=0.5)=>{for(let k=0;k<n;k++){const L=L
  const h=R.h;mk(Sp(0.39,16,14),fur,h,0,0,0,0,0,0,1.02,0.97,1);mk(Sp(0.3,14,12),wh,h,0,-0.06,0.14,0,0,0,1.15,0.85,0.85);
  {const bkG=Cn(0.085,0.22,8);bkG.rotateX(Math.PI/2);const bm=mk(bkG,bk,h,0,-0.06,0.43);const hk=Cn(0.05,0.1,6);hk.rotateX(Math.PI);mk(hk,bk,h,0,-0.12,0.5,0.4)}
  cEyes(h,ey,{x:0.16,y:0.05,z:0.34,s:1.05,brow:dk,tilt:0.32});
+ {const bd=hmB('#1a2a5a',{roughness:0.7}),pl=mtl('#c8d4e8',{metalness:0.85,roughness:0.25});mk(Tr(0.39,0.04,6,32),bd,h,0,0.13,0,Math.PI/2-0.1);
+  mk(Bx(0.24,0.1,0.03),pl,h,0,0.15,0.37,-0.22);noSh(mk(Tr(0.03,0.007,6,18,Math.PI*1.5),hmG('#6ac0ff',2.2),h,0,0.155,0.39,-0.22));
+  const tl=cloth(h,4,0.06,0.08,bd,0.06,0.12,-0.37),tl2=cloth(h,3,0.05,0.08,bd,-0.05,0.12,-0.37);crestA.push(o=>{tl.forEach((g,i)=>g.rotation.x=0.9+Math.sin(o*7-i)*0.25+SPD()*0.5);tl2.forEach((g,i)=>g.rotation.x=0.8+Math.sin(o*6-i)*0.22+SPD()*0.5)})}
  for(let k=0;k<3;k++)mk(Cn(0.04,0.3-k*0.05,5),k===1?tq:fur,h,(k-1)*0.07,0.32,-0.14,-1.0,0,(k-1)*-0.3);
  for(const k of [0,1]){const g=R.a[k],x=k?-1:1;mk(limb(0.075,0.06,0.18,8),fur,g);const W=new THREE.Group();W.position.set(0,-0.1,-0.02);W.rotation.z=-Math.PI/2*x+0.2*x;g.add(W);fan(W,3,0.26,0.05,0.08,fur,tq,0,0.25)}
  for(const k of [0,1]){const g=R.l[k];mk(limb(0.085,0.05,0.1,8),fur,g);mk(limb(0.03,0.028,0.12,6),bk,g,0,-0.1,0);for(const a of [-0.5,0,0.5]){const c=mk(Cn(0.025,0.12,4),bk,g,Math.sin(a)*0.05,-0.23,0.06,Math.PI/2);c.rotation.y=a}}
@@ -955,7 +958,10 @@ const fan=(par,n,L0,dL,w,mA,mB,z0=0,spread=0.5)=>{for(let k=0;k<n;k++){const L=L
  const h=R.h;mk(Sp(0.37,16,14),fur,h,0,0.02,0,0,0,0,1.05,0.95,1);mk(Sp(0.17,12,10),fur,h,0,-0.1,0.27,0,0,0,1.25,0.82,1.1);mk(Sp(0.12,10,8),bel,h,0,-0.16,0.3,0,0,0,1.25,0.5,1);
  for(const x of [-1,1]){mk(Sp(0.018,6,4),gl,h,0.06*x,-0.06,0.44);horn2(h,0.17*x,0.26,-0.08,-0.62,0,-0.35*x,0.066,0.54,-0.8,gd,gd,gl);
   const fin=Cn(0.07,0.2,3);fin.rotateZ(-Math.PI/2*x);mk(fin,fur,h,0.36*x,0.06,-0.06,0,0.5*x,0,1,1,0.3)}
- cEyes(h,ey,{y:0.05,brow:gd,tilt:0.34});for(const x of [-1,1])noSh(mk(Bx(0.012,0.12,0.012),gl,h,0.25*x,-0.09,0.27,0,0.6*x,0.5*x));mk(Cn(0.035,0.12,4),gl,h,0,0.3,0.24,-0.5);
+ cEyes(h,ey,{y:0.05,brow:gd,tilt:0.34});
+ {const mm=hmB('#3a3c48',{roughness:0.85});mk(Sp(0.19,14,12),mm,h,0,-0.11,0.27,0,0,0,1.3,0.9,1.2);mk(Tr(0.365,0.035,6,30),mm,h,0,-0.12,0.02,Math.PI/2+0.08);
+  const eg=new THREE.Group();eg.position.set(0.15,0.05,0.345);eg.rotation.set(0,0.42,0.34);h.add(eg);noSh(mk(Tr(0.058,0.007,6,24),hmG('#ffffff',2.4),eg,0,0,0.03,0,0,0,1.2,0.6,1));
+  noSh(mk(Bx(0.014,0.3,0.012),hmG('#e8cf8a',1.6),eg,0.025,0.01,0.04,0,0,-0.12))}for(const x of [-1,1])noSh(mk(Bx(0.012,0.12,0.012),gl,h,0.25*x,-0.09,0.27,0,0.6*x,0.5*x));mk(Cn(0.035,0.12,4),gl,h,0,0.3,0.24,-0.5);
  {const ring=new THREE.Group();ring.position.set(0,0.42,-0.2);h.add(ring);noSh(mk(Tr(0.26,0.014,6,36),gd,ring,0,0,0,Math.PI/2));noSh(mk(Tr(0.2,0.008,6,32),gl,ring,0,0,0,Math.PI/2+0.6));
   for(let k=0;k<4;k++){const a=k/4*Math.PI*2;noSh(mk(Bx(0.04,0.04,0.04),gl,ring,Math.cos(a)*0.26,0,Math.sin(a)*0.26,0,a,0))}crestA.push(o=>{ring.rotation.y=o*0.8;ring.position.y=0.42+Math.sin(o*2)*0.03})}
  for(const k of [0,1]){cArm(R.a[k],fur,fur);for(const z of [-0.035,0.035])mk(Cn(0.016,0.06,4),gd,R.a[k],z,-0.31,0.04,Math.PI-0.3)}
@@ -978,15 +984,15 @@ const fan=(par,n,L0,dL,w,mA,mB,z0=0,spread=0.5)=>{for(let k=0;k<n;k++){const L=L
  mk(Sp(0.08,8,6),fur,R.t,0,0.02,-0.04);
  crestA.push(o=>{cy.color.setScalar(1).multiply(lin('#7ae0ff')).multiplyScalar(2+Math.sin(o*5)*0.6)})}
 // --- 4 カゲロウ：影狼の忍（黒オオカミ） ---
-{const R=rig(4),fur=hmF('#2a2632',{roughness:0.7}),bel=hmB('#a49ab4',{roughness:0.8}),rd=hmB('#c01e3c',{emissive:lin('#3a0410'),roughness:0.6}),mk2=hmB('#0c0a10',{roughness:0.6}),st=mtl('#c8c8d8'),ey=hmG('#ff2a4a',2.4);
+{const R=rig(4),fur=hmF('#f0bc38',{roughness:0.7}),bel=hmB('#fff2c8',{roughness:0.8}),rd=hmB('#ff8a1a',{emissive:lin('#3a1400'),roughness:0.6}),mk2=hmB('#0c0a10',{roughness:0.6}),st=mtl('#c8c8d8'),ey=hmG('#ffd84a',2.4);
  const b=R.b;cBody(b,fur,bel);mk(Tr(0.15,0.06,6,18),rd,b,0,0.76,0,Math.PI/2);{const sc=cloth(b,5,0.1,0.1,rd,0.08,0.74,-0.14),sc2=cloth(b,4,0.08,0.1,rd,-0.05,0.74,-0.15);
   crestA.push(o=>{const s=SPD();sc.forEach((g,i)=>{g.rotation.x=0.6+s*0.8+Math.sin(o*7-i*0.8)*0.22;g.rotation.z=Math.sin(o*5-i)*0.12});sc2.forEach((g,i)=>{g.rotation.x=0.5+s*0.7+Math.sin(o*6.5-i)*0.2})})}
  mk(Tr(0.26,0.02,4,24),mk2,b,0,0.44,0,Math.PI/2);for(const x of [-1,1]){const kn=new THREE.Group();kn.position.set(0.08*x,0.6,-0.25);kn.rotation.set(0,0,0.5*x);b.add(kn);mk(Bx(0.03,0.08,0.03),mk2,kn,0,-0.06,0);mk(Cy(0,0.035,0.2,4),st,kn,0,0.08,0,0,0,0,1,1,0.3)}
  const h=R.h;mk(Sp(0.37,16,14),fur,h,0,0.02,0,0,0,0,1.05,0.95,1);mk(Sp(0.17,12,10),fur,h,0,-0.1,0.27,0,0,0,1.15,0.78,1.25);mk(Sp(0.045,8,6),mk2,h,0,-0.07,0.47,0,0,0,1.3,0.8,0.8);
- mk(new THREE.SphereGeometry(0.185,12,10,0,Math.PI*2,Math.PI*0.52,Math.PI*0.48),mk2,h,0,-0.06,0.27,0,0,0,1.2,0.95,1.3);
+ mk(new THREE.SphereGeometry(0.185,12,10,0,Math.PI*2,Math.PI*0.52,Math.PI*0.48),bel,h,0,-0.06,0.27,0,0,0,1.2,0.95,1.3);
  for(const x of [-1,1]){const e=mk(Cn(0.13,0.32,4),fur,h,0.2*x,0.36,-0.04,-0.15,Math.PI/4,0.3*x*-1);mk(Cn(0.07,0.2,4),rd,h,0.2*x,0.34,0.0,-0.15,Math.PI/4,0.3*x*-1)}
  cEyes(h,ey,{tilt:0.36,brow:mk2});mk(Tr(0.37,0.03,6,28),rd,h,0,0.1,0,Math.PI/2-0.12);mk(Bx(0.16,0.07,0.02),st,h,0,0.15,0.35,-0.25);
- for(const k of [0,1])cArm(R.a[k],fur,mk2);{const kd=new THREE.Group();kd.position.set(0,-0.25,0.02);kd.rotation.x=-Math.PI/2+0.2;R.a[0].add(kd);mk(Bx(0.03,0.1,0.03),mk2,kd,0,0.05,0);mk(Bx(0.05,0.36,0.012),st,kd,0,-0.18,0);mk(Bx(0.008,0.34,0.016),hmG('#ff2a4a',2.2),kd,0.026,-0.18,0)}
+ for(const k of [0,1])cArm(R.a[k],fur,mk2);{const kd=new THREE.Group();kd.position.set(0,-0.25,0.02);kd.rotation.x=-Math.PI/2+0.2;R.a[0].add(kd);mk(Bx(0.03,0.1,0.03),mk2,kd,0,0.05,0);mk(Bx(0.05,0.36,0.012),st,kd,0,-0.18,0);mk(Bx(0.008,0.34,0.016),hmG('#ffd84a',2.2),kd,0.026,-0.18,0)}
  for(const k of [0,1])cLeg(R.l[k],fur,mk2);
  {const tg=Sp(0.13,10,8);tg.scale(0.8,0.8,2.2);tg.translate(0,0,-0.26);mk(tg,fur,R.t,0,0.08,0,0.45);const tp=Sp(0.08,8,6);tp.scale(0.8,0.8,1.4);mk(tp,bel,R.t,0,0.27,-0.48,0.45)}}
 // --- 5 ソラ：天光の兎（白ウサギの射手） ---
@@ -1050,12 +1056,12 @@ const AUR=[],aGrp=(i,par=body)=>{const g=new THREE.Group();par.add(g);crests[i].
 // --- 4 カゲロウ：影の衣（影のマント・背の刃輪・黒炎） ---
 {const g=aGrp(4),cp=new THREE.Group();cp.position.set(0,0.95,-0.12);g.add(cp);
  const cl=[];for(let k=0;k<7;k++){const a=(k/6-0.5)*2.2,s=new THREE.Group();s.position.set(Math.sin(a)*0.3,0,-Math.cos(a)*0.14);s.rotation.y=a*0.6;cp.add(s);const L=0.75+(k%2)*0.18,pg=new THREE.PlaneGeometry(0.15,L);pg.translate(0,-L/2,0);
-  ns(mk(pg,fresM('#ff2a4a',{a:0.55,flow:1.6,k:1.4}),s));ns(mk(pg,new THREE.MeshBasicMaterial({color:0x07030a,transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}),s,0,0,-0.005));cl.push(s)}
- const df=flowM('#ff3a5a','#1a0008',{speed:3,a:0.9});for(const x of [-1,1])ns(mk(new THREE.ConeGeometry(0.1,0.42,10,1,true),df,g,0.28*x,1.02,-0.04,0,0,-0.25*x));
+  ns(mk(pg,fresM('#ffd84a',{a:0.55,flow:1.6,k:1.4}),s));ns(mk(pg,new THREE.MeshBasicMaterial({color:lin('#ff9a20'),transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide}),s,0,0,-0.005));cl.push(s)}
+ const df=flowM('#fff4a0','#ff9a10',{speed:5,a:0.9});for(const x of [-1,1])ns(mk(new THREE.ConeGeometry(0.1,0.42,10,1,true),df,g,0.28*x,1.02,-0.04,0,0,-0.25*x));
  const br=new THREE.Group();br.position.set(0,1.05,-0.38);g.add(br);for(let k=0;k<8;k++){const a=k/8*Math.PI*2,kn=new THREE.Group();kn.position.set(Math.cos(a)*0.36,Math.sin(a)*0.36,0);kn.rotation.z=a-Math.PI/2;br.add(kn);
-  ns(mk(Cy(0,0.035,0.24,4),mtl('#c8c8d8'),kn,0,0.12,0,0,0,0,1,1,0.3));ns(mk(Bx(0.006,0.2,0.012),hmG('#ff2a4a',2.4),kn,0.02,0.12,0))}ns(mk(Tr(0.36,0.01,6,40),hmG('#ff2a4a',2.2),br));
- ns(mk(Sp(0.36,16,12),fresM('#ff2a4a',{a:0.28,flow:1.2}),g,0,0.62,0,0,0,0,1,1.3,0.95));
- AUR[4]=o=>{const s=SPD();cl.forEach((c,k)=>{c.rotation.x=0.15+s*0.9+Math.sin(o*6-k*0.9)*0.12});br.rotation.z=-o*2;
+  ns(mk(Cy(0,0.035,0.24,4),mtl('#c8c8d8'),kn,0,0.12,0,0,0,0,1,1,0.3));ns(mk(Bx(0.006,0.2,0.012),hmG('#ffd84a',2.4),kn,0.02,0.12,0))}ns(mk(Tr(0.36,0.01,6,40),hmG('#ffd84a',2.2),br));
+ ns(mk(Sp(0.36,16,12),fresM('#ffd84a',{a:0.28,flow:1.2}),g,0,0.62,0,0,0,0,1,1.3,0.95));
+ AUR[4]=o=>{if(rnd()<0.35&&state==='play'&&hero.visible){const p=hero.position,a=rnd()*6.28,b=rnd()*6.28;boltFX(p.x+Math.cos(a)*0.4,p.y+0.4+rnd()*0.9,p.z+Math.sin(a)*0.4,p.x+Math.cos(b)*0.7,p.y+0.3+rnd()*1.2,p.z+Math.sin(b)*0.7,rnd()<0.5?'#ffffff':'#ffd84a',0.07,0.25,0.1)}const s=SPD();cl.forEach((c,k)=>{c.rotation.x=0.15+s*0.9+Math.sin(o*6-k*0.9)*0.12});br.rotation.z=-o*2;
   if(rnd()<0.3&&state==='play'&&hero.visible){const p=hero.position;spawn(p.x+(rnd()-0.5)*0.6,p.y+0.4+rnd()*0.8,p.z+(rnd()-0.5)*0.6,0,0.6,0,0.35,0.6,0.02,13)}}}
 // --- 5 ソラ：光の羽衣（天の羽衣リボン・光の大翼・周回する光珠） ---
 {const g=aGrp(5),gm=adM('#ffe27a',0.65,2),wm=adM('#fff6d0',0.45,1.8),rb=new THREE.Group();g.add(rb);
@@ -1317,7 +1323,7 @@ function ruin(x,top,z,h,r=1){const g=new THREE.Group(),c=new THREE.Mesh(new THRE
  const cap=new THREE.Mesh(new THREE.BoxGeometry(r*2.4,0.5,r*2.4),mat.stone);cap.position.y=h;cap.castShadow=true;g.add(cap);const rn=new THREE.Mesh(new THREE.TorusGeometry(r*0.95,0.08,4,16),mat.lampOn);rn.rotation.x=Math.PI/2;rn.position.y=h-1.2;g.add(rn);g.position.set(x,top,z);lvl.add(g)}
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
- for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();
+ for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();clearFX26();
  boss=null;gate=null;chests.length=0;battles.length=0;EB.length=0;MB=null;
  // ---- 1. 風の草原（広い） ----
  isl(0,0,-20,38,62);
@@ -1491,12 +1497,12 @@ function activateSpecial(){
  if(a==='soul'){P.soulOn=true;P.soulT=0;P.soul=1}
  sfx('mode');sfx('boom');hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);toast(CH.spName+'！');
  ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9);
- if(a==='kage')makeClones();if(a==='tenkou')P.pillarT=0.2;
+ if(a==='kage'){makeClones();thunderDragon(P.pos.clone(),P.face)}if(a==='tenkou')P.pillarT=0.2;
  for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z)<5)killEnemy(e);
 }
 function endSpecial(){P.spT=0;clearClones();setAbility(CH.main,true);sfx('soulOff')}
-function makeClones(){clearClones();for(let i=0;i<3;i++){const g=shadowBody();g.position.copy(hero.position);scene.add(g);clones.push({g,p:hero.position.clone(),a:(i-1)*1.1,t:0.3+i*0.25,dash:0,from:v(0,0,0),to:v(0,0,0)});ghostFX('#ff2a4a',0.5)}}
+function makeClones(){clearClones();for(let i=0;i<3;i++){const g=shadowBody();g.position.copy(hero.position);scene.add(g);clones.push({g,p:hero.position.clone(),a:(i-1)*1.1,t:0.3+i*0.25,dash:0,from:v(0,0,0),to:v(0,0,0)});ghostFX('#ffd84a',0.5)}}
 function clearClones(){for(const c of clones){scene.remove(c.g);burst(c.p,14,4,13,0.4)}clones.length=0}
 const toastEl=$('toast');
 function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void toastEl.offsetWidth;toastEl.classList.add('show')}
@@ -1530,7 +1536,7 @@ function respawn(){
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
- for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
+ for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
  hero.visible=true;hero.rotation.set(0,Math.PI,0);time=Math.max(time,150);state='play';
  for(const s of solids)if(s.ride){const r=s.ride;r.seg=0;r.run=false;r.done=false;r.wait=0;r.idle=0;s.cx=r.home.x;s.cy=r.home.y;s.cz=r.home.z;bounds(s);s.mesh.position.copy(r.home)}
  if(boss&&boss.state!=='dead'&&checkpoint.z>-500){bossOn=false;boss.state='wait'}
@@ -1623,12 +1629,12 @@ function atkRelease(){
  if(P.atk&&!P.atkSpit&&state==='play'){
   if(P.ability==='wind')releaseWind();
   if(P.ability==='fire'){if(P.atkT<0.3)homuraClaw();else homuraFist(Math.min(1,(P.atkT-0.3)/0.7))}
-  if(P.ability==='shadow'||P.ability==='kage'){if(P.atkT<0.4)shadowSlash();else shadowBomb()}
+  if(P.ability==='shadow'||P.ability==='kage'){if(P.atkT<0.4)shadowSlash();else raijinFlash(Math.min(1,(P.atkT-0.4)/0.8))}
   if((P.ability==='light'||P.ability==='tenkou')&&P.beamT>0){P.beamCD=0.8;P.beamT=0}
   if(P.ability==='aura'){if(P.atkT<0.35&&P.armT<=0){P.armT=0.45;P.armHit=false;sfx('arm')}else if(P.atkT>=0.5){P.dashT=0.42;P.dashHit=false;sfx('dash');shake=0.4}}
   if(P.ability==='sage'&&P.atkT<0.3)sageShot();
   if(P.ability==='soul'&&P.soulOn&&!P.summonPress){if(P.atkT>=0.45)soulSpear();else soulClaw()}
-  if(P.ability==='warp'){if(P.atkT<0.3)castVortex();if(P.phaseT>0){P.phaseCD=1.2;P.phaseT=0}}
+  if(P.ability==='warp'){if(P.atkT<0.3)castVortex();else if(P.atkT>=0.6)yomiRaikou();if(P.phaseT>0){P.phaseCD=1.2;P.phaseT=0}}
  }
  P.atk=false;P.atkT=0;P.charge=0;P.summonPress=false;
 }
@@ -1665,7 +1671,7 @@ bladeShape.moveTo(0,0);bladeShape.quadraticCurveTo(0.5,0.15,1,0);bladeShape.quad
 const bladeGeo=new THREE.ShapeGeometry(bladeShape);
 const shSphM=fresM('#4a9cff',{a:0.85,flow:3,k:1.8});
 function releaseWind(){
- if(P.charge<0.4||P.windCD>0){
+ if(P.charge<0.4||P.windCD>0){if(P.charge<0.4){rasenLunge();return}
   // 短く押したときは小さな突風
   sfx('puff');const [fx,fz]=windAim(Math.sin(P.face),Math.cos(P.face),9,1);
   for(let i=0;i<14;i++)spawn(P.pos.x+fx*0.8,P.pos.y+0.9,P.pos.z+fz*0.8,fx*10+(rnd()-0.5)*3,(rnd()-0.5)*2,fz*10+(rnd()-0.5)*3,0.35,0.35,1,8);
@@ -1693,13 +1699,13 @@ function shadowSlash(){
  if(P.blinkCD>0)return;P.blinkCD=0.28;sfx('slash');
  const fx=Math.sin(P.face),fz=Math.cos(P.face),sx=P.pos.x,sy=P.pos.y,sz=P.pos.z;
  ghostFX(CH.col.eye,0.5);
- for(let i=0;i<13;i++){const ox=P.pos.x,oz=P.pos.z;moveAxis('x',fx*0.5);moveAxis('z',fz*0.5);if(Math.hypot(P.pos.x-ox,P.pos.z-oz)<0.2)break;if(i%4===2){hero.position.copy(P.pos);ghostFX(CH.col.eye,0.35)}}
+ for(let i=0;i<17;i++){const ox=P.pos.x,oz=P.pos.z;moveAxis('x',fx*0.5);moveAxis('z',fz*0.5);if(Math.hypot(P.pos.x-ox,P.pos.z-oz)<0.2)break;if(i%4===2){hero.position.copy(P.pos);ghostFX(CH.col.eye,0.35)}}
  hero.position.copy(P.pos);P.vel.x=fx*5;P.vel.z=fz*5;if(P.vel.y<0)P.vel.y=1;P.blinkInv=0.18;P.pound=0;
  slashHit(sx,sy,sz,P.pos.x,P.pos.y,P.pos.z,1,true);
- slashFX(sx,sy+0.8,sz,P.pos.x,P.pos.y+0.8,P.pos.z,CH.col.eye,1.2);
+ slashFX(sx,sy+0.8,sz,P.pos.x,P.pos.y+0.8,P.pos.z,CH.col.eye,1.2);boltFX(sx,sy+0.8,sz,P.pos.x,P.pos.y+0.8,P.pos.z,'#ffd84a',0.22,0.6,0.3);sfx('zap');
  waveFX(P.pos,0.9,0.25,0.35);shake=Math.max(shake,0.2);
  for(let i=0;i<14;i++){const k=rnd();spawn(sx+(P.pos.x-sx)*k,sy+0.8+(rnd()-0.5),sz+(P.pos.z-sz)*k,(rnd()-0.5)*3,rnd()*2,(rnd()-0.5)*3,0.4,0.35,0.05,13)}
- for(const c of clones){const ax=c.p.x,az=c.p.z;c.p.x+=fx*6;c.p.z+=fz*6;c.g.rotation.y=P.face;slashHit(ax,c.p.y,az,c.p.x,c.p.y,c.p.z,0.4,false);slashFX(ax,c.p.y+0.8,az,c.p.x,c.p.y+0.8,c.p.z,'#ff2a4a',0.9)}
+ for(const c of clones){const ax=c.p.x,az=c.p.z;c.p.x+=fx*6;c.p.z+=fz*6;c.g.rotation.y=P.face;slashHit(ax,c.p.y,az,c.p.x,c.p.y,c.p.z,0.4,false);slashFX(ax,c.p.y+0.8,az,c.p.x,c.p.y+0.8,c.p.z,'#ffd84a',0.9)}
 }
 function shadowBomb(){
  sfx('slash');const g=shadowBody();g.position.copy(hero.position);g.rotation.copy(hero.rotation);scene.add(g);
@@ -1752,7 +1758,7 @@ function stepFX(dt,rdt){
  if(fxPass){fxPass.uniforms.uImp.value=imp>0.62?1:imp*0.55;fxPass.uniforms.uImC.value.copy(impC)}imp=Math.max(0,imp-rdt*6.5);
 }
 // ================= 特殊アクション（Q） =================
-const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'疾風迅雷',d:'超高速の突進',cd:2.2},{n:'時空手裏剣',d:'追尾する手裏剣で複数の敵に時空の歪み',cd:2.6},{n:'氷河衝',d:'氷柱の波で凍らせる',cd:3.4},{n:'影渡り',d:'敵から敵へ連続瞬殺',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2}];
+const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣で複数の敵に時空の歪み',cd:2.6},{n:'氷河衝',d:'氷柱の波で凍らせる',cd:3.4},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2}];
 const SAM={pil:flowM('#fff0b0','#ff3a0a',{speed:8}),rift:dsM('#e8d8a8','#040306',1),hole:new THREE.MeshBasicMaterial({color:0}),
  bolt:new THREE.MeshBasicMaterial({color:lin('#fff4c0').multiplyScalar(3),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),
  ice:new THREE.MeshStandardMaterial({color:lin('#bfeaff'),emissive:lin('#1a6aff'),emissiveIntensity:0.6,roughness:0.08,metalness:0.2,transparent:true,opacity:0.85,flatShading:true})};
@@ -1770,6 +1776,7 @@ function saPress(){
  popText(P.pos,SA[i].n,CH.col.eye,true);
  if(i===0){if(onG){P.saK='up';P.vel.set(dx*5,19,dz*5);P.ground=null;P.coyote=0;P.puffs=0;P.jumpBuf=0;sfx('fire');sfx('boom');impact('#ff8a2a',0.5);trail(0.7);ringFX(P.pos.x,P.pos.y+0.2,P.pos.z,1.6);waveFX(P.pos,1.2,0.35,0.4)}
   else{P.saK='dive';P.vel.set(dx*6,-36,dz*6);sfx('charge');trail(0.7)}}
+ else if(i===1&&!window.__oldDash){windClones(dx,dz)}
  else if(i===1){P.saK='dash';P.saP=P.pos.clone();sfx('wind');sfx('dash');trail(0.6);radial=Math.max(radial,0.9);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,1)}
  else if(i===2)yomiStars(dx,dz);
  else if(i===3){if(onG)hyogaQuake();else{P.saK='qfall';P.vel.set(0,-36,0);sfx('charge');trail(0.5)}}
@@ -1822,18 +1829,18 @@ function yomiBlink(dx,dz){const o=P.pos.clone();let d=0;
 function kageChain(dx,dz){const tg=[],used=new Set();let cx=P.pos.x,cz=P.pos.z,cy=P.pos.y;
  for(let n=0;n<5;n++){let b=null,bd=n?10:16;for(const e of enemies)if(e.alive&&!used.has(e)){const d=Math.hypot(e.p.x-cx,e.p.z-cz);if(d<bd&&Math.abs(e.p.y-cy)<6){bd=d;b=e}}if(!b)break;used.add(b);tg.push(b);cx=b.p.x;cz=b.p.z;cy=b.p.y}
  if(!tg.length&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<18)tg.push(boss,boss);
- sfx('slash');ghostFX('#ff2a4a',0.5);trail(0.9);
+ sfx('slash');ghostFX('#ffd84a',0.5);trail(0.9);
  if(!tg.length){P.blinkCD=0;shadowSlash();return}
  P.saK='chain';P.saQ=tg;P.saT=0.11}
 function kageStep(){const e=P.saQ.shift();
- if(!e){P.saK='';P.vel.set(0,7,0);P.puffs=0;impact('#ff2a4a',0.7);sfx('boom');waveFX(P.pos,1.2,0.4,0.4);return}
+ if(!e){P.saK='';P.vel.set(0,7,0);P.puffs=0;impact('#ffd84a',0.7);sfx('boom');waveFX(P.pos,1.2,0.4,0.4);return}
  const isB=e===boss;if(!isB&&!e.alive)return;const ex=isB?boss.p.x:e.p.x,ez=isB?boss.p.z:e.p.z,ey=isB?boss.p.y:e.p.y,ox=P.pos.x,oy=P.pos.y,oz=P.pos.z;
  let ax=ex-ox,az=ez-oz;const L=Math.hypot(ax,az)||1;ax/=L;az/=L;const off=isB?boss.r+1.2:1.4;
  P.pos.set(ex+ax*off,ey,ez+az*off);for(let k=0;k<3;k++){let bad=false;for(const s of solids)if(overlaps(s,P.pos.x,P.pos.y,P.pos.z)){bad=true;break}if(!bad)break;P.pos.y+=1.2}
  hero.position.copy(P.pos);P.face=Math.atan2(-ax,-az);
- slashFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ff2a4a',1.6);ghostFX('#ff2a4a',0.45);sfx('slash');
+ slashFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffd84a',1.6);boltFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffffff',0.25,0.7,0.4);sfx('zap');ghostFX('#ffd84a',0.45);sfx('slash');
  if(isB)bossDmg(1,true);else killEnemy(e);
- impact('#ff2a4a',0.4);hitStop=Math.max(hitStop,0.05);shake=Math.max(shake,0.3);sparkFX(P.pos,'#ff4a5a',8,14)}
+ impact('#ffd84a',0.4);hitStop=Math.max(hitStop,0.05);shake=Math.max(shake,0.3);sparkFX(P.pos,'#ff4a5a',8,14)}
 function soraBolt(){let tg=null,bd=16;for(const e of enemies)if(e.alive&&!e._sb){const d=Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z);if(d<bd){bd=d;tg=e}}
  let x,y,z,onB=false;if(tg){tg._sb=1;x=tg.p.x;y=tg.p.y;z=tg.p.z}
  else if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<22){onB=true;x=boss.p.x+(rnd()-0.5)*2.5;y=boss.p.y;z=boss.p.z+(rnd()-0.5)*2.5}
@@ -1908,7 +1915,7 @@ const MFIN=[
   sparkFX(v(x,y,z),'#e8d8a8',10,8);impact('#e8d8a8',0.35);sfx('vortex');setTimeout(()=>{if(state==='play')saHit(x,y,z,2.6*UP.rng,2,0.3)},120)},
  (x,y,z,fx,fz)=>{const g=new THREE.Group();g.position.set(x,y,z);for(let k=0;k<7;k++){const a=k/7*Math.PI*2,m=new THREE.Mesh(iceSpGeo,SAM.ice);m.position.set(Math.cos(a)*1.4,0,Math.sin(a)*1.4);m.scale.set(0.6,0.001,0.6);g.add(m)}
   tfx(g,0.6,(o,k)=>o.children.forEach(m=>m.scale.y=Math.max(0.001,k<0.2?k*3.5:0.7*(1-(k-0.2)/0.8))));for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-x,e.p.z-z)<2.6*UP.rng&&Math.abs(e.p.y-y)<2)freezeEnemy(e);sfx('freeze')},
- (x,y,z,fx,fz)=>{const sx=fz,sz=-fx;slashFX(x+sx*1.6+fx*1.2,y+1.6,z+sz*1.6+fz*1.2,x-sx*1.6-fx*0.6,y+0.2,z-sz*1.6-fz*0.6,'#ff2a4a',1.6);slashFX(x-sx*1.6+fx*1.2,y+1.6,z-sz*1.6+fz*1.2,x+sx*1.6-fx*0.6,y+0.2,z+sz*1.6-fz*0.6,'#ff2a4a',1.6);ghostFX('#ff2a4a',0.4);saHit(x,y,z,2.4*UP.rng,2,0.3)},
+ (x,y,z,fx,fz)=>{const sx=fz,sz=-fx;slashFX(x+sx*1.6+fx*1.2,y+1.6,z+sz*1.6+fz*1.2,x-sx*1.6-fx*0.6,y+0.2,z-sz*1.6-fz*0.6,'#ffd84a',1.6);slashFX(x-sx*1.6+fx*1.2,y+1.6,z-sz*1.6+fz*1.2,x+sx*1.6-fx*0.6,y+0.2,z+sz*1.6-fz*0.6,'#ffd84a',1.6);ghostFX('#ffd84a',0.4);saHit(x,y,z,2.4*UP.rng,2,0.3)},
  (x,y,z,fx,fz)=>{const b=new THREE.Mesh(pillarGeo,SAM.bolt);b.position.set(x-fx*1.2,y+1,z-fz*1.2);b.rotation.set(Math.PI/2,0,0);b.rotation.y=P.face;b.scale.set(0.35,9,0.35);
   const g=new THREE.Group();g.add(b);tfx(g,0.3,o=>{b.scale.x=b.scale.z=Math.max(0.02,b.scale.x*0.8)});slashHit(x,y,z,x+fx*8,y,z+fz*8,0.3,false);sfx('beam')}];
 // ================= 敵の HP・弾 =================
@@ -2181,6 +2188,133 @@ function stepFX25(dt){P.clawCD=Math.max(0,(P.clawCD||0)-dt);
   if(hit){s.dead=true;lvl.remove(s.g);spawnRift(p.clone())}}
  FX25.stars=FX25.stars.filter(s=>!s.dead)}
 function clearFX25(){for(const k in FX25){for(const o of FX25[k])if(o.g)lvl.remove(o.g);FX25[k].length=0}}
+
+// ================= v26：雷の剣士（カゲロウ）・黒雷穿（ヨミ）・旋風玉と風分身（シナト） =================
+// ---- 稲妻ライン（使い回しプール） ----
+var BOLTS=[];const BMAX=1400,boltIM=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),BMAX);
+boltIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);boltIM.setColorAt(0,new THREE.Color());boltIM.frustumCulled=false;boltIM.count=0;scene.add(boltIM);
+for(let i=0;i<44;i++)BOLTS.push({pa:new Float32Array(48*6),n:0,t:9,d:1,SEG:48,c:new THREE.Color(),on:false});
+let boltI=0;
+function boltFX(ax,ay,az,bx,by,bz,c,d=0.25,j=0.5,br=0.35,w){const B=BOLTS[boltI=(boltI+1)%BOLTS.length];B.a=[ax,ay,az];B.b=[bx,by,bz];B.j=j;B.br=br;B.t=0;B.d=d;B.c.copy(lin(c)).multiplyScalar(1.25);B.on=true;B.w=w||Math.min(0.07,0.03+Math.hypot(bx-ax,by-ay,bz-az)*0.004);jagBolt(B);return B}
+function jagBolt(B){const [ax,ay,az]=B.a,[bx,by,bz]=B.b,L=Math.hypot(bx-ax,by-ay,bz-az),pa=B.pa;
+ let n=Math.max(3,Math.min(30,Math.round(L*2.4))),c=0,px=ax,py=ay,pz=az;
+ for(let k=1;k<=n;k++){const t=k/n,jj=k<n?B.j:0,nx=ax+(bx-ax)*t+(rnd()-0.5)*jj,ny=ay+(by-ay)*t+(rnd()-0.5)*jj,nz=az+(bz-az)*t+(rnd()-0.5)*jj;
+  pa.set([px,py,pz,nx,ny,nz],c*6);c++;
+  if(c<B.SEG-1&&k<n&&rnd()<B.br){const q=Math.min(0.9,L*0.1);pa.set([nx,ny,nz,nx+(rnd()-0.5)*q*2,ny+(rnd()-0.5)*q*2,nz+(rnd()-0.5)*q*2],c*6);c++}
+  px=nx;py=ny;pz=nz;if(c>=B.SEG-1)break}B.n=c}
+const _bm=new THREE.Matrix4(),_bq=new THREE.Quaternion(),_bz=new THREE.Vector3(0,0,1),_bd=new THREE.Vector3(),_bp=new THREE.Vector3(),_bs=new THREE.Vector3(),_bc=new THREE.Color();
+function stepBolts(dt){let i=0;for(const B of BOLTS){if(!B.on)continue;B.t+=dt;if(B.t>=B.d){B.on=false;continue}if(rnd()<0.6)jagBolt(B);const f=1-B.t/B.d;_bc.copy(B.c).multiplyScalar(f);
+  for(let k=0;k<B.n&&i<BMAX;k++){const o=k*6,p=B.pa;_bd.set(p[o+3]-p[o],p[o+4]-p[o+1],p[o+5]-p[o+2]);const L=_bd.length();if(L<1e-4)continue;_bd.divideScalar(L);
+   _bq.setFromUnitVectors(_bz,_bd);_bp.set((p[o]+p[o+3])/2,(p[o+1]+p[o+4])/2,(p[o+2]+p[o+5])/2);const w=B.w*(0.6+0.4*f);_bs.set(w,w,L+w);_bm.compose(_bp,_bq,_bs);boltIM.setMatrixAt(i,_bm);boltIM.setColorAt(i,_bc);i++}}
+ boltIM.count=i;boltIM.instanceMatrix.needsUpdate=true;if(boltIM.instanceColor)boltIM.instanceColor.needsUpdate=true}
+const YEL='#ffd84a';
+function aimFace(R,cosMin){let fx=Math.sin(P.face),fz=Math.cos(P.face);const tg=nearT(P.pos.x,P.pos.y,P.pos.z,R,fx,fz,cosMin);
+ if(tg){tPos(tg,_t25);const ax=_t25.x-P.pos.x,az=_t25.z-P.pos.z,L=Math.hypot(ax,az)||1;fx=ax/L;fz=az/L;P.face=Math.atan2(fx,fz)}return [fx,fz]}
+function blinkMove(fx,fz,dist,gc){let n=0;const S=Math.round(dist/0.5);for(let i=0;i<S;i++){const ox=P.pos.x,oz=P.pos.z;moveAxis('x',fx*0.5);moveAxis('z',fz*0.5);if(Math.hypot(P.pos.x-ox,P.pos.z-oz)<0.2)break;n++;if(gc&&i%3===1){hero.position.copy(P.pos);ghostFX(gc,0.4)}}hero.position.copy(P.pos);return n*0.5}
+
+// ---- カゲロウ：雷閃・雷神一閃・雷竜 ----
+function raijinFlash(pw){if(P.blinkCD>0)return;P.blinkCD=0.45;
+ const [fx,fz]=aimFace(26,0.6),sx=P.pos.x,sy=P.pos.y,sz=P.pos.z;
+ sfx('slash');sfx('zap');sfx('boom');hitStop=Math.max(hitStop,0.06);
+ const d=blinkMove(fx,fz,11+pw*13,YEL);P.vel.x=fx*6;P.vel.z=fz*6;if(P.vel.y<0)P.vel.y=1.5;P.blinkInv=0.35;P.pound=0;
+ const ex=P.pos.x,ey=P.pos.y,ez=P.pos.z;
+ slashHit(sx,sy,sz,ex,ey,ez,1.4+pw*1.2,true);const px=fz*1.1,pz=-fx*1.1;slashHit(sx+px,sy,sz+pz,ex+px,ey,ez+pz,0,true);slashHit(sx-px,sy,sz-pz,ex-px,ey,ez-pz,0,true);
+ slashFX(sx,sy+0.8,sz,ex,ey+0.8,ez,YEL,2.4);boltFX(sx,sy+0.8,sz,ex,ey+0.8,ez,YEL,0.4,0.9,0.4);boltFX(sx,sy+1,sz,ex,ey+1,ez,'#ffffff',0.3,0.6,0.2);
+ impact(YEL,0.95);trail(0.9);radial=Math.max(radial,1);chroma=Math.max(chroma,0.8);shake=Math.max(shake,0.45);fovKick=Math.max(fovKick,0.6);flashL(P.pos,YEL,7,0.4);
+ for(let i=0;i<30;i++){const k=rnd();spawn(sx+(ex-sx)*k,sy+0.8+(rnd()-0.5),sz+(ez-sz)*k,(rnd()-0.5)*4,rnd()*3,(rnd()-0.5)*4,0.45,0.4,0.05,13)}
+ if(P.spT>0&&P.ability==='kage')thunderDragon(v(sx,sy,sz),Math.atan2(fx,fz));
+ // 遅れて落ちる落雷（斬った後に雷が走る）
+ const o=new THREE.Object3D();let done=false;tfx(o,0.6,(q,k)=>{if(done||k<0.35)return;done=true;sfx('zap');sfx('boom');impact('#ffffff',0.6);shake=Math.max(shake,0.4);
+  const N=Math.max(2,Math.round(d/3.5));for(let i=0;i<=N;i++){const t=i/N,x=sx+(ex-sx)*t,y=sy+(ey-sy)*t,z=sz+(ez-sz)*t;boltFX(x+(rnd()-0.5),y+9,z+(rnd()-0.5),x,y,z,i%2?'#ffffff':YEL,0.3,1.2,0.5);
+   saHit(x,y,z,1.6,2.6,0);for(let k2=0;k2<8;k2++)spawn(x,y+0.2,z,(rnd()-0.5)*6,2+rnd()*5,(rnd()-0.5)*6,0.4,0.5,0.05,13)}
+  ringFX(ex,ey+0.3,ez,1.2)})}
+const drM=new THREE.MeshBasicMaterial({color:lin('#ffc838').multiplyScalar(1.15),transparent:true,opacity:0.92});
+const drW=new THREE.MeshBasicMaterial({color:lin('#fff4c0').multiplyScalar(1.2),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+var FX26={drag:[],ras:null,clones:[]};
+function thunderDragon(p,face){sfx('zap');sfx('boom');sfx('mode');impact(YEL,1);shake=Math.max(shake,0.8);
+ const g=new THREE.Group(),head=new THREE.Group();g.add(head);
+ const sk=new THREE.Mesh(new THREE.SphereGeometry(0.9,12,10),drM);sk.scale.set(1,0.8,1.5);head.add(sk);
+ const sn=new THREE.Mesh(new THREE.ConeGeometry(0.6,1.6,8),drM);sn.rotation.x=Math.PI/2;sn.position.z=1.4;head.add(sn);
+ const jw=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.3,8),drM);jw.rotation.x=Math.PI/2+0.35;jw.position.set(0,-0.45,1.1);head.add(jw);
+ for(const x of [-1,1]){const hn=new THREE.Mesh(new THREE.ConeGeometry(0.16,1.8,6),drW);hn.position.set(0.45*x,0.7,-0.7);hn.rotation.set(-1.1,0,-0.3*x);head.add(hn);
+  const ey=new THREE.Mesh(new THREE.SphereGeometry(0.14,8,6),drW);ey.position.set(0.42*x,0.25,0.5);head.add(ey);
+  for(let k=0;k<3;k++){const wh=new THREE.Mesh(new THREE.ConeGeometry(0.06,1.3,4),drM);wh.position.set(0.5*x,-0.1-k*0.2,0.3-k*0.4);wh.rotation.set(-1.4,0,0.9*x);head.add(wh)}}
+ const segs=[];for(let i=0;i<26;i++){const r=0.75*(1-i/30),m=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),i%2?drM:drW);m.scale.setScalar(i%2?r:r*0.45);g.add(m);segs.push(m)}
+ lvl.add(g);const pos=v(p.x,p.y+1.6,p.z);head.position.copy(pos);
+ FX26.drag.push({g,head,segs,hist:[],vel:v(Math.sin(face)*30,0,Math.cos(face)*30),t:0,hitB:false,ph:rnd()*6})}
+function stepDragon(D,dt){D.t+=dt;const h=D.head.position;
+ const tg=nearT(h.x,h.y-1.5,h.z,14,D.vel.x/30,D.vel.z/30,0.3);if(tg){tPos(tg,_t25);turnTo(D.vel,_t25.x,_t25.y+0.6,_t25.z,h.x,h.y,h.z,2.6,dt)}
+ const s=D.vel.length();D.vel.multiplyScalar(30/s);h.addScaledVector(D.vel,dt);h.y+=Math.sin(D.t*9+D.ph)*dt*6;
+ D.head.rotation.y=Math.atan2(D.vel.x,D.vel.z);D.head.rotation.z=Math.sin(D.t*12)*0.2;
+ D.hist.unshift(h.clone());if(D.hist.length>90)D.hist.pop();
+ D.segs.forEach((m,i)=>{const q=D.hist[Math.min(D.hist.length-1,(i+1)*2)];m.position.set(q.x+Math.sin(D.t*14+i)*0.15*(i%2),q.y+Math.sin(D.t*10-i*0.6)*0.35,q.z)});
+ if(rnd()<0.7){const a=D.segs[(rnd()*D.segs.length)|0].position,b=D.segs[(rnd()*D.segs.length)|0].position;boltFX(a.x,a.y,a.z,b.x+(rnd()-0.5)*2,b.y+(rnd()-0.5)*2,b.z+(rnd()-0.5)*2,rnd()<0.5?'#ffffff':YEL,0.08,0.6,0.3)}
+ for(let k=0;k<4;k++)spawn(h.x+(rnd()-0.5)*1.4,h.y+(rnd()-0.5)*1.4,h.z+(rnd()-0.5)*1.4,(rnd()-0.5)*3,(rnd()-0.5)*3,(rnd()-0.5)*3,0.4,0.7,0.05,13);
+ saHit(h.x,h.y-2.2,h.z,2.6,3.6,0);
+ if(!D.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-h.x,boss.p.z-h.z)<boss.r+2&&h.y<boss.p.y+boss.h+2){D.hitB=true;bossDmg(2,true);impact('#ffffff',1);hitStop=Math.max(hitStop,0.08)}
+ const fade=D.t>1.2?Math.max(0.01,1-(D.t-1.2)/0.3):Math.min(1,D.t/0.1);D.g.scale.setScalar(1);D.head.scale.setScalar(fade);D.segs.forEach(m=>m.visible=fade>0.2);
+ if(D.t>1.5){D.dead=true;lvl.remove(D.g);burst(h,30,8,13,0.6);sfx('boom')}}
+
+// ---- ヨミ：黒雷穿（長押しで雷をため、離して突き） ----
+var handArc=null;
+function yomiRaikou(){if((P.raiCD||0)>0)return;P.raiCD=0.7;
+ const [fx,fz]=aimFace(16,0.35),sx=P.pos.x,sy=P.pos.y,sz=P.pos.z;sfx('zap');sfx('spear');sfx('boom');
+ P.phase=false;const d=blinkMove(fx,fz,11,'#e8cf8a');P.vel.x=fx*7;P.vel.z=fz*7;if(P.vel.y<0)P.vel.y=1.5;P.blinkInv=0.4;
+ const ex=P.pos.x,ey=P.pos.y,ez=P.pos.z;slashHit(sx,sy,sz,ex,ey,ez,1.8,true);
+ slashFX(sx,sy+1,sz,ex,ey+1,ez,'#ffe6a0',1.6);boltFX(sx,sy+1,sz,ex+fx*2,ey+1,ez+fz*2,'#ffe08a',0.35,0.7,0.5);boltFX(sx,sy+1,sz,ex+fx*2,ey+1,ez+fz*2,'#ffffff',0.25,0.5,0.3);
+ const tip=v(ex+fx*1.6,ey+1,ez+fz*1.6);for(let i=0;i<6;i++){const a=rnd()*6.28,b=(rnd()-0.5)*2;boltFX(tip.x,tip.y,tip.z,tip.x+Math.cos(a)*2.2,tip.y+b,tip.z+Math.sin(a)*2.2,i%2?'#ffffff':'#ffe08a',0.25,0.5,0.3)}
+ saHit(tip.x,ey,tip.z,2,2.4,0.4);sparkFX(tip,'#ffe6a0',14,18);ringFX(tip.x,tip.y,tip.z,1);flashL(tip,'#ffe08a',7,0.4);
+ impact('#ffe08a',0.9);hitStop=Math.max(hitStop,0.07);trail(0.7);radial=Math.max(radial,0.9);shake=Math.max(shake,0.5);chroma=Math.max(chroma,0.8)}
+function handPos(o){const f=P.face,c=Math.cos(f),s=Math.sin(f),lx=-0.38,lz=0.42;return o.set(P.pos.x+lx*c+lz*s,P.pos.y+0.95,P.pos.z-lx*s+lz*c)}
+
+// ---- シナト：旋風玉・風分身 ----
+const rasM=fresM('#4a9cff',{a:0.95,flow:4,k:1.6}),rasC=new THREE.MeshBasicMaterial({color:lin('#eaf4ff').multiplyScalar(2)});
+const rasR=new THREE.MeshBasicMaterial({color:lin('#8ac4ff').multiplyScalar(1.8),transparent:true,opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+function mkRas(s){const g=new THREE.Group(),o=new THREE.Mesh(shGeo,rasM);o.scale.setScalar(0.62);g.add(o);const c=new THREE.Mesh(shGeo,rasC);c.scale.setScalar(0.24);g.add(c);
+ const rs=[];for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(0.42+i*0.07,0.025,5,28,Math.PI*1.3),rasR);r.rotation.set(rnd()*3,rnd()*3,0);g.add(r);rs.push(r)}g.scale.setScalar(s);g.userData.rs=rs;return g}
+function spinRas(g,dt){g.userData.rs.forEach((r,i)=>{r.rotation.x+=dt*(14+i*5);r.rotation.y+=dt*(9-i*4)})}
+function rasenLunge(){if((P.rasCD||0)>0||FX26.ras)return;P.rasCD=0.42;sfx('wind');sfx('dash');
+ const [fx,fz]=windAim(Math.sin(P.face),Math.cos(P.face),11,1);P.face=Math.atan2(fx,fz);
+ const b=mkRas(1.25);lvl.add(b);FX26.ras={b,fx,fz,t:0,hit:null,ht:0};trail(0.3)}
+function rasBoom(p,big){sfx('burstW');sfx('boom');shake=Math.max(shake,big?0.5:0.25);impact('#6ab4ff',big?0.7:0.3);hitStop=Math.max(hitStop,big?0.06:0.02);
+ saHit(p.x,p.y-1,p.z,big?2.8:1.8,2.8,big?0.9:0.35);waveFX(p,big?1.4:0.8,0.45,0.5);ringFX(p.x,p.y,p.z,big?1.5:0.8);flashL(p,'#4a9cff',big?7:4,0.4);
+ for(let i=0;i<(big?40:18);i++){const a=rnd()*6.28,b=(rnd()-0.3)*1.2,s=5+rnd()*9;spawn(p.x,p.y,p.z,Math.cos(a)*Math.cos(b)*s,Math.sin(b)*s,Math.sin(a)*Math.cos(b)*s,0.45,0.6,0.05,8)}}
+const cloneM=new THREE.MeshStandardMaterial({color:lin('#3a7aff'),emissive:lin('#1a3a8a'),transparent:true,opacity:0.88,roughness:0.5});
+const cloneRim=fresM('#8ac4ff',{a:0.8,k:1.8});
+function windClones(dx,dz){const used=new Set(),tg=[];for(let n=0;n<3;n++){const e=nearT(P.pos.x,P.pos.y,P.pos.z,20,undefined,undefined,0,used);if(!e)break;if(e!==boss)used.add(e);tg.push(e)}
+ sfx('puff');sfx('wind');ghostFX('#6ab4ff',0.4);
+ for(let i=0;i<3;i++){const a=Math.atan2(dx,dz)+(i-1)*0.9,w=new THREE.Group(),bA=cloneSk(body,true),bB=cloneSk(body,true);bA.traverse(o=>{if(o.isMesh)o.material=cloneM});bB.traverse(o=>{if(o.isMesh)o.material=cloneRim});bB.scale.multiplyScalar(1.06);w.add(bA,bB);
+  const from=v(P.pos.x+Math.sin(a+Math.PI/2)*1.4*(i-1),P.pos.y,P.pos.z+Math.cos(a+Math.PI/2)*1.4*(i-1));w.position.copy(from);w.rotation.y=a;scene.add(w);
+  const ball=mkRas(0.9);ball.position.set(0,0.95,0.7);w.add(ball);burst(v(from.x,from.y+0.8,from.z),16,4,1,0.6);
+  const t=tg.length?tg[i%tg.length]:null;FX26.clones.push({w,ball,from,to:t?null:v(from.x+Math.sin(a)*8,from.y,from.z+Math.cos(a)*8),tg:t,t:-i*0.07})}}
+
+function stepFX26(dt){stepBolts(dt);P.raiCD=Math.max(0,(P.raiCD||0)-dt);P.rasCD=Math.max(0,(P.rasCD||0)-dt);
+ for(const D of FX26.drag)stepDragon(D,dt);FX26.drag=FX26.drag.filter(D=>!D.dead);
+ // ヨミ：手に雷をためる
+ if(state==='play'&&P.ability==='warp'&&P.atk&&P.atkT>0.3){const hp=handPos(_u25);P.raiCh=Math.min(1,(P.atkT-0.3)/0.4);
+  for(let i=0;i<2;i++){const a=rnd()*6.28,b=(rnd()-0.5)*2.4,r=0.35+P.raiCh*0.5;boltFX(hp.x,hp.y,hp.z,hp.x+Math.cos(a)*r,hp.y+b*r*0.6,hp.z+Math.sin(a)*r,rnd()<0.5?'#ffffff':'#ffe08a',0.06,0.25,0.2)}
+  if(rnd()<dt*14)sfx('zap');if(rnd()<0.5)spawn(hp.x,hp.y,hp.z,(rnd()-0.5)*3,(rnd()-0.5)*3,(rnd()-0.5)*3,0.2,0.25,0.02,2)}else P.raiCh=0;
+ // カゲロウ：構え中の放電
+ if(state==='play'&&(P.ability==='shadow'||P.ability==='kage')&&P.atk&&P.atkT>0.4&&rnd()<0.5){const a=rnd()*6.28;boltFX(P.pos.x+Math.cos(a)*0.4,P.pos.y+0.2,P.pos.z+Math.sin(a)*0.4,P.pos.x+Math.cos(a)*1.4,P.pos.y+0.4+rnd()*1.6,P.pos.z+Math.sin(a)*1.4,YEL,0.08,0.4,0.2);if(rnd()<0.2)sfx('zap')}
+ // 旋風玉
+ const R=FX26.ras;if(R){R.t+=dt;const b=R.b;spinRas(b,dt);
+  if(!R.hit){P.vel.x=R.fx*21;P.vel.z=R.fz*21;P.blinkInv=Math.max(P.blinkInv,0.1)}else{P.vel.x*=0.5;P.vel.z*=0.5}
+  b.position.set(P.pos.x+R.fx*1.1,P.pos.y+0.95,P.pos.z+R.fz*1.1);b.scale.setScalar(1.25*(1+(R.hit?R.ht*1.6:0)));
+  for(let i=0;i<3;i++){const a=rnd()*6.28,r=0.9;spawn(b.position.x+Math.cos(a)*r,b.position.y+(rnd()-0.5)*r,b.position.z+Math.sin(a)*r,-Math.sin(a)*6,0,Math.cos(a)*6,0.25,0.35,0.05,8)}
+  if(!R.hit){const p=b.position;let h=null;for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+e.h/2-p.y,e.p.z-p.z)<e.r+1){h=e;break}
+   if(!h&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+0.9&&p.y<boss.p.y+boss.h)h=boss;
+   if(h){R.hit=h;R.ht=0;sfx('hit');hitStop=Math.max(hitStop,0.04);if(h!==boss)h.free=true}
+   else if(R.t>0.26){lvl.remove(b);rasBoom(p.clone(),false);FX26.ras=null}}
+  else{R.ht+=dt;if(R.hit!==boss&&R.hit.alive){R.hit.p.x+=(b.position.x+R.fx*0.6-R.hit.p.x)*Math.min(1,dt*10);R.hit.p.z+=(b.position.z+R.fz*0.6-R.hit.p.z)*Math.min(1,dt*10)}
+   if(R.ht>0.18){lvl.remove(b);rasBoom(b.position.clone(),true);FX26.ras=null}}}
+ // 風分身
+ for(const c of FX26.clones){c.t+=dt;if(c.t<0)continue;spinRas(c.ball,dt);
+  if(c.tg&&tAlive(c.tg))c.to=tPos(c.tg,v(0,0,0)).setY(c.tg===boss?boss.p.y:c.tg.p.y);else if(!c.to)c.to=v(c.from.x,c.from.y,c.from.z-6);
+  const k=Math.min(1,c.t/0.38),e=k*k*(3-2*k);c.w.position.set(c.from.x+(c.to.x-c.from.x)*e,c.from.y+(c.to.y-c.from.y)*e+Math.sin(k*Math.PI)*1.6,c.from.z+(c.to.z-c.from.z)*e);
+  c.w.rotation.y=Math.atan2(c.to.x-c.from.x,c.to.z-c.from.z);if(rnd()<0.7)spawn(c.w.position.x,c.w.position.y+0.8,c.w.position.z,0,0.5,0,0.3,0.4,0.05,8);
+  if(k>=1&&!c.dead){c.dead=true;const p=c.ball.getWorldPosition(v(0,0,0));scene.remove(c.w);rasBoom(p,true);burst(v(c.w.position.x,c.w.position.y+0.8,c.w.position.z),14,4,1,0.6)}}
+ FX26.clones=FX26.clones.filter(c=>!c.dead)}
+function clearFX26(){if(!window.FX26)return;for(const D of FX26.drag)lvl.remove(D.g);FX26.drag.length=0;if(FX26.ras){lvl.remove(FX26.ras.b);FX26.ras=null}for(const c of FX26.clones)scene.remove(c.w);FX26.clones.length=0}
 
 function inhalePress(){if(state!=='play')return;if(P.mouth){spit();return}if(!P.stone)P.inhale=true}
 function inhaleRelease(){P.inhale=false}
@@ -2566,7 +2700,7 @@ function loop(){
  for(const d of decoys){
   d.t+=dt;const k=d.t/0.9;d.g.scale.setScalar(1+Math.sin(t*30)*0.05*k+k*0.2);
   if(rnd()<0.6)spawn(d.p.x+(rnd()-0.5)*1.2,d.p.y+rnd()*1.5,d.p.z+(rnd()-0.5)*1.2,0,2,0,0.4,0.4,0.05,13);
-  if(d.t>0.9){d.dead=true;scene.remove(d.g);sfx('bomb');shake=Math.max(shake,0.6);waveFX(d.p,2,0.55,0.6);flashL(d.p,'#ff2a4a',8,0.5);chroma=Math.max(chroma,0.9);ringFX(d.p.x,d.p.y+0.8,d.p.z,1.8);
+  if(d.t>0.9){d.dead=true;scene.remove(d.g);sfx('bomb');shake=Math.max(shake,0.6);waveFX(d.p,2,0.55,0.6);flashL(d.p,'#ffd84a',8,0.5);chroma=Math.max(chroma,0.9);ringFX(d.p.x,d.p.y+0.8,d.p.z,1.8);
    burst(v(d.p.x,d.p.y+0.8,d.p.z),50,10,13,0.6);
    for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-d.p.x,e.p.z-d.p.z)<4+e.r&&Math.abs(e.p.y-d.p.y)<3)killEnemy(e);
    for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-d.p.x,q.cz-d.p.z)<4)breakCrate(q);
@@ -2586,7 +2720,7 @@ function loop(){
    let to=null;if(tg)to=v(tg.p.x,tg.p.y,tg.p.z);else if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-c.p.x,boss.p.z-c.p.z)<12)to=v(boss.p.x,boss.top,boss.p.z);
    if(to){const dx=to.x-c.p.x,dz=to.z-c.p.z,d=Math.hypot(dx,dz)||1;to.x+=dx/d*1.5;to.z+=dz/d*1.5;if(tg===null){to.x-=dx/d*(boss.r+0.5);to.z-=dz/d*(boss.r+0.5)}
     c.from.copy(c.p);c.to.copy(to);c.dash=0.15;c.g.rotation.y=Math.atan2(dx,dz);sfx('slash');
-    slashHit(c.from.x,c.from.y,c.from.z,to.x,to.y,to.z,0.45,false);slashFX(c.from.x,c.from.y+0.8,c.from.z,to.x,to.y+0.8,to.z,'#ff2a4a',0.9)}
+    slashHit(c.from.x,c.from.y,c.from.z,to.x,to.y,to.z,0.45,false);slashFX(c.from.x,c.from.y+0.8,c.from.z,to.x,to.y+0.8,to.z,'#ffd84a',0.9)}
   }
   if(rnd()<0.3)spawn(c.p.x+(rnd()-0.5)*0.8,c.p.y+rnd()*1.3,c.p.z+(rnd()-0.5)*0.8,0,1.2,0,0.5,0.3,0.05,13);
  }
@@ -2880,7 +3014,7 @@ function loop(){
  for(const f of flights){f.t+=rdt;f.L.intensity=f.t<f.d?f.I*(1-f.t/f.d):0}
  for(const g of ghosts){if(!g.w)continue;g.t+=rdt;const k=g.t/g.d;if(k>=1){scene.remove(g.w);g.w=null;continue}g.m.uniforms.uA.value=0.9*(1-k);g.w.scale.setScalar(1+k*0.15)}
  for(let i=slashes.length-1;i>=0;i--){const q=slashes[i];q.t+=rdt;const k=q.t/0.28;if(k>=1){scene.remove(q.m);q.m.material.dispose();slashes.splice(i,1);continue}q.m.material.uniforms.uA.value=1-k;q.m.scale.y=1.1*q.w*(1-k*0.7)}
- stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);
+ stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);
 
  // カメラ
  shake=Math.max(0,shake-dt*2);
