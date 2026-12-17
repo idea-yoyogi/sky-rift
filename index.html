@@ -239,15 +239,15 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('skyrift')||'{}'))}catch(e)
 const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){}};
 let MAXH=5,PUFFS=5;
 const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice',biri:'spark',tsumuji:'wind',yugami:'warp',mamoribi:'soul',rock:'none'};
-const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',iceage:'氷河期',shadow:'シャドウ',kage:'雷竜',rubber:'ビヨン',sun:'太陽の解放',dragon:'蒼龍',ryuou:'雷雲龍舞',raitei:'蒼雷天竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
+const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',iceage:'氷河期',shadow:'シャドウ',kage:'雷竜',rubber:'ビヨン',sun:'太陽の解放',dragon:'蒼龍',ryuou:'雷雲龍舞',raitei:'蒼雷天竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード',kyubi:'九尾螺旋'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
 const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで氷界（消えない氷の道）　空中で離すと昇り階段・橋・降り階段のどれか（ランダム）',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
  wind:'J 旋風玉／長押しで風刃しゅりけん→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと蒼雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
- raitei:'J 蒼雷竜を放つ（追いかける）／長押しで蒼雷穿',dragon:'J 蒼炎弾（追いかける）／長押しで龍の熱息（ビーム）',ryuou:'巨大化！ 雷雲が敵に雷を落とす　J 蒼炎弾も熱息も特大',rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳（ためると腕が黒く→赤い稲妻）',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
+ raitei:'J 蒼雷竜を放つ（追いかける）／長押しで蒼雷穿',dragon:'J 蒼炎弾（追いかける）／長押しで龍の熱息（ビーム）',ryuou:'巨大化！ 雷雲が敵に雷を落とす　J 蒼炎弾も熱息も特大',rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳（ためると腕が黒く→赤い稲妻）',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在',kyubi:'九本の尾から螺旋玉！ J で一斉発射（追いかける）／長押しで連射　飛行自在'};
 const CHARS=[
  {name:'ホムラ',title:'炎竜爪の獅子',main:'fire',sp:'aura',spName:'炎竜王',spDur:12,spd:8,jump:12,puffs:4,hp:5,skill:'炎竜爪／ためて火拳砲',
   col:{skin:'#b8261a',belly:'#2a1416',wing:'#ff5a1a',horn:'#ffd27a',eye:'#ff9a2a'},cs:11,desc:'格闘型。炎の竜の爪で敵をつかんで爆砕し、ためると巨大な炎の拳を撃ち出す。必殺技で炎竜王の衣をまとい、巨大な竜の爪で暴れる'},
- {name:'シナト',title:'嵐の隼',main:'wind',sp:'sage',spName:'星導',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'旋風玉／ためるほど風刃→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',
+ {name:'シナト',title:'嵐の隼',main:'wind',sp:'kyubi',spName:'九尾螺旋',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'旋風玉／ためるほど風刃→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',
   col:{skin:'#1a3f8a',belly:'#dceaff',wing:'#4aa8ff',horn:'#eaf4ff',eye:'#6ac0ff'},cs:8,desc:'スピード型。手に風の玉を作って突っ込む旋風玉と、敵へ曲がる風刃しゅりけん。特技で風の分身を呼ぶ。足が速く空中ジャンプが多い。必殺技で空を自在に飛び、追尾する星を放つ'},
  {name:'ヨミ',title:'時空竜',main:'warp',sp:'raitei',spName:'蒼雷天竜',spDur:7,spd:7.8,jump:11.8,puffs:4,hp:5,skill:'時空ねじれ／長押しですり抜け＋蒼雷穿',
   col:{skin:'#0b0b0f',belly:'#16161a',wing:'#3a3a42',horn:'#d8c89a',eye:'#e8cf8a'},cs:9,rim:0.3,desc:'トリック型。渦で敵を消し、攻撃をすり抜ける。すり抜け中に手へ雷をため、はなすと一直線に突き抜ける蒼雷穿。必殺技で時空の裂け目を開き、蒼雷の巨竜を一直線に突き抜けさせる'},
@@ -1470,7 +1470,7 @@ function moreEnemies(){const base=enemies.slice();const ok=['beetle','spiky','ba
 buildLevel=(f=>function(){f();moreEnemies()})(buildLevel);
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
- for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;if(window.FX29){FX29.iceN=0;iceReset()}clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();
+ for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;if(window.FX29){FX29.iceN=0;iceReset()}clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();clearFX36();
  boss=null;gate=null;chests.length=0;battles.length=0;EB.length=0;MB=null;
  // ---- 1. 風の草原（広い） ----
  isl(0,0,-20,38,62);
@@ -1648,7 +1648,7 @@ function activateSpecial(){
  if(a==='soul'){P.soulOn=true;P.soulT=0;P.soul=1}
  sfx('mode');sfx('boom');hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);toast(CH.spName+'！');
  ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9);
- if(a==='iceage')iceAgeStart();if(a==='ryuou')drStorm();if(a==='raitei')yomiSkyDragon();if(a==='kage'){makeClones();thunderDragon(P.pos.clone(),P.face)}if(a==='tenkou')P.pillarT=0.2;
+ if(a==='iceage')iceAgeStart();if(a==='ryuou')drStorm();if(a==='raitei')yomiSkyDragon();if(a==='kyubi')kyubiStart();if(a==='kage'){makeClones();thunderDragon(P.pos.clone(),P.face)}if(a==='tenkou')P.pillarT=0.2;
  for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z)<5)killEnemy(e);
 }
@@ -1687,7 +1687,7 @@ function respawn(){camYaw=Math.PI;
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
- for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
+ for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();clearFX36();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
  hero.visible=true;hero.rotation.set(0,Math.PI,0);time=Math.max(time,150);state='play';
  for(const s of solids)if(s.ride){const r=s.ride;r.seg=0;r.run=false;r.done=false;r.wait=0;r.idle=0;s.cx=r.home.x;s.cy=r.home.y;s.cz=r.home.z;bounds(s);s.mesh.position.copy(r.home)}
  if(boss&&boss.state!=='dead'&&checkpoint.z>-500){bossOn=false;boss.state='wait'}
@@ -1789,6 +1789,7 @@ function atkRelease(){
   if((P.ability==='light'||P.ability==='tenkou')&&P.beamT>0){P.beamCD=0.8;P.beamT=0}
   if(P.ability==='aura'){if(P.atkT<0.35&&P.armT<=0){P.armT=0.45;P.armHit=false;sfx('arm')}else if(P.atkT>=0.5){P.dashT=0.42;P.dashHit=false;sfx('dash');shake=0.4}}
   if(P.ability==='sage'&&P.atkT<0.3)sageShot();
+  if(P.ability==='kyubi'&&P.atkT<0.3)kyVolley();
   if(P.ability==='soul'&&P.soulOn&&!P.summonPress){if(P.atkT>=0.45)soulSpear();else soulClaw()}
   if(P.ability==='warp'||P.ability==='raitei'){if(P.atkT<0.3){if(P.ability==='raitei')yomiMiniDragon();else castVortex()}else if(P.atkT>=0.6)yomiRaikou();if(P.phaseT>0){P.phaseCD=1.2;P.phaseT=0}}
  }
@@ -2883,6 +2884,51 @@ function stepHard(dt){if(state!=='play')return;for(const e of enemies){if(!e.ali
  if(Math.hypot(nx-e.home.x,nz-e.home.z)>10)continue;
  if(!e.fly){let g=false;for(const s of solids)if(s.active&&s.kind==='ground'&&nx>s.min.x+0.4&&nx<s.max.x-0.4&&nz>s.min.z+0.4&&nz<s.max.z-0.4&&Math.abs(s.max.y-e.base.y)<0.1){g=true;break}if(!g)continue}
  e.base.x=nx;e.base.z=nz}}
+// ================= v36：シナト必殺技「九尾螺旋」（九本の尾から螺旋玉） =================
+const kyM=fresM('#ff4a10',{a:0.6,flow:3,k:1.5}),kyM2=fresM('#ff9a30',{a:0.5,flow:5,k:2});
+const kyCore=new THREE.MeshBasicMaterial({color:lin('#fff0c0').multiplyScalar(1.8),transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false});
+const KY={g:new THREE.Group(),tails:[]};hero.add(KY.g);
+{const sh=new THREE.Mesh(new THREE.IcosahedronGeometry(0.92,2),kyM);sh.scale.set(1,1.22,1);sh.position.y=0.75;KY.g.add(sh);KY.shell=sh;
+ KY.flames=[];for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.75,5),i%2?kyM:kyM2),a=i/14*Math.PI*2;c.position.set(Math.cos(a)*0.72,0.35+(i%3)*0.45,Math.sin(a)*0.72);c.userData={a,y:c.position.y,ph:i*1.3};KY.g.add(c);KY.flames.push(c)}
+ for(const s of [1,-1]){const h=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.75,5),kyM2);h.position.set(0.3*s,1.95,-0.05);h.rotation.set(-0.3,0,-0.4*s);KY.g.add(h)}
+ for(let k=0;k<9;k++){const segs=[];for(let j=0;j<8;j++){const b=new THREE.Mesh(shGeo,j%2?kyM:kyM2);b.scale.setScalar(0.36-j*0.026);KY.g.add(b);segs.push(b)}
+  const ball=mkRas(0.42);KY.g.add(ball);KY.tails.push({segs,ball,a:(k-4)/4*1.5,cd:0})}
+ KY.g.visible=false;hats.kyubi=KY.g}
+const _ky=new THREE.Vector3();
+function kyTailPos(T,o,j,out){const u=j/7,w=Math.sin(o*3+T.a*2+u*2)*0.25*u,ang=T.a+w;
+ const r=0.4+u*2.7,up=0.5+u*(0.6+Math.cos(T.a)*2.4)+Math.sin(o*2.2+T.a)*0.2*u;
+ return out.set(Math.sin(ang)*r*1.15,up,-0.4-u*1.1-Math.cos(ang)*u*0.4)}
+window.FX36={shots:[]};
+function kyubiStart(){sfx('boom');sfx('burstW');impact('#ff6a20',0.5);flashL(P.pos,'#ff7a2a',10,1);
+ for(let i=0;i<90;i++){const a=rnd()*6.28,s=6+rnd()*10;spawn(P.pos.x,P.pos.y+0.8,P.pos.z,Math.cos(a)*s,rnd()*9,Math.sin(a)*s,0.6,0.8,1.2,11)}
+ for(const T of KY.tails)T.cd=0;P.kyFire=0}
+function kyFire(T){if(T.cd>0)return false;T.cd=0.9;T.ball.updateWorldMatrix(true,false);const wp=T.ball.getWorldPosition(v(0,0,0));
+ const m=mkRas(0.7);m.position.copy(wp);lvl.add(m);
+ const used=FX36.used||(FX36.used=new Set());const tg=nearT(P.pos.x,P.pos.y,P.pos.z,24,undefined,undefined,0,used);if(tg&&tg!==boss)used.add(tg);
+ const fx=Math.sin(P.face),fz=Math.cos(P.face),sx=Math.cos(P.face),sz=-Math.sin(P.face),sd=T.a*0.35;
+ FX36.shots.push({m,tg,t:0,vel:v((fx+sx*sd)*20,3+rnd()*2,(fz+sz*sd)*20)});
+ for(let i=0;i<6;i++)spawn(wp.x,wp.y,wp.z,(rnd()-0.5)*4,(rnd()-0.5)*4,(rnd()-0.5)*4,0.3,0.35,0.05,11);return true}
+function kyVolley(){FX36.used=new Set();let n=0;for(const T of KY.tails)if(kyFire(T))n++;if(n){sfx('wind');sfx('star');shake=Math.max(shake,0.25);popText(v(P.pos.x,P.pos.y+2.4,P.pos.z),'九尾螺旋・'+n+'連','#ffb040')}}
+function stepFX36(dt){
+ for(const T of KY.tails)T.cd=Math.max(0,T.cd-dt);
+ if(KY.g.visible){const o=performance.now()/1000;KY.shell.scale.set(1+Math.sin(o*9)*0.04,1.22+Math.sin(o*7)*0.06,1.05);kyM.uniforms.uA.value=0.55+0.1*Math.sin(o*12);
+  KY.flames.forEach(c=>{const d=c.userData;c.position.y=d.y+((o*1.6+d.ph)%1)*0.5;c.scale.y=1+Math.sin(o*10+d.ph)*0.3});
+  for(const T of KY.tails){T.segs.forEach((b,j)=>kyTailPos(T,o,j,b.position));kyTailPos(T,o,8.3,T.ball.position);
+   const r=T.cd<=0;T.ball.visible=r||T.cd<0.3;T.ball.scale.setScalar(0.42*(r?1:1-T.cd/0.3));spinRas(T.ball,dt)}
+  if(rnd()<0.6){const T=KY.tails[(rnd()*9)|0];T.segs[7].getWorldPosition(_ky);spawn(_ky.x,_ky.y,_ky.z,(rnd()-0.5)*2,1+rnd()*2,(rnd()-0.5)*2,0.3,0.4,0.05,11)}}
+ // 長押し：尾から連射
+ if(state==='play'&&P.ability==='kyubi'&&P.atk&&P.atkT>=0.3){P.kyFire=(P.kyFire||0)-dt;if(P.kyFire<=0){P.kyFire=0.09;if(!FX36.used||rnd()<0.1)FX36.used=new Set();
+  const T=KY.tails.filter(x=>x.cd<=0);if(T.length){kyFire(T[(rnd()*T.length)|0]);sfx('wind')}}}
+ for(const s of FX36.shots){s.t+=dt;spinRas(s.m,dt);const p=s.m.position;
+  if(s.tg&&tAlive(s.tg)&&s.t>0.08){const q=tPos(s.tg,_ky);q.y=(s.tg===boss?boss.p.y+2:s.tg.p.y+(s.tg.h||1)/2);const dx=q.x-p.x,dy=q.y-p.y,dz=q.z-p.z,d=Math.hypot(dx,dy,dz)||1,k=Math.min(1,dt*7);
+   s.vel.x+=(dx/d*24-s.vel.x)*k;s.vel.y+=(dy/d*24-s.vel.y)*k;s.vel.z+=(dz/d*24-s.vel.z)*k}else s.vel.y-=dt*4;
+  p.addScaledVector(s.vel,dt);if(rnd()<0.6)spawn(p.x,p.y,p.z,0,0.5,0,0.25,0.35,0.05,8);
+  let hit=s.t>1.6||hitSolid(p);
+  if(!hit)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+(e.h||1)/2-p.y,e.p.z-p.z)<(e.r||0.6)+0.6){hit=true;break}
+  if(!hit&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+0.6&&p.y<boss.p.y+boss.h+0.5)hit=true;
+  if(hit){s.dead=true;lvl.remove(s.m);rasBoom(p.clone(),false)}}
+ FX36.shots=FX36.shots.filter(s=>!s.dead)}
+function clearFX36(){if(!window.FX36)return;for(const s of FX36.shots)lvl.remove(s.m);FX36.shots.length=0}
 function inhalePress(){if(state!=='play')return;if(P.mouth){spit();return}if(!P.stone)P.inhale=true}
 function inhaleRelease(){P.inhale=false}
 function poundPress(){
@@ -3056,7 +3102,7 @@ function loop(){
   P.coyote=P.ground?0.1:Math.max(0,P.coyote-dt);
   if(P.jumpBuf>0&&P.pound===0&&!rooted){
    if(P.coyote>0){P.vel.y=P.ability==='aura'?Math.max(13.5,CH.jump+1.5):CH.jump;P.coyote=0;P.jumpBuf=0;P.ground=null;P.puffs=0;sfx('jump');P.sq=-1;P.slideT=0}
-   else if((P.puffs<PUFFS||P.ability==='sage')&&!P.mouth&&!P.stone){P.vel.y=Math.max(P.vel.y,7.2);P.puffs++;P.jumpBuf=0;P.flapA=1;sfx('jump2');ringFX(P.pos.x,P.pos.y+0.3,P.pos.z,0.6);for(let i=0;i<10;i++)spawn(P.pos.x,P.pos.y+0.4,P.pos.z,(rnd()-0.5)*7,-3,(rnd()-0.5)*7,0.35,0.35,0.9,7)}
+   else if((P.puffs<PUFFS||P.ability==='sage'||P.ability==='kyubi')&&!P.mouth&&!P.stone){P.vel.y=Math.max(P.vel.y,7.2);P.puffs++;P.jumpBuf=0;P.flapA=1;sfx('jump2');ringFX(P.pos.x,P.pos.y+0.3,P.pos.z,0.6);for(let i=0;i<10;i++)spawn(P.pos.x,P.pos.y+0.4,P.pos.z,(rnd()-0.5)*7,-3,(rnd()-0.5)*7,0.35,0.35,0.9,7)}
   }
   if(P.dashT>0){P.dashT-=dt;P.vel.x=fx*22;P.vel.z=fz*22;P.vel.y=Math.max(P.vel.y,0);if(rnd()<0.4)ghostFX(CH.col.eye,0.3);radial=Math.max(radial,0.5);
    for(let i=0;i<4;i++)spawn(P.pos.x+(rnd()-0.5),P.pos.y+0.3+rnd()*1.2,P.pos.z+(rnd()-0.5),-fx*6,1,-fz*6,0.35,0.6,0.2,11)}
@@ -3071,7 +3117,7 @@ function loop(){
    else{
     const g=(P.vel.y>0&&!P.jumpHeld&&!P.spring)?62:30;P.vel.y-=g*dt;
     if(P.jumpHeld&&P.puffs>0&&P.vel.y<-2.6)P.vel.y=-2.6;
-    if(P.ability==='sage'&&P.jumpHeld&&!P.ground&&P.vel.y<-1)P.vel.y=-1;
+    if((P.ability==='sage'||P.ability==='kyubi')&&P.jumpHeld&&!P.ground&&P.vel.y<-1)P.vel.y=-1;
     P.vel.y=Math.max(P.vel.y,-30);
    }
   }
@@ -3551,7 +3597,7 @@ function loop(){
    if(P.clawT>0){const swing=i===(P.clawN%2?0:1);if(swing){const q=1-P.clawT/0.35;rx=-1.6+q*2.6}}
    if(chargeSp&&i===0)rx=-2.6;a.rotation.x=rx});
  }
- _em.setRGB(P.ability==='aura'?0.35:P.ability==='sage'||P.ability==='tenkou'?0.28:P.ability==='kage'?0.18:0,P.ability==='aura'?0.12:P.ability==='sage'||P.ability==='tenkou'?0.24:0,P.ability==='sage'||P.ability==='tenkou'?0.08:P.ability==='kage'?0.03:0);for(const m of skinMats)m.emissive.copy(_em);
+ _em.setRGB(P.ability==='aura'||P.ability==='kyubi'?0.35:P.ability==='sage'||P.ability==='tenkou'?0.28:P.ability==='kage'?0.18:0,P.ability==='aura'||P.ability==='kyubi'?0.12:P.ability==='sage'||P.ability==='tenkou'?0.24:0,P.ability==='sage'||P.ability==='tenkou'?0.08:P.ability==='kage'?0.03:0);for(const m of skinMats)m.emissive.copy(_em);
  if(AU.g.visible){
   const glow=P.atk&&P.atkT>=0.5?1.5:1;auraM.uniforms.uA.value=(0.62+0.15*Math.sin(t*12))*glow;AU.shell.scale.set(1+Math.sin(t*9)*0.04,1.2+Math.sin(t*7)*0.06,1.05);
   AU.flames.forEach(c=>{const u=c.userData,k=(t*2.2+u.ph)%1;c.position.y=u.y+k*0.9;c.scale.set(1-k*0.6,1+Math.sin(t*15+u.ph)*0.3,1-k*0.6)});
@@ -3596,7 +3642,7 @@ function loop(){
  for(const f of flights){f.t+=rdt;f.L.intensity=f.t<f.d?f.I*(1-f.t/f.d):0}
  for(const g of ghosts){if(!g.w)continue;g.t+=rdt;const k=g.t/g.d;if(k>=1){scene.remove(g.w);g.w=null;continue}g.m.uniforms.uA.value=0.9*(1-k);g.w.scale.setScalar(1+k*0.15)}
  for(let i=slashes.length-1;i>=0;i--){const q=slashes[i];q.t+=rdt;const k=q.t/0.28;if(k>=1){scene.remove(q.m);q.m.material.dispose();slashes.splice(i,1);continue}q.m.material.uniforms.uA.value=1-k;q.m.scale.y=1.1*q.w*(1-k*0.7)}
- stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX27(dt);stepFX28(dt);stepFX29(dt);stepFX31(dt);stepFX34(dt);stepHard(dt);
+ stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX27(dt);stepFX28(dt);stepFX29(dt);stepFX31(dt);stepFX34(dt);stepFX36(dt);stepHard(dt);
 
  // カメラ
  shake=Math.max(0,shake-dt*2);
