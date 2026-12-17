@@ -3599,10 +3599,10 @@ function loop(){
   camLook.set(P.pos.x+0.2,P.pos.y-0.3,P.pos.z);
  }else if(state!=='dying'||P.pos.y>-10){
   const tyy=Math.max(P.pos.y,-4);
-  camPos.x+=(P.pos.x*0.8-camPos.x)*Math.min(1,dt*4);
+  camPos.x+=(P.pos.x-camPos.x)*Math.min(1,dt*5);
   camPos.y+=(tyy+oy-camPos.y)*Math.min(1,dt*3);
   camPos.z+=(P.pos.z+oz-camPos.z)*Math.min(1,dt*5);
-  camLook.set(P.pos.x*0.85,tyy+1,P.pos.z-5);
+  camLook.set(camPos.x,camPos.y-oy+1,camPos.z-oz-5);
   if(LOOK&&state==='play'){const R=Math.hypot(oy,oz)*camZoom,hc=Math.cos(camPitch)*R,fx=Math.sin(camYaw),fz=Math.cos(camYaw);
    camPos.set(P.pos.x-fx*hc,tyy+1+Math.sin(camPitch)*R,P.pos.z-fz*hc);camLook.set(P.pos.x,tyy+1.2,P.pos.z)}
  }
