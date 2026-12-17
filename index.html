@@ -270,7 +270,7 @@ const sun=new THREE.DirectionalLight(lin('#ffaa6a'),2.1);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:130});sun.shadow.bias=-0.0006;
 scene.add(sun,sun.target);
-const cam=new THREE.PerspectiveCamera(52,1,0.1,900);
+const cam=new THREE.PerspectiveCamera(52,1,0.3,900);
 let composer=null,bloom=null,baseFov=52,fxPass=null,aiPass=null;
 const FXShader={uniforms:{tDiffuse:{value:null},uW:{value:[0,1,2,3].map(()=>new THREE.Vector4())},uS:{value:[new THREE.Vector4(),new THREE.Vector4()]},uAsp:{value:1},uChroma:{value:0},uRadial:{value:0},uRC:{value:new THREE.Vector2(0.5,0.5)},uTm:{value:0},uImp:{value:0},uImC:{value:new THREE.Color(1,1,1)}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -2587,7 +2587,7 @@ function rubberRush(x,y,z,fx,fz){sfx('jump2');for(let i=0;i<8;i++){const f=mkFis
 // ================= v29：ヒョウガ（氷河の白熊）・シナト4段階目 =================
 var FX29={spears:[],birds:[],roads:[],waves:[],beast:[],iceN:0};
 const iceSolidM=new THREE.MeshStandardMaterial({color:lin('#cdeeff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.35,roughness:0.42,metalness:0.05,flatShading:true});
-const iceRoadM=new THREE.MeshStandardMaterial({color:lin('#bfe6ff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.3,roughness:0.55,metalness:0.0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+const iceRoadM=new THREE.MeshStandardMaterial({color:lin('#bfe6ff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.3,roughness:0.55,metalness:0.0,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-60,depthWrite:false});
 const iceRoadGeo=(()=>{const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(0,0,0.5);return g})();
 const iceGlowM=new THREE.MeshStandardMaterial({color:lin('#e8faff'),emissive:lin('#4ab8ff'),emissiveIntensity:0.9,roughness:0.05,metalness:0.2,flatShading:true});
 const icicleGeo=new THREE.ConeGeometry(0.22,1,5);
@@ -2622,7 +2622,7 @@ function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.5;const [fx,fz]=aimFace(16
  const L=(7+pw*13)*(IA()?1.5:1),y=slope>0?P.pos.y-0.3:P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.3);flashL(P.pos,'#9af4ff',3,0.25);
  popText(P.pos,slope>0?'氷界・昇り階段':slope<0?'氷界・降り階段':pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
  const W=IA()?4.2:3;let sh=null;
- if(!slope){FX29.rn=((FX29.rn||0)+1)%12;sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.1+FX29.rn*0.008,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);lvl.add(sh)}
+ if(!slope){FX29.rn=((FX29.rn||0)+1)%12;sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.1+FX29.rn*0.008,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.renderOrder=1+(FX29.rc=(FX29.rc||0)+1);sh.scale.set(W,1,0.01);lvl.add(sh)}
  FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W,sh,slope})}
 function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);if(r.sh)r.sh.scale.z=Math.max(0.01,nd+1.2);
  while(r.d<nd){r.d+=1.5;const x=r.x+r.fx*r.d,z=r.z+r.fz*r.d,px=-r.fz,pz=r.fx,ty=r.y+r.slope*r.d;
@@ -2656,8 +2656,8 @@ function stepBird(b,dt){b.t+=dt;const p=b.g.position;
   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<4.5)freezeEnemy(e);{iceCrystals(p.x,b.y0,p.z,9,1.4);FX29.iceN++}}}
 // 必殺：氷河期（周囲一帯を凍らせる）
 function iceAgeStart(){const p=P.pos.clone();sfx('freeze');sfx('boom');sfx('pound');impact('#ffffff',1);shake=Math.max(shake,1);hitStop=Math.max(hitStop,0.1);
- const disc=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:lin('#dff4ff'),emissive:lin('#2a6ad8'),emissiveIntensity:0.3,roughness:0.05,metalness:0.3,transparent:true,opacity:0.7}));
- disc.rotation.x=-Math.PI/2;disc.position.set(p.x,p.y+0.04,p.z);disc.receiveShadow=true;lvl.add(disc);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:lin('#dff4ff'),emissive:lin('#2a6ad8'),emissiveIntensity:0.3,roughness:0.5,metalness:0.05,transparent:true,opacity:0.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-60}));
+ disc.rotation.x=-Math.PI/2;disc.position.set(p.x,p.y+0.11,p.z);disc.renderOrder=2;lvl.add(disc);
  FX29.waves.push({p,disc,t:0,R:0,hitB:false})}
 function stepWave(w,dt){w.t+=dt;const R=Math.min(26,w.t*24);w.disc.scale.setScalar(Math.max(0.01,R));
  for(let i=0;i<12;i++){const a=rnd()*6.28;spawn(w.p.x+Math.cos(a)*R,w.p.y+0.2,w.p.z+Math.sin(a)*R,0,3+rnd()*4,0,0.6,0.6,0.05,5)}
