@@ -224,12 +224,12 @@ const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice'
 const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',shadow:'シャドウ',kage:'雷竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
 const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 冷気／長押しで凍える息',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
- wind:'J 旋風玉で突進／長押しでためて風刃しゅりけん',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと黒雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
+ wind:'J 旋風玉／長押しで風刃しゅりけん→大玉風刃しゅりけん→惑星旋風玉',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと黒雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
  aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
  {name:'ホムラ',title:'炎竜爪の獅子',main:'fire',sp:'aura',spName:'炎竜王',spDur:12,spd:8,jump:12,puffs:4,hp:5,skill:'炎竜爪／ためて火拳砲',
   col:{skin:'#b8261a',belly:'#2a1416',wing:'#ff5a1a',horn:'#ffd27a',eye:'#ff9a2a'},cs:11,desc:'格闘型。炎の竜の爪で敵をつかんで爆砕し、ためると巨大な炎の拳を撃ち出す。必殺技で炎竜王の衣をまとい、巨大な竜の爪で暴れる'},
- {name:'シナト',title:'嵐の隼',main:'wind',sp:'sage',spName:'星導',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'旋風玉／ためて風刃しゅりけん（敵へ曲がる）',
+ {name:'シナト',title:'嵐の隼',main:'wind',sp:'sage',spName:'星導',spDur:12,spd:9.6,jump:12.6,puffs:6,hp:4,skill:'旋風玉／ためるほど風刃しゅりけん→大玉→惑星旋風玉',
   col:{skin:'#1a3f8a',belly:'#dceaff',wing:'#4aa8ff',horn:'#eaf4ff',eye:'#6ac0ff'},cs:8,desc:'スピード型。手に風の玉を作って突っ込む旋風玉と、敵へ曲がる風刃しゅりけん。特技で風の分身を呼ぶ。足が速く空中ジャンプが多い。必殺技で空を自在に飛び、追尾する星を放つ'},
  {name:'ヨミ',title:'時空竜',main:'warp',sp:'soul',spName:'竜霊顕現',spDur:7,spd:7.8,jump:11.8,puffs:4,hp:5,skill:'時空ねじれ／長押しですり抜け＋黒雷穿',
   col:{skin:'#0b0b0f',belly:'#16161a',wing:'#3a3a42',horn:'#d8c89a',eye:'#e8cf8a'},cs:9,rim:0.3,desc:'トリック型。渦で敵を消し、攻撃をすり抜ける。すり抜け中に手へ雷をため、はなすと一直線に突き抜ける黒雷穿。必殺技で巨大な竜霊をまとう'},
@@ -1104,32 +1104,87 @@ const SG={g:new THREE.Group()};hero.add(SG.g);
  SG.orbs=[];for(let i=0;i<5;i++){const o=new THREE.Mesh(starGeo,sageOrbM);o.scale.setScalar(0.42);SG.ring.add(o);SG.orbs.push(o)}
  SG.shield=new THREE.Mesh(new THREE.SphereGeometry(1.5,20,14),fresM('#ffe890',{a:0.7}));SG.shield.position.y=0.75;SG.shield.visible=false;SG.g.add(SG.shield);
  SG.g.visible=false;hats.sage=SG.g}
-// 竜霊のよろい
-const spM=fresM('#5a8aff',{a:0.55,k:1.7});
-const spE=new THREE.MeshBasicMaterial({color:lin('#e8f4ff').multiplyScalar(2)});
-const spirit=new THREE.Group();spirit.visible=false;hero.add(spirit);
+// 竜霊のよろい（漆黒と金の時空竜）
+const spM=fresM('#ffcf6a',{a:0.1,k:1.8});
+const spE=new THREE.MeshBasicMaterial({color:lin('#fff2c0').multiplyScalar(2.2)});
+const spD=new THREE.MeshStandardMaterial({color:0x08080c,metalness:0.15,roughness:0.55,emissive:lin('#030304')});
+const spG=new THREE.MeshStandardMaterial({color:lin('#c9a24a'),metalness:1,roughness:0.3,emissive:lin('#1e1404')});
+const spMane=flowM('#ffe6a0','#1a1206',{speed:4,a:0.85});
+const spirit=new THREE.Group();spirit.visible=false;hero.add(spirit);spirit.rotation.y=Math.PI;spirit.scale.setScalar(1.1);
 const SP={};
 {
  const part=(o,x,y,z,p=spirit)=>{o.position.set(x,y,z);p.add(o);return o};
- SP.base=part(new THREE.Mesh(new THREE.TorusGeometry(1.9,0.08,6,40),spM),0,0.1,0);SP.base.rotation.x=Math.PI/2;
- SP.torso=new THREE.Group();part(SP.torso,0,0,-0.5);
- const tm=new THREE.Mesh(new THREE.IcosahedronGeometry(1.3,1),spM);tm.scale.set(1.15,1.6,0.9);tm.position.y=2.4;SP.torso.add(tm);
- for(let i=0;i<5;i++){const sp=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.7,4),spM);sp.position.set(0,1.4+i*0.55,-1.05);sp.rotation.x=-0.6;SP.torso.add(sp)}
- SP.head=new THREE.Group();part(SP.head,0,4.6,0.3);
- const hm=new THREE.Mesh(new THREE.IcosahedronGeometry(0.85,0),spM);hm.scale.set(1,0.8,1.3);SP.head.add(hm);
- const sn=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.5,1),spM);sn.position.set(0,-0.15,1.05);SP.head.add(sn);
- for(const s of [1,-1]){const hn=new THREE.Mesh(new THREE.ConeGeometry(0.16,1.3,5),spM);hn.position.set(0.45*s,0.6,-0.5);hn.rotation.set(-1.1,0,-0.3*s);SP.head.add(hn);
-  const ey=new THREE.Mesh(new THREE.SphereGeometry(0.11,8,6),spE);ey.position.set(0.32*s,0.15,0.85);ey.scale.set(1.4,0.7,1);SP.head.add(ey)}
- SP.arms=[1,-1].map(s=>{const a=new THREE.Group();part(a,1.75*s,3.3,0);
-  const up=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.26,1.9,8),spM);up.position.set(0,-0.8,0.3);up.rotation.x=0.4;a.add(up);
-  for(let i=-1;i<=1;i++){const cl=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.75,5),spM);cl.position.set(i*0.22,-1.75,0.95);cl.rotation.x=Math.PI/2-0.3;a.add(cl)}
+ const dual=(geo,p,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(rx,ry,rz);g.scale.set(sx,sy,sz);p.add(g);
+  g.add(new THREE.Mesh(geo,spD));const s=new THREE.Mesh(geo,spM);s.scale.setScalar(1.06);g.add(s);return g};
+ const gold=(geo,p,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,spG);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.scale.set(sx,sy,sz);p.add(m);return m};
+ const S=(r,a=20,b=16)=>new THREE.SphereGeometry(r,a,b),C=(r,h,n=10)=>new THREE.ConeGeometry(r,h,n);
+ // 足元：時空の魔法陣
+ SP.base=new THREE.Group();part(SP.base,0,0.08,0);
+ {const r1=new THREE.Mesh(new THREE.TorusGeometry(2.3,0.05,6,64),spE);r1.rotation.x=Math.PI/2;SP.base.add(r1);
+  const r2=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.03,6,64),spM);r2.rotation.x=Math.PI/2;SP.base.add(r2);
+  const dm=dsM('#ffd27a','#000000',0.9);dm.depthWrite=false;SP.disc=dm;const dk=new THREE.Mesh(new THREE.CircleGeometry(2.25,48),dm);dk.rotation.x=-Math.PI/2;dk.position.y=0.01;SP.base.add(dk);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,m=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.04,i%3?0.25:0.5),spE);m.position.set(Math.cos(a)*2.03,0.02,Math.sin(a)*2.03);m.rotation.y=-a;SP.base.add(m)}}
+ // 胴体
+ SP.torso=new THREE.Group();part(SP.torso,0,0,-0.6);
+ dual(S(1.25),SP.torso,0,2.55,0.1,0.22,0,0,0.88,1.38,0.78);
+ dual(S(0.8),SP.torso,0,1.25,-0.15,0,0,0,0.95,0.95,0.85);
+ for(let i=0;i<3;i++)gold(new THREE.CylinderGeometry(0.9-i*0.1,0.97-i*0.1,0.07,24,1,true),SP.torso,0,1.9+i*0.55,0.2,0.2,0,0,1,1,0.55);
+ gold(new THREE.OctahedronGeometry(0.32,0),SP.torso,0,2.7,1.05,0,0,0,1,1.3,0.5);const core=new THREE.Mesh(S(0.16,12,10),spE);core.position.set(0,2.7,1.2);SP.torso.add(core);SP.core=core;
+ for(let i=0;i<7;i++){const g=dual(C(0.2,0.9,6),SP.torso,0,1.1+i*0.52,-1.05-Math.sin(i/6*Math.PI)*0.2,-0.75);gold(C(0.08,0.35,6),g,0,0.42,0)}
+ // 首と頭
+ SP.neck=new THREE.Group();part(SP.neck,0,3.6,-0.3);
+ for(let i=0;i<4;i++)dual(S(0.55-i*0.05),SP.neck,0,i*0.32,0.18+i*0.16);
+ SP.head=new THREE.Group();part(SP.head,0,5,0.55);
+ dual(S(0.8),SP.head,0,0,0,0,0,0,1,0.78,1.15);
+ dual(C(0.55,1.7,12),SP.head,0,-0.1,1.15,Math.PI/2,0,0,1,1,0.62);
+ SP.jaw=new THREE.Group();SP.jaw.position.set(0,-0.38,0.35);SP.head.add(SP.jaw);dual(C(0.42,1.45,10),SP.jaw,0,0,0.75,Math.PI/2,0,0,1,1,0.45);
+ for(let i=0;i<5;i++)for(const s of [-1,1]){const tt=new THREE.Mesh(C(0.035,0.16,4),spE);tt.position.set(0.2*s*(1-i*0.12),-0.25,0.95+i*0.2);tt.rotation.x=Math.PI;SP.head.add(tt)}
+ for(const s of [1,-1]){
+  const ey=new THREE.Mesh(S(0.1,10,8),spE);ey.position.set(0.42*s,0.12,0.62);ey.scale.set(1.9,0.55,1);ey.rotation.set(0,0.5*s,-0.3*s);SP.head.add(ey);
+  gold(new THREE.BoxGeometry(0.5,0.07,0.12),SP.head,0.36*s,0.3,0.6,0,0.45*s,0.35*s);
+  for(let k=0;k<3;k++){const hg=new THREE.Group();hg.position.set(0.34*s+0.12*s*k,0.45-k*0.12,-0.3-k*0.25);hg.rotation.set(-1.25+k*0.2,0,-0.35*s-k*0.25*s);SP.head.add(hg);
+   const L=1.9-k*0.45;for(let j=0;j<5;j++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(0.11*(1-j/5)*(1-k*0.2),0.13*(1-j/5)*(1-k*0.2)+0.01,L/5+0.02,8),j>2?spE:spG);seg.position.set(0,L/5*(j+0.5),-Math.pow(j/5,2)*0.6);seg.rotation.x=-j*0.12;hg.add(seg)}}
+  for(let k=0;k<3;k++)gold(C(0.06,0.5,5),SP.head,0.55*s,-0.15-k*0.12,0.1-k*0.15,0.3,0,-1.2*s)}
+ SP.mane=[];for(let i=0;i<9;i++){const a=(i/8-0.5)*2.4,m=new THREE.Mesh(C(0.16,1.3,8,1,true),spMane);m.position.set(Math.sin(a)*0.55,0.25+Math.cos(a)*0.2,-0.55);m.rotation.set(-1.9,0,-a*0.6);SP.head.add(m);SP.mane.push(m)}
+ // 腕（金の長い爪）
+ SP.arms=[1,-1].map(s=>{const a=new THREE.Group();part(a,1.45*s,3.45,0.1);
+  dual(S(0.42),a,0,0,0,0,0,0,1.1,0.85,1);for(let k=0;k<3;k++)gold(C(0.12,0.7,6),a,0.3*s,0.4+k*0.05,-0.25+k*0.25,-0.3,0,-0.6*s);
+  dual(new THREE.CylinderGeometry(0.26,0.18,1.9,14),a,0,-0.8,0.3,0.4);gold(new THREE.CylinderGeometry(0.25,0.29,0.45,14),a,0,-1.25,0.5,0.4);
+  for(let i=0;i<4;i++){const cl=new THREE.Group();cl.position.set((i-1.5)*0.18,-1.78,0.95);cl.rotation.set(Math.PI/2-0.35,0,(i-1.5)*0.15);a.add(cl);
+   const c1=new THREE.Mesh(C(0.08,0.95,6),spG);c1.position.y=0.4;cl.add(c1);const c2=new THREE.Mesh(C(0.04,0.5,5),spE);c2.position.y=0.75;cl.add(c2)}
   return a});
  const spear=new THREE.Group();const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,3,6),spE);sh.rotation.x=Math.PI/2;spear.add(sh);
  const tp=new THREE.Mesh(new THREE.ConeGeometry(0.3,1,4),spE);tp.rotation.x=Math.PI/2;tp.position.z=1.9;spear.add(tp);
  spear.position.set(0,-1.9,0.9);spear.visible=false;SP.arms[0].add(spear);SP.spear=spear;
- SP.wings=[1,-1].map(s=>{const w=new THREE.Group();part(w,0.9*s,3.7,-1.1);w.scale.x=s;const m=new THREE.Mesh(wingGeo,spM);m.scale.setScalar(3.2);m.rotation.y=Math.PI/2;w.add(m);return w});
- SP.stages0=0;SP.stages=[[SP.base,0],[SP.torso,0.12],[SP.arms[0],0.25],[SP.arms[1],0.25],[SP.head,0.38],[SP.wings[0],0.5],[SP.wings[1],0.5]];
+ // 翼（骨は金、膜は漆黒）
+ const wmM=new THREE.MeshStandardMaterial({color:0x08080c,metalness:0.1,roughness:0.6,transparent:true,opacity:0.94,side:THREE.DoubleSide,emissive:lin('#1a1206')});
+ SP.wings=[1,-1].map(s=>{const w=new THREE.Group();part(w,0.95*s,3.9,-1.15);w.scale.x=s;
+  const bones=[[0.5,3.6],[0.15,3.2],[-0.25,2.7],[-0.65,2.1]],tips=[];
+  for(const [ang,len] of bones){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.15,len,8),spG);const dx=Math.cos(ang),dy=Math.sin(ang);b.position.set(dx*len/2,dy*len/2,-0.3);b.rotation.z=ang-Math.PI/2;w.add(b);
+   tips.push([dx*len,dy*len]);const cl=new THREE.Mesh(C(0.07,0.4,5),spE);cl.position.set(dx*len,dy*len,-0.3);cl.rotation.z=ang-Math.PI/2;w.add(cl)}
+  const sh=new THREE.Shape();sh.moveTo(0,0);for(let i=0;i<tips.length;i++){const [x,y]=tips[i];sh.lineTo(x,y);if(i<tips.length-1){const [nx,ny]=tips[i+1];sh.quadraticCurveTo((x+nx)*0.35,(y+ny)*0.35,nx,ny)}}sh.lineTo(0,-0.4);
+  const mg=new THREE.ShapeGeometry(sh,12);const mem=new THREE.Mesh(mg,wmM);mem.position.z=-0.32;w.add(mem);const rim=new THREE.Mesh(mg,spM);rim.position.z=-0.3;w.add(rim);
+  return w});
+ // 尾
+ SP.tail=new THREE.Group();part(SP.tail,0,0.9,-1.4);SP.tailSeg=[];
+ for(let i=0;i<10;i++){const g=dual(S(0.42*(1-i/12),12,10),SP.tail,0,0,0,0,0,0,1,0.85,1.5);SP.tailSeg.push(g);if(i%2===0)gold(C(0.06,0.35,5),g,0,0.38*(1-i/12),0)}
+ {const tip=new THREE.Mesh(C(0.15,0.9,6),spG);SP.tailSeg[9].add(tip);tip.rotation.x=-Math.PI/2;tip.position.z=-0.5}
+ // 背中の時計輪（時空の輪）
+ SP.halo=new THREE.Group();part(SP.halo,0,4.1,-1.9);
+ {SP.halo.add(new THREE.Mesh(new THREE.TorusGeometry(1.7,0.06,8,72),spG));const r2=new THREE.Mesh(new THREE.TorusGeometry(1.45,0.025,6,72),spE);SP.halo.add(r2);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,m=new THREE.Mesh(new THREE.BoxGeometry(0.06,i%3?0.22:0.42,0.05),spE);m.position.set(Math.cos(a)*1.58,Math.sin(a)*1.58,0);m.rotation.z=a-Math.PI/2;SP.halo.add(m)}
+  SP.hands=[1.3,0.9].map((L,i)=>{const h=new THREE.Group();SP.halo.add(h);const m=new THREE.Mesh(new THREE.BoxGeometry(0.07,L,0.04),i?spE:spG);m.position.y=L/2;h.add(m);return h})}
+ SP.stages=[[SP.base,0],[SP.tail,0.08],[SP.torso,0.12],[SP.arms[0],0.25],[SP.arms[1],0.25],[SP.neck,0.3],[SP.head,0.38],[SP.wings[0],0.5],[SP.wings[1],0.5],[SP.halo,0.55]];
 }
+// 竜霊の追加アニメ（尾・顎・たてがみ・時計輪）
+let spT27=0;
+function stepSpirit(dt){if(!spirit.visible)return;spT27+=dt;const t=spT27;
+ SP.disc.uniforms.uT.value+=dt*1.5;SP.halo.rotation.z=t*0.25;SP.hands[0].rotation.z=-t*2.4;SP.hands[1].rotation.z=-t*0.4;
+ SP.tailSeg.forEach((g,i)=>g.position.set(Math.sin(t*2.2-i*0.55)*0.12*i,Math.sin(t*1.6-i*0.4)*0.08*i-i*0.04,-i*0.42));
+ SP.mane.forEach((m,i)=>{m.scale.set(1,1+Math.sin(t*9+i)*0.18,1)});
+ SP.jaw.rotation.x=P.clawT>0?0.55:0.08+Math.sin(t*1.5)*0.05;SP.core.scale.setScalar(1+Math.sin(t*6)*0.2);
+ SP.neck.position.y=3.6+Math.sin(t*2)*0.06;SP.head.position.y=5+Math.sin(t*2-0.4)*0.1;
+ if(rnd()<0.5&&state==='play'){const a=rnd()*6.28,r=1.2+rnd()*1.3;spawn(P.pos.x+Math.cos(a)*r,P.pos.y+0.2,P.pos.z+Math.sin(a)*r,0,2+rnd()*2,0,0.8,0.25,0.02,rnd()<0.5?9:2)}}
 const stoneMesh=new THREE.Mesh(new THREE.IcosahedronGeometry(0.75,0),M('#8a8a92'));stoneMesh.position.y=0.65;stoneMesh.castShadow=true;stoneMesh.visible=false;hero.add(stoneMesh);
 for(const k in hats)hats[k].visible=false;
 for(const k of ['fire','ice','wind','warp','needle','stone'])hats[k]=new THREE.Group();
@@ -1323,7 +1378,7 @@ function ruin(x,top,z,h,r=1){const g=new THREE.Group(),c=new THREE.Mesh(new THRE
  const cap=new THREE.Mesh(new THREE.BoxGeometry(r*2.4,0.5,r*2.4),mat.stone);cap.position.y=h;cap.castShadow=true;g.add(cap);const rn=new THREE.Mesh(new THREE.TorusGeometry(r*0.95,0.08,4,16),mat.lampOn);rn.rotation.x=Math.PI/2;rn.position.y=h-1.2;g.add(rn);g.position.set(x,top,z);lvl.add(g)}
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
- for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();clearFX26();
+ for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();clearFX26();clearFX27();
  boss=null;gate=null;chests.length=0;battles.length=0;EB.length=0;MB=null;
  // ---- 1. 風の草原（広い） ----
  isl(0,0,-20,38,62);
@@ -1536,7 +1591,7 @@ function respawn(){
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
- for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
+ for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();clearFX27();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
  hero.visible=true;hero.rotation.set(0,Math.PI,0);time=Math.max(time,150);state='play';
  for(const s of solids)if(s.ride){const r=s.ride;r.seg=0;r.run=false;r.done=false;r.wait=0;r.idle=0;s.cx=r.home.x;s.cy=r.home.y;s.cz=r.home.z;bounds(s);s.mesh.position.copy(r.home)}
  if(boss&&boss.state!=='dead'&&checkpoint.z>-500){bossOn=false;boss.state='wait'}
@@ -1678,7 +1733,7 @@ function releaseWind(){
   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x-fx*2.4,e.p.z-P.pos.z-fz*2.4)<2.6&&Math.abs(e.p.y-P.pos.y)<2)killEnemy(e);
   return;
  }
- const pw=Math.min(1,P.charge);P.windCD=0.7;sfx('wind');
+ if(P.charge>=2.4){windPlanet();P.windCD=1;return}const pw=Math.min(1,P.charge);P.windCD=0.7;sfx('wind');
  const [fx,fz]=windAim(Math.sin(P.face),Math.cos(P.face),20,0.55),g=new THREE.Group();
  const core=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({color:lin('#f0f6ff').multiplyScalar(1.6)}));core.scale.setScalar(0.35);g.add(core);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.06,6,32),new THREE.MeshBasicMaterial({color:lin('#5aa0ff').multiplyScalar(1.5)}));g.add(ring);
@@ -1687,7 +1742,7 @@ function releaseWind(){
   m.position.x=0.3;m.scale.setScalar(1.1);const h=new THREE.Group();h.rotation.z=i*Math.PI/2;h.add(m);bl.add(h)}
  const sph=new THREE.Mesh(shGeo,shSphM);sph.visible=false;g.add(sph);
  g.position.set(P.pos.x+fx*1.1,P.pos.y+1.3,P.pos.z+fz*1.1);g.rotation.y=P.face;lvl.add(g);
- shurikens.push({g,bl,ring,core,sph,vel:v(fx*15,0,fz*15),t:0,state:'fly',bt:0,R:2.6+pw*1.2});
+ const big=P.charge>=1.4;if(big){g.scale.setScalar(2.3);sfx('boom');impact('#6ab4ff',0.4);P.windCD=0.85}shurikens.push({g,bl,ring,core,sph,vel:v(fx*(big?12:15),0,fz*(big?12:15)),t:0,state:'fly',bt:0,R:big?6:2.6+pw*1.2,big});
 }
 function slashHit(ax,ay,az,bx,by,bz,bossAmt,discrete){
  for(const e of enemies)if(e.alive&&segD(ax,az,bx,bz,e.p.x,e.p.z)<1.3+e.r&&e.p.y<Math.max(ay,by)+2&&e.p.y+e.h>Math.min(ay,by)-1)killEnemy(e);
@@ -2316,6 +2371,48 @@ function stepFX26(dt){stepBolts(dt);P.raiCD=Math.max(0,(P.raiCD||0)-dt);P.rasCD=
  FX26.clones=FX26.clones.filter(c=>!c.dead)}
 function clearFX26(){if(!window.FX26)return;for(const D of FX26.drag)lvl.remove(D.g);FX26.drag.length=0;if(FX26.ras){lvl.remove(FX26.ras.b);FX26.ras=null}for(const c of FX26.clones)scene.remove(c.w);FX26.clones.length=0}
 
+// ================= v27：シナトのため3段階（風刃しゅりけん → 大玉風刃しゅりけん → 惑星旋風玉） =================
+var FX27={planets:[],tier:0};
+const plRingM=new THREE.MeshBasicMaterial({color:lin('#8ac4ff').multiplyScalar(1.4),transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+// ため中の小さな衛星（3段階目）
+const chSat=new THREE.Group();chargeOrb.add(chSat);chSat.visible=false;
+for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),rasC);const h=new THREE.Group();h.rotation.set(i*0.8,i*1.57,0);m.position.x=0.85;h.add(m);chSat.add(h)}
+function windPlanet(){sfx('boom');sfx('wind');sfx('mode');impact('#6ab4ff',0.6);shake=Math.max(shake,0.5);trail(0.6);fovKick=Math.max(fovKick,0.7);
+ const [fx,fz]=windAim(Math.sin(P.face),Math.cos(P.face),24,0.7);P.face=Math.atan2(fx,fz);
+ const g=new THREE.Group(),core=mkRas(2.3);g.add(core);const sats=[];
+ for(let i=0;i<4;i++){const piv=new THREE.Group();piv.rotation.set(0.5+i*0.35,i*Math.PI/2,0.3*i);g.add(piv);
+  const orb=new THREE.Mesh(new THREE.TorusGeometry(2.9,0.03,6,80),plRingM);orb.rotation.x=Math.PI/2;piv.add(orb);
+  const s=mkRas(0.95);s.position.x=2.9;piv.add(s);sats.push({piv,s,sp:5+i*0.9})}
+ g.position.set(P.pos.x+fx*2.8,P.pos.y+1.8,P.pos.z+fz*2.8);lvl.add(g);P.vel.x-=fx*7;P.vel.z-=fz*7;ringFX(g.position.x,g.position.y,g.position.z,2);
+ FX27.planets.push({g,core,sats,vel:v(fx*15,0,fz*15),t:0,tg:null,hitB:0})}
+function planetBoom(p,sats){sfx('boom');sfx('burstW');sfx('pound');impact('#ffffff',1);hitStop=Math.max(hitStop,0.1);shake=Math.max(shake,1);chroma=Math.max(chroma,1.2);radial=Math.max(radial,1);fovKick=Math.max(fovKick,1);
+ saHit(p.x,p.y-2,p.z,6.5,5,3);waveFX(p,2.6,0.9,0.9);ringFX(p.x,p.y,p.z,3.2);flashL(p,'#6ab4ff',12,0.8);sparkFX(p,'#bfe0ff',20,26);
+ const dmM=fresM('#8ac4ff',{a:0.7,flow:3,k:1.6,solo:true}),dome=new THREE.Mesh(shGeo,dmM);dome.position.copy(p);tfx(dome,0.9,(o,k)=>{o.scale.setScalar(Math.max(0.01,1+k*6.5));dmM.uniforms.uA.value=0.7*(1-k)});
+ for(let i=0;i<120;i++){const a=rnd()*6.28,b=(rnd()-0.3)*1.4,s=8+rnd()*16;spawn(p.x,p.y,p.z,Math.cos(a)*Math.cos(b)*s,Math.sin(b)*s,Math.sin(a)*Math.cos(b)*s,0.7,0.9,0.05,8)}
+ sats.forEach((q,i)=>{const sp=q.s.getWorldPosition(v(0,0,0)),dir=sp.clone().sub(p).setY(0);if(dir.lengthSq()<0.01)dir.set(1,0,0);dir.normalize();
+  const o=new THREE.Object3D();let done=false;tfx(o,0.15+i*0.09,(q2,k)=>{if(done||k<0.95)return;done=true;const pp=sp.clone().addScaledVector(dir,1.5);rasBoom(pp,true);saHit(pp.x,pp.y-1,pp.z,3,3,0.4)})})}
+function stepFX27(dt){
+ // ため段階の通知
+ if(state==='play'&&P.ability==='wind'&&P.atk){const tier=P.charge>=2.4?3:P.charge>=1.4?2:P.charge>=0.4?1:0;
+  if(tier>FX27.tier&&tier>=2){sfx('ready');sfx('wind');ringFX(P.pos.x,P.pos.y+2,P.pos.z,tier===3?1.4:0.9);flashL(P.pos,'#6ab4ff',5,0.3);popText(P.pos,tier===3?'惑星旋風玉':'大玉風刃しゅりけん','#6ac0ff',true);if(tier===3)impact('#6ab4ff',0.3)}
+  FX27.tier=tier}else FX27.tier=0;
+ chSat.visible=chargeOrb.visible&&P.charge>=2.4;if(chSat.visible)chSat.children.forEach((h,i)=>h.rotation.y+=dt*(8+i*2));
+ for(const pl of FX27.planets){pl.t+=dt;const p=pl.g.position;spinRas(pl.core,dt);pl.core.rotation.y+=dt*3;
+  pl.sats.forEach(q=>{q.piv.rotation.y+=dt*q.sp;spinRas(q.s,dt)});
+  if(pl.t>0.1){if(!tAlive(pl.tg)){const L=Math.hypot(pl.vel.x,pl.vel.z)||1;pl.tg=nearT(p.x,p.y,p.z,20,pl.vel.x/L,pl.vel.z/L,0.4)}
+   if(pl.tg){tPos(pl.tg,_t25);turnTo(pl.vel,_t25.x,_t25.y+0.6,_t25.z,p.x,p.y,p.z,1.7,dt)}}
+  p.addScaledVector(pl.vel,dt);
+  for(let i=0;i<6;i++){const a=rnd()*6.28,b=rnd()*3.14,r=2.4+rnd()*0.9;spawn(p.x+Math.cos(a)*Math.sin(b)*r,p.y+Math.cos(b)*r,p.z+Math.sin(a)*Math.sin(b)*r,-Math.sin(a)*9,0,Math.cos(a)*9,0.3,0.45,0.05,8)}
+  // 衛星と本体が触れた敵を削る
+  for(const e of enemies)if(e.alive){const ey=e.p.y+e.h/2;if(Math.hypot(e.p.x-p.x,ey-p.y,e.p.z-p.z)<e.r+1.9){killEnemy(e);continue}
+   for(const q of pl.sats){const sp=q.s.getWorldPosition(_u25);if(Math.hypot(e.p.x-sp.x,ey-sp.y,e.p.z-sp.z)<e.r+1.1){killEnemy(e);sparkFX(sp,'#bfe0ff',4,10);break}}}
+  for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-p.x,q.cy-p.y,q.cz-p.z)<3)breakCrate(q);
+  let end=pl.t>1.6||hitSolid(p);
+  if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+2.2&&p.y<boss.p.y+boss.h+2)end=true;
+  if(end){pl.dead=true;lvl.remove(pl.g);planetBoom(p.clone(),pl.sats)}}
+ FX27.planets=FX27.planets.filter(q=>!q.dead)}
+function clearFX27(){if(!window.FX27)return;for(const q of FX27.planets)lvl.remove(q.g);FX27.planets.length=0}
+
 function inhalePress(){if(state!=='play')return;if(P.mouth){spit();return}if(!P.stone)P.inhale=true}
 function inhaleRelease(){P.inhale=false}
 function poundPress(){
@@ -2461,7 +2558,7 @@ function loop(){
   }
   if(P.atk&&!P.mouth&&!P.atkSpit){
    P.atkT+=dt;
-   if(P.ability==='wind'){P.charge=Math.min(1.2,P.charge+dt*1.6);if(rnd()<0.8){const a=rnd()*6.28,r=1.2;spawn(P.pos.x+Math.cos(a)*r,P.pos.y+2+(rnd()-0.5),P.pos.z+Math.sin(a)*r,-Math.cos(a)*3,0,-Math.sin(a)*3,0.35,0.3,0.05,8)}
+   if(P.ability==='wind'){P.charge=Math.min(2.6,P.charge+dt*1.6);if(rnd()<0.8){const a=rnd()*6.28,r=1.2;spawn(P.pos.x+Math.cos(a)*r,P.pos.y+2+(rnd()-0.5),P.pos.z+Math.sin(a)*r,-Math.cos(a)*3,0,-Math.sin(a)*3,0.35,0.3,0.05,8)}
     if(P.charge>=1&&P.charge-dt*1.6<1)sfx('charge')}
    if(P.ability==='warp'&&P.atkT>0.3&&P.phaseCD<=0&&P.phaseT<2.5){if(P.phaseT===0)sfx('phase');P.phase=true;P.phaseT+=dt;if(P.phaseT>=2.5)P.phaseCD=1.2}
   }
@@ -2634,10 +2731,10 @@ function loop(){
   if(s.state==='fly'){
    windSteer(s,dt);p.addScaledVector(s.vel,dt);if(rnd()<0.9)spawn(p.x,p.y,p.z,(rnd()-0.5)*2,(rnd()-0.5)*2,(rnd()-0.5)*2,0.35,0.5,0.1,8);
    let hit=s.t>1.5;
-   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+e.h/2-p.y,e.p.z-p.z)<e.r+0.7)hit=true;
+   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+e.h/2-p.y,e.p.z-p.z)<e.r+(s.big?1.7:0.7))hit=true;
    if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+0.6&&p.y<boss.p.y+boss.h)hit=true;
    for(const q of solids)if(q.active&&p.x>q.min.x&&p.x<q.max.x&&p.y>q.min.y&&p.y<q.max.y&&p.z>q.min.z&&p.z<q.max.z)hit=true;
-   if(hit){s.state='burst';s.bt=0;s.sph.visible=true;s.core.visible=false;sfx('burstW');shake=Math.max(shake,0.35);waveFX(p,1.6,0.45,0.6);flashL(p,'#4a9cff',6,0.5);chroma=Math.max(chroma,0.5)}
+   if(hit){if(s.big){s.g.scale.setScalar(1);impact('#ffffff',0.8);shake=Math.max(shake,0.8);hitStop=Math.max(hitStop,0.06);sfx('boom')}s.state='burst';s.bt=0;s.sph.visible=true;s.core.visible=false;sfx('burstW');shake=Math.max(shake,0.35);waveFX(p,1.6,0.45,0.6);flashL(p,'#4a9cff',6,0.5);chroma=Math.max(chroma,0.5)}
   }else{
    s.bt+=dt;const k=Math.min(1,s.bt/0.25),R=s.R*k*(s.bt>0.9?Math.max(0,1-(s.bt-0.9)/0.25):1);
    s.sph.scale.setScalar(Math.max(0.01,R));s.sph.material.opacity=0.3+0.1*Math.sin(t*40);s.ring.scale.setScalar(Math.max(0.01,R*0.9));s.bl.scale.setScalar(Math.max(0.01,R*0.8));
@@ -2645,7 +2742,7 @@ function loop(){
    for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+e.h/2-p.y,e.p.z-p.z)<R+e.r)killEnemy(e);
    for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-p.x,q.cy-p.y,q.cz-p.z)<R+0.5)breakCrate(q);
    for(const r of rocks)if(r.state==='ground'&&r.m.position.distanceTo(p)<R+0.5){r.dead=true;burst(r.m.position,10,4,3,0.4,10)}
-   if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+R&&p.y<boss.p.y+boss.h+R)bossDmg(2*dt);
+   if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+R&&p.y<boss.p.y+boss.h+R)bossDmg((s.big?4:2)*dt);
    if(s.bt>1.15){s.dead=true;lvl.remove(s.g);burst(p,20,6,8,0.4)}
   }
  }
@@ -2953,15 +3050,15 @@ function loop(){
  if(hats.wind.visible)hats.wind.children.forEach(c=>{if(c.userData.tail)c.rotation.x=Math.sin(t*14+c.userData.tail)*0.35-0.2});
  if(hats.warp.visible)hats.warp.children.forEach(o=>o.rotation.z+=dt*o.userData.spin);
  chargeOrb.visible=P.ability==='wind'&&P.charge>0.05&&state==='play';
- if(chargeOrb.visible){const k=0.4+Math.min(1,P.charge)*0.9;chargeOrb.scale.setScalar(k);chargeOrb.rotation.y+=dt*(10+P.charge*20);chargeOrb.children[0].scale.setScalar(P.charge>=1?1+Math.sin(t*30)*0.12:1)}
+ if(chargeOrb.visible){const k=(0.4+Math.min(1,P.charge)*0.9)*(P.charge>=2.4?2:P.charge>=1.4?1.5:1);chargeOrb.scale.setScalar(k);chargeOrb.rotation.y+=dt*(10+P.charge*20);chargeOrb.children[0].scale.setScalar(P.charge>=1?1+Math.sin(t*30)*0.12:1)}
  for(const m of phaseMats){const tr=P.phase;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=tr?0.35+0.1*Math.sin(t*20):1}
  if(P.phase&&rnd()<0.6)spawn(P.pos.x+(rnd()-0.5)*1.2,P.pos.y+rnd()*1.4,P.pos.z+(rnd()-0.5)*1.2,0,0.6,0,0.5,0.35,0.05,9);
  if(P.ability!=='soul'||!P.soulOn)P.soulT=P.ability==='soul'?Math.max(0,Math.min(P.soulT,0.9)-dt*2.5):0;
  spirit.visible=P.soulT>0.001;
  if(spirit.visible){
   for(const [o,off] of SP.stages){const k=clamp((P.soulT-off)*4,0,1);o.scale.setScalar(Math.max(0.001,k<1?k*(1.3-0.3*k):1))}
-  spM.uniforms.uA.value=0.5+0.12*Math.sin(t*6)+(P.soul<0.25&&P.soulOn?0.3*Math.sin(t*30):0);
-  SP.base.rotation.z+=dt*2;SP.head.rotation.x=Math.sin(t*1.5)*0.06;SP.torso.position.y=Math.sin(t*2)*0.08;
+  spM.uniforms.uA.value=0.13+0.04*Math.sin(t*6)+(P.soul<0.25&&P.soulOn?0.12*Math.sin(t*30):0);
+  SP.base.rotation.y+=dt*0.8;stepSpirit(dt);SP.head.rotation.x=Math.sin(t*1.5)*0.06;SP.torso.position.y=Math.sin(t*2)*0.08;
   SP.wings.forEach(w=>{w.rotation.y=-0.4-Math.sin(t*2.5)*0.25;w.rotation.z=Math.sin(t*2.5)*0.2});
   const chargeSp=P.soulOn&&P.atk&&!P.summonPress&&P.atkT>=0.45;
   SP.spear.visible=chargeSp;
@@ -3014,7 +3111,7 @@ function loop(){
  for(const f of flights){f.t+=rdt;f.L.intensity=f.t<f.d?f.I*(1-f.t/f.d):0}
  for(const g of ghosts){if(!g.w)continue;g.t+=rdt;const k=g.t/g.d;if(k>=1){scene.remove(g.w);g.w=null;continue}g.m.uniforms.uA.value=0.9*(1-k);g.w.scale.setScalar(1+k*0.15)}
  for(let i=slashes.length-1;i>=0;i--){const q=slashes[i];q.t+=rdt;const k=q.t/0.28;if(k>=1){scene.remove(q.m);q.m.material.dispose();slashes.splice(i,1);continue}q.m.material.uniforms.uA.value=1-k;q.m.scale.y=1.1*q.w*(1-k*0.7)}
- stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);
+ stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX27(dt);
 
  // カメラ
  shake=Math.max(0,shake-dt*2);
