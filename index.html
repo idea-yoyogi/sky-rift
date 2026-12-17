@@ -227,7 +227,7 @@ let MAXH=5,PUFFS=5;
 const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice',biri:'spark',tsumuji:'wind',yugami:'warp',mamoribi:'soul',rock:'none'};
 const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',iceage:'氷河期',shadow:'シャドウ',kage:'雷竜',rubber:'ビヨン',sun:'太陽の解放',dragon:'蒼龍',ryuou:'雷雲龍舞',raitei:'蒼雷天竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
-const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで地面に手をつき氷界（消えない氷の道）',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
+const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで氷界（消えない氷の道）　ジャンプ中に離すと昇り階段、落下中は降り階段',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
  wind:'J 旋風玉／長押しで風刃しゅりけん→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと蒼雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
  raitei:'J 蒼雷竜を放つ（追いかける）／長押しで蒼雷穿',dragon:'J 蒼炎弾（追いかける）／長押しで龍の熱息（ビーム）',ryuou:'巨大化！ 雷雲が敵に雷を落とす　J 蒼炎弾も熱息も特大',rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳（ためると腕が黒く→赤い稲妻）',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
@@ -1450,7 +1450,7 @@ function ruin(x,top,z,h,r=1){const g=new THREE.Group(),c=new THREE.Mesh(new THRE
  const cap=new THREE.Mesh(new THREE.BoxGeometry(r*2.4,0.5,r*2.4),mat.stone);cap.position.y=h;cap.castShadow=true;g.add(cap);const rn=new THREE.Mesh(new THREE.TorusGeometry(r*0.95,0.08,4,16),mat.lampOn);rn.rotation.x=Math.PI/2;rn.position.y=h-1.2;g.add(rn);g.position.set(x,top,z);lvl.add(g)}
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
- for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;if(window.FX29)FX29.iceN=0;clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();
+ for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;if(window.FX29){FX29.iceN=0;iceReset()}clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();
  boss=null;gate=null;chests.length=0;battles.length=0;EB.length=0;MB=null;
  // ---- 1. 風の草原（広い） ----
  isl(0,0,-20,38,62);
@@ -2586,14 +2586,13 @@ function rubberRush(x,y,z,fx,fz){sfx('jump2');for(let i=0;i<8;i++){const f=mkFis
 
 // ================= v29：ヒョウガ（氷河の白熊）・シナト4段階目 =================
 var FX29={spears:[],birds:[],roads:[],waves:[],beast:[],iceN:0};
-const iceSolidM=new THREE.MeshStandardMaterial({color:lin('#cdeeff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.35,roughness:0.06,metalness:0.15,flatShading:true});
-const iceRoadM=new THREE.MeshStandardMaterial({color:lin('#bfe6ff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.3,roughness:0.08,metalness:0.2,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+const iceSolidM=new THREE.MeshStandardMaterial({color:lin('#cdeeff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.35,roughness:0.42,metalness:0.05,flatShading:true});
+const iceRoadM=new THREE.MeshStandardMaterial({color:lin('#bfe6ff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.3,roughness:0.55,metalness:0.0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 const iceRoadGeo=(()=>{const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(0,0,0.5);return g})();
 const iceGlowM=new THREE.MeshStandardMaterial({color:lin('#e8faff'),emissive:lin('#4ab8ff'),emissiveIntensity:0.9,roughness:0.05,metalness:0.2,flatShading:true});
 const icicleGeo=new THREE.ConeGeometry(0.22,1,5);
 const IA=()=>P.ability==='iceage';
 // 氷はとけない：凍った敵の氷塊は永久に残る
-function iceCrystals(x,y,z,n,s){const g=new THREE.Group();g.position.set(x,y,z);for(let i=0;i<n;i++){const m=new THREE.Mesh(icicleGeo,iceSolidM),a=rnd()*6.28,r=rnd()*0.5*s;m.position.set(Math.cos(a)*r,0.4*s,Math.sin(a)*r);m.scale.set(s*(0.6+rnd()*0.6),s*(0.8+rnd()*1.2),s*(0.6+rnd()*0.6));m.rotation.set((rnd()-0.5)*0.8,rnd()*6,(rnd()-0.5)*0.8);m.castShadow=true;g.add(m)}lvl.add(g);return g}
 // J短押し：氷槍（扇状に投げる）
 function iceSpears(){if((P.isCD||0)>0)return;P.isCD=IA()?0.3:0.38;sfx('freeze');sfx('throw');
  const [fx,fz]=aimFace(18,0.5),n=IA()?9:5,base=Math.atan2(fx,fz);
@@ -2603,22 +2602,36 @@ function iceSpears(){if((P.isCD||0)>0)return;P.isCD=IA()?0.3:0.38;sfx('freeze');
   FX29.spears.push({m,vel:v(Math.sin(a)*30,0,Math.cos(a)*30),t:-i*0.02,tg:null})}
  trail(0.2)}
 // 長押し：手を地面につけて氷の道（足場になり、消えない）
-function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.6;const [fx,fz]=aimFace(16,0.6);
- const L=(7+pw*13)*(IA()?1.5:1),y=P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.4);flashL(P.pos,'#9af4ff',4,0.3);
- popText(P.pos,pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
- const W=IA()?4.2:3,sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.05,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);sh.receiveShadow=true;lvl.add(sh);
- FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W,sh})}
-function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);r.sh.scale.z=Math.max(0.01,nd+1.2);
- while(r.d<nd){r.d+=1.5;const x=r.x+r.fx*r.d,z=r.z+r.fz*r.d,px=-r.fz,pz=r.fx;
-  // 足場（橋）：既存の床と重ならないところに置く
-  let floor=false;for(const s of solids)if(s.active&&x>s.min.x&&x<s.max.x&&z>s.min.z&&z<s.max.z&&s.max.y<=r.y+0.3&&s.max.y>r.y-1.2){floor=true;break}
-  if(!floor&&FX29.iceN<400){const j=FX29.iceN%7*0.012,g=box(2.2+j,0.5-j*0.5,2.2+j,iceSolidM);solid(g,x,r.y,z,2.2,0.5,2.2,'ice');g.position.y-=0.01+j*0.3;FX29.iceN++}
-  // 氷の床の見た目と、両側の氷柱
-  for(const sd of [-1,1]){const ex=x+px*sd*r.W*0.55,ez=z+pz*sd*r.W*0.55;if(rnd()<0.8&&FX29.iceN<400){iceCrystals(ex,r.y,ez,2+(rnd()*2|0),0.6+rnd()*0.5);FX29.iceN++}}
-  for(let i=0;i<6;i++)spawn(x+(rnd()-0.5)*r.W,r.y+0.2,z+(rnd()-0.5)*1.6,0,2+rnd()*3,0,0.5,0.45,0.05,5);
-  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-x,e.p.z-z)<r.W*0.6+e.r&&e.p.y<r.y+3&&e.p.y>r.y-2)freezeEnemy(e);
-  if(boss&&bossOn&&boss.state!=='dead'&&!r.hitB&&Math.hypot(boss.p.x-x,boss.p.z-z)<boss.r+r.W*0.6){r.hitB=true;bossDmg(IA()?2:1.2,true);impact('#bff4ff',0.6)}
-  if(rnd()<0.5)sfx('freeze')}
+// 氷の造形：足場と氷柱はまとめて描く（軽くてちらつかない）
+const ICE_TMAX=2000,ICE_CMAX=2400;
+const iceTileM=new THREE.MeshStandardMaterial({color:lin('#bfe4ff'),emissive:lin('#123e7a'),emissiveIntensity:0.35,roughness:0.5,metalness:0.05});
+const iceTiles=new THREE.InstancedMesh(new THREE.BoxGeometry(2.2,0.5,2.2),iceTileM,ICE_TMAX);iceTiles.count=0;iceTiles.frustumCulled=false;iceTiles.castShadow=true;iceTiles.receiveShadow=true;scene.add(iceTiles);
+const iceCry=new THREE.InstancedMesh(icicleGeo,iceSolidM,ICE_CMAX);iceCry.count=0;iceCry.frustumCulled=false;iceCry.castShadow=true;scene.add(iceCry);
+const _iq35=new THREE.Object3D();var iceCI=0;
+function iceCrystals(x,y,z,n,s){for(let i=0;i<n;i++){const a=rnd()*6.28,r=rnd()*0.5*s;_iq35.position.set(x+Math.cos(a)*r,y+0.4*s,z+Math.sin(a)*r);_iq35.scale.set(s*(0.6+rnd()*0.6),s*(0.8+rnd()*1.2),s*(0.6+rnd()*0.6));_iq35.rotation.set((rnd()-0.5)*0.8,rnd()*6,(rnd()-0.5)*0.8);_iq35.updateMatrix();
+ iceCry.setMatrixAt(iceCI%ICE_CMAX,_iq35.matrix);iceCI++}iceCry.count=Math.min(ICE_CMAX,iceCI);iceCry.instanceMatrix.needsUpdate=true}
+function iceTile(x,top,z){if(iceTiles.count>=ICE_TMAX)return false;const k=iceTiles.count;_iq35.position.set(x,top-0.25-0.004*(k%9),z);_iq35.rotation.set(0,0,0);_iq35.scale.set(1+0.003*(k%5),1,1+0.003*(k%7));_iq35.updateMatrix();
+ iceTiles.setMatrixAt(k,_iq35.matrix);iceTiles.count=k+1;iceTiles.instanceMatrix.needsUpdate=true;solid(new THREE.Object3D(),x,top,z,2.2,0.5,2.2,'ice');return true}
+function iceReset(){iceTiles.count=0;iceCry.count=0;iceCI=0;iceTiles.instanceMatrix.needsUpdate=true;iceCry.instanceMatrix.needsUpdate=true}
+// 長押しを離す：地上なら平らな道、ジャンプの上りなら上り階段、落ちながらなら下り階段
+function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.5;const [fx,fz]=aimFace(16,0.6);
+ const slope=P.vel.y>1.5?0.34:P.vel.y<-2.5?-0.34:0;
+ const L=(7+pw*13)*(IA()?1.5:1),y=slope>0?P.pos.y-0.3:P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.3);flashL(P.pos,'#9af4ff',3,0.25);
+ popText(P.pos,slope>0?'氷界・昇り階段':slope<0?'氷界・降り階段':pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
+ const W=IA()?4.2:3;let sh=null;
+ if(!slope){FX29.rn=((FX29.rn||0)+1)%12;sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.04+FX29.rn*0.006,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);lvl.add(sh)}
+ FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W,sh,slope})}
+function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);if(r.sh)r.sh.scale.z=Math.max(0.01,nd+1.2);
+ while(r.d<nd){r.d+=1.5;const x=r.x+r.fx*r.d,z=r.z+r.fz*r.d,px=-r.fz,pz=r.fx,ty=r.y+r.slope*r.d;
+  // 足場：同じ高さに床がなければ置く（階段は毎段置く）
+  let floor=false;for(const s of solids)if(s.active&&x>s.min.x&&x<s.max.x&&z>s.min.z&&z<s.max.z&&s.max.y<=ty+0.2&&s.max.y>ty-(r.slope?0.2:1.2)){floor=true;break}
+  if(!floor)iceTile(x,ty,z);
+  if(r.slope){for(const sd of [-1,1])if(rnd()<0.5)iceCrystals(x+px*sd*1.3,ty,z+pz*sd*1.3,1+(rnd()*2|0),0.45+rnd()*0.3)}
+  else for(const sd of [-1,1]){if(rnd()<0.8)iceCrystals(x+px*sd*r.W*0.55,ty,z+pz*sd*r.W*0.55,2+(rnd()*2|0),0.6+rnd()*0.5)}
+  for(let i=0;i<4;i++)spawn(x+(rnd()-0.5)*r.W,ty+0.2,z+(rnd()-0.5)*1.6,0,2+rnd()*3,0,0.5,0.4,0.05,5);
+  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-x,e.p.z-z)<r.W*0.6+e.r&&e.p.y<ty+3&&e.p.y>ty-2)freezeEnemy(e);
+  if(boss&&bossOn&&boss.state!=='dead'&&!r.hitB&&Math.hypot(boss.p.x-x,boss.p.z-z)<boss.r+r.W*0.6){r.hitB=true;bossDmg(IA()?2:1.2,true);impact('#bff4ff',0.4)}
+  if(rnd()<0.4)sfx('freeze')}
  if(r.d>=r.L)r.dead=true}
 // 特技：凍鳥（氷の大鳥が飛び、通り道を凍らせる）
 function iceBird(dx,dz){sfx('freeze');sfx('wind');sfx('boom');impact('#bff4ff',0.5);trail(0.5);
@@ -2635,9 +2648,9 @@ function stepBird(b,dt){b.t+=dt;const p=b.g.position;
  const R=2.6*b.g.scale.x/1.1;for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<R+e.r&&e.p.y<p.y+2&&e.p.y>p.y-4)freezeEnemy(e);
  for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-p.x,q.cz-p.z)<R)breakCrate(q);
  if(!b.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+R){b.hitB=true;bossDmg(IA()?2.5:1.5,true);impact('#ffffff',0.8);hitStop=Math.max(hitStop,0.06)}
- b.trail+=dt;if(b.trail>0.09&&FX29.iceN<400){b.trail=0;iceCrystals(p.x+(rnd()-0.5)*1.5,b.y0,p.z+(rnd()-0.5)*1.5,3,0.7+rnd()*0.6);FX29.iceN++}
+ b.trail+=dt;if(b.trail>0.09){b.trail=0;iceCrystals(p.x+(rnd()-0.5)*1.5,b.y0,p.z+(rnd()-0.5)*1.5,3,0.7+rnd()*0.6);FX29.iceN++}
  if(b.t>1.3){b.dead=true;lvl.remove(b.g);sfx('freeze');sfx('boom');waveFX(p,1.4,0.5,0.5);ringFX(p.x,p.y,p.z,1.6);burst(p,40,8,5,0.6);
-  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<4.5)freezeEnemy(e);if(FX29.iceN<400){iceCrystals(p.x,b.y0,p.z,9,1.4);FX29.iceN++}}}
+  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<4.5)freezeEnemy(e);{iceCrystals(p.x,b.y0,p.z,9,1.4);FX29.iceN++}}}
 // 必殺：氷河期（周囲一帯を凍らせる）
 function iceAgeStart(){const p=P.pos.clone();sfx('freeze');sfx('boom');sfx('pound');impact('#ffffff',1);shake=Math.max(shake,1);hitStop=Math.max(hitStop,0.1);
  const disc=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:lin('#dff4ff'),emissive:lin('#2a6ad8'),emissiveIntensity:0.3,roughness:0.05,metalness:0.3,transparent:true,opacity:0.7}));
@@ -2645,7 +2658,7 @@ function iceAgeStart(){const p=P.pos.clone();sfx('freeze');sfx('boom');sfx('poun
  FX29.waves.push({p,disc,t:0,R:0,hitB:false})}
 function stepWave(w,dt){w.t+=dt;const R=Math.min(26,w.t*24);w.disc.scale.setScalar(Math.max(0.01,R));
  for(let i=0;i<12;i++){const a=rnd()*6.28;spawn(w.p.x+Math.cos(a)*R,w.p.y+0.2,w.p.z+Math.sin(a)*R,0,3+rnd()*4,0,0.6,0.6,0.05,5)}
- for(let i=0;i<2&&FX29.iceN<400;i++){const a=rnd()*6.28,rr=R*(0.8+rnd()*0.2);iceCrystals(w.p.x+Math.cos(a)*rr,w.p.y,w.p.z+Math.sin(a)*rr,2,0.6+rnd()*0.8);FX29.iceN++}
+ for(let i=0;i<2;i++){const a=rnd()*6.28,rr=R*(0.8+rnd()*0.2);iceCrystals(w.p.x+Math.cos(a)*rr,w.p.y,w.p.z+Math.sin(a)*rr,2,0.6+rnd()*0.8);FX29.iceN++}
  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-w.p.x,e.p.z-w.p.z)<R+e.r&&Math.abs(e.p.y-w.p.y)<6)freezeEnemy(e);
  if(!w.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-w.p.x,boss.p.z-w.p.z)<R+boss.r){w.hitB=true;bossDmg(2.5,true);impact('#ffffff',0.8);popText(boss.p,'凍結！','#bff4ff',true)}
  if(R>=26)w.dead=true}
@@ -2683,7 +2696,7 @@ function stepFX29(dt){P.isCD=Math.max(0,(P.isCD||0)-dt);P.irCD=Math.max(0,(P.irC
   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.y+e.h/2-p.y,e.p.z-p.z)<e.r+0.6){freezeEnemy(e);hit=true;break}
   if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+0.4&&p.y<boss.p.y+boss.h){bossDmg(0.12,false);hit=true}
   for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-p.x,q.cy-p.y,q.cz-p.z)<1)breakCrate(q);
-  if(hit){s.dead=true;lvl.remove(s.m);burst(p,8,3,5,0.35);if(FX29.iceN<400&&s.t<0.7){const c=iceCrystals(p.x,p.y-0.6,p.z,2,0.45);FX29.iceN++}}}
+  if(hit){s.dead=true;lvl.remove(s.m);burst(p,8,3,5,0.35);if(s.t<0.7){const c=iceCrystals(p.x,p.y-0.6,p.z,2,0.45);FX29.iceN++}}}
  FX29.spears=FX29.spears.filter(s=>!s.dead);
  for(const r of FX29.roads)stepRoad(r,dt);FX29.roads=FX29.roads.filter(r=>!r.dead);
  for(const b of FX29.birds)stepBird(b,dt);FX29.birds=FX29.birds.filter(b=>!b.dead);
@@ -2881,7 +2894,7 @@ addEventListener('blur',()=>{keys.clear();P.jumpHeld=false;P.atk=false;P.inhale=
 function overlaps(s,x,y,z){return s.active&&x-HW<s.max.x-1e-3&&x+HW>s.min.x+1e-3&&y<s.max.y-1e-3&&y+HH>s.min.y+1e-3&&z-HW<s.max.z-1e-3&&z+HW>s.min.z+1e-3}
 function moveAxis(ax,amt){
  const p=P.pos;p[ax]+=amt;let hit=null;
- for(const s of solids)if(overlaps(s,p.x,p.y,p.z)){hit=s;if(ax==='y')p.y=amt<=0?s.max.y:s.min.y-HH;else p[ax]=amt>0?s.min[ax]-HW:s.max[ax]+HW}
+ for(const s of solids)if(overlaps(s,p.x,p.y,p.z)){if(ax!=='y'&&s.kind==='ice'&&s.max.y-p.y>0&&s.max.y-p.y<=0.55&&!solids.some(q=>q!==s&&overlaps(q,p.x,s.max.y+0.01,p.z))){p.y=s.max.y;continue}hit=s;if(ax==='y')p.y=amt<=0?s.max.y:s.min.y-HH;else p[ax]=amt>0?s.min[ax]-HW:s.max[ax]+HW}
  return hit;
 }
 function land(s,vy){
