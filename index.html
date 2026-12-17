@@ -229,7 +229,7 @@ const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
 const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで地面に手をつき氷界（消えない氷の道）',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
  wind:'J 旋風玉／長押しで風刃しゅりけん→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと黒雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
- rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
+ rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳（ためると腕が黒く→赤い稲妻）',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
  {name:'ホムラ',title:'炎竜爪の獅子',main:'fire',sp:'aura',spName:'炎竜王',spDur:12,spd:8,jump:12,puffs:4,hp:5,skill:'炎竜爪／ためて火拳砲',
   col:{skin:'#b8261a',belly:'#2a1416',wing:'#ff5a1a',horn:'#ffd27a',eye:'#ff9a2a'},cs:11,desc:'格闘型。炎の竜の爪で敵をつかんで爆砕し、ためると巨大な炎の拳を撃ち出す。必殺技で炎竜王の衣をまとい、巨大な竜の爪で暴れる'},
@@ -1706,7 +1706,7 @@ function atkRelease(){
  if(P.atk&&!P.atkSpit&&state==='play'){
   if(P.ability==='wind')releaseWind();
   if(P.ability==='ice'||P.ability==='iceage'){if(P.atkT<0.3)iceSpears();else iceRoad(Math.min(1,(P.atkT-0.3)/1))}
-  if(P.ability==='rubber'||P.ability==='sun'){if(P.atkT<0.3)rubberPunch(0,false);else rubberPunch(Math.min(1,(P.atkT-0.3)/0.8),true)}
+  if(P.ability==='rubber'||P.ability==='sun'){if(P.atkT<0.3)rubberPunch(0,false);else {P.rbTierR=P.atkT>=2.1?2:P.atkT>=1.2?1:0;rubberPunch(Math.min(1,(P.atkT-0.3)/0.8),true)}}
   if(P.ability==='fire'){if(P.atkT<0.3)homuraClaw();else homuraFist(Math.min(1,(P.atkT-0.3)/0.7))}
   if(P.ability==='shadow'||P.ability==='kage'){if(P.atkT<0.4)shadowSlash();else raijinFlash(Math.min(1,(P.atkT-0.4)/0.8))}
   if((P.ability==='light'||P.ability==='tenkou')&&P.beamT>0){P.beamCD=0.8;P.beamT=0}
@@ -2442,8 +2442,9 @@ function clearFX27(){if(!window.FX27)return;for(const q of FX27.planets)lvl.remo
 // ================= v28：ハル（太陽の白猿）：ビヨン拳・ドデカ拳・ボヨン跳ね・太陽の解放 =================
 var FX28={punch:[],ball:null,drumT:0,drumN:0};
 const rbFur=new THREE.MeshStandardMaterial({color:lin('#f6f2ea'),roughness:0.8,emissive:lin('#1a1612')}),rbBand=new THREE.MeshStandardMaterial({color:lin('#9a5ad8'),roughness:0.6,emissive:lin('#1a0a30')});
-const rbArmGeo=(()=>{const g=new THREE.CylinderGeometry(0.12,0.12,1,12,8,true);g.rotateX(Math.PI/2);g.translate(0,0,0.5);return g})();
-function mkFist(){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),rbFur);m.scale.set(1,0.9,1.05);g.add(m);
+window.rbFur0=rbFur;const rbArmGeo=(()=>{const g=new THREE.CylinderGeometry(0.12,0.12,1,12,8,true);g.rotateX(Math.PI/2);g.translate(0,0,0.5);return g})();
+const rbBlack=new THREE.MeshStandardMaterial({color:lin('#141018'),roughness:0.22,metalness:0.75,emissive:lin('#12061a')});
+function mkFist(M){const rbFur=M||window.rbFur0;const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),rbFur);m.scale.set(1,0.9,1.05);g.add(m);
  for(let i=0;i<4;i++){const k=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8),rbFur);k.position.set((i-1.5)*0.15,0.14,0.27);g.add(k)}
  const th=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),rbFur);th.position.set(-0.3,-0.06,0.14);g.add(th);
  const bd=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.05,8,20),rbBand);bd.position.z=-0.3;g.add(bd);g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
@@ -2453,9 +2454,11 @@ const GK=()=>P.ability==='sun'?2:1;
 function rubberPunch(pw,big){if(!big&&(P.rpCD||0)>0)return;P.rpCD=big?0.55:0.2;P.rpSide=-(P.rpSide||1);
  const [fx,fz]=aimFace(big?20:14,0.55),gk=GK(),side=big?0:P.rpSide;
  const size=(big?2.4+pw*2.6:1)*gk,L=(big?13:9)*(gk>1?1.6:1),dur=big?0.5:0.3;
- const arm=new THREE.Mesh(rbArmGeo,rbFur);arm.castShadow=true;const fist=mkFist();fist.scale.setScalar(size);lvl.add(arm);lvl.add(fist);
- FX28.punch.push({arm,fist,fx,fz,side,size,L,dur,t:0,hit:new Set(),hitB:false,big,pw});
- sfx(big?'boom':'jump2');sfx('throw');if(big){impact('#ffffff',0.4);shake=Math.max(shake,0.4);popText(P.pos,'ドデカ拳！','#ffe6a0',true)}trail(big?0.5:0.15)}
+ const tier=big?(P.rbTierR||0):0;P.rbTierR=0;const AM=tier?rbBlack:rbFur;
+ const arm=new THREE.Mesh(rbArmGeo,AM);arm.castShadow=true;const fist=mkFist(AM);fist.scale.setScalar(size*(tier===2?1.15:1));lvl.add(arm);lvl.add(fist);
+ FX28.punch.push({arm,fist,fx,fz,side,size:size*(tier===2?1.15:1),L:L*(tier?1.15:1),dur,t:0,hit:new Set(),hitB:false,big,pw,tier});
+ sfx(big?'boom':'jump2');sfx('throw');if(big){impact(tier===2?'#ff2030':'#ffffff',0.4+tier*0.2);shake=Math.max(shake,0.4+tier*0.2);
+  popText(P.pos,['ドデカ拳！','黒鉄ドデカ拳！','赤雷・黒鉄ドデカ拳！！'][tier],['#ffe6a0','#d8c8ff','#ff4a4a'][tier],true);if(tier===2){sfx('spark');flashL(P.pos,'#ff2030',8,0.4);chroma=Math.max(chroma,0.8)}}trail(big?0.5:0.15)}
 function stepPunch(q,dt){q.t+=dt;const k=Math.min(1,q.t/q.dur),gk=GK();
  const ext=k<0.45?Math.sin(k/0.45*Math.PI/2):Math.cos((k-0.45)/0.55*Math.PI/2);
  const px=-q.fz*q.side,pz=q.fx*q.side,sx=P.pos.x+px*0.32*gk+q.fx*0.2,sy=P.pos.y+0.85*gk,sz=P.pos.z+pz*0.32*gk+q.fz*0.2;
@@ -2468,12 +2471,17 @@ function stepPunch(q,dt){q.t+=dt;const k=Math.min(1,q.t/q.dur),gk=GK();
    if((nearTip||d<0.35*gk+e.r)&&e.p.y<ty+R+0.5&&e.p.y+e.h>ty-R-0.5){q.hit.add(e);killEnemy(e);sparkFX(v(e.p.x,e.p.y+0.6,e.p.z),'#ffffff',4,10);hitStop=Math.max(hitStop,q.big?0.05:0.02);shake=Math.max(shake,q.big?0.4:0.15)}}
   for(const s of solids)if(s.kind==='crate'&&s.active&&Math.hypot(s.cx-tx,s.cz-tz)<R+0.6&&Math.abs(s.cy-ty)<R+1)breakCrate(s);
   for(const r of rocks)if(r.m.position.distanceTo(q.fist.position)<R+0.6){r.dead=true;burst(r.m.position,10,4,1,0.4)}
-  if(!q.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-tx,boss.p.z-tz)<boss.r+R&&ty<boss.p.y+boss.h+R&&ty>boss.p.y-R){q.hitB=true;bossDmg((q.big?1.2+q.pw*1.6:0.45)*gk,true);impact('#ffffff',q.big?0.9:0.4);
+  if(!q.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-tx,boss.p.z-tz)<boss.r+R&&ty<boss.p.y+boss.h+R&&ty>boss.p.y-R){q.hitB=true;bossDmg((q.big?1.2+q.pw*1.6:0.45)*gk*[1,1.35,1.8][q.tier||0],true);if(q.tier===2){impact('#ff2030',1);for(let i=0;i<5;i++)boltFX(tx,ty,tz,tx+(rnd()-0.5)*8,ty+(rnd()-0.3)*6,tz+(rnd()-0.5)*8,'#ff2030',0.25,0.9,0.5,0.09)}impact('#ffffff',q.big?0.9:0.4);
    popText(q.fist.position,q.big?'ドォン！':'ボカッ','#ffffff',q.big);if(q.big){waveFX(q.fist.position,1.6,0.5,0.6);ringFX(tx,ty,tz,1.6)}}}
  if(q.big&&k>0.42&&!q.boomed){q.boomed=true;const p=q.fist.position.clone();saHit(p.x,p.y-1.5,p.z,0.6*q.size+1.2,3+q.size*0.6,0);waveFX(p,1.3,0.45,0.5);ringFX(p.x,p.y,p.z,0.8+q.pw);flashL(p,'#fff4d0',6,0.35);burst(p,30,8,1,0.6)}
+ if(q.tier===2&&k<0.8){if(rnd()<0.7){const u=rnd(),ax=sx+(tx-sx)*u,ay=sy+(ty-sy)*u,az=sz+(tz-sz)*u;boltFX(ax,ay,az,ax+(rnd()-0.5)*1.6,ay+(rnd()-0.5)*1.6,az+(rnd()-0.5)*1.6,'#ff2030',0.08,1,0.5,0.05)}
+  if(rnd()<0.6){const R=0.5*q.size;boltFX(tx+(rnd()-0.5)*R,ty+(rnd()-0.5)*R,tz+(rnd()-0.5)*R,tx+(rnd()-0.5)*R*2.4,ty+(rnd()-0.5)*R*2.4,tz+(rnd()-0.5)*R*2.4,'#ff3a2a',0.08,1.1,0.6,0.06)}}
+ if(q.tier&&q.boomed&&!q.boomT){q.boomT=true;const p=q.fist.position;if(q.tier===2){sfx('spark');sfx('pound');impact('#ff2030',0.9);hitStop=Math.max(hitStop,0.08);flashL(p,'#ff2030',12,0.6);
+   for(let i=0;i<10;i++){const a=rnd()*6.28,r=3+rnd()*4;boltFX(p.x,p.y,p.z,p.x+Math.cos(a)*r,p.y-1.4+rnd()*3,p.z+Math.sin(a)*r,i%3?'#ff2030':'#ff9a8a',0.3,1,0.6,0.08)}
+   saHit(p.x,p.y-1.5,p.z,0.6*q.size+3,4+q.size*0.6,0);}else impact('#1a0a2a',0.5)}
  if(k>=1){q.dead=true;lvl.remove(q.arm);lvl.remove(q.fist)}}
 // ためている間、手のこぶしがふくらむ
-const chFist=mkFist();chFist.visible=false;hero.add(chFist);
+const chFist=mkFist();chFist.visible=false;hero.add(chFist);const chFistB=mkFist(rbBlack);chFistB.visible=false;hero.add(chFistB);
 // ボヨン跳ね
 const ballM=new THREE.Group();{const s=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),rbFur);ballM.add(s);const bd=new THREE.Mesh(new THREE.TorusGeometry(1,0.08,8,40),rbBand);bd.rotation.x=Math.PI/2;bd.position.y=-0.1;ballM.add(bd);
  for(const x of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8),new THREE.MeshBasicMaterial({color:0x1a1018}));e.position.set(0.3*x,0.25,0.93);e.scale.set(1,1.4,0.5);ballM.add(e)}
@@ -2496,8 +2504,13 @@ function stepFX28(dt){P.rpCD=Math.max(0,(P.rpCD||0)-dt);
  for(const q of FX28.punch)stepPunch(q,dt);FX28.punch=FX28.punch.filter(q=>!q.dead);
  const want=P.ability==='sun'?2.2:1;P.giant=(P.giant||1)+(want-(P.giant||1))*Math.min(1,dt*4);
  // ため
- const ch=state==='play'&&isRub()&&P.atk&&P.atkT>0.3;chFist.visible=ch;
- if(ch){const k=Math.min(1,(P.atkT-0.3)/0.8);chFist.position.set(0.42,0.95,0.35);chFist.scale.setScalar((0.6+k*2.2)*(1+Math.sin(P.atkT*30)*0.05));
+ const ch=state==='play'&&isRub()&&P.atk&&P.atkT>0.3,tier=!ch?0:P.atkT>=2.1?2:P.atkT>=1.2?1:0;chFist.visible=ch&&!tier;chFistB.visible=ch&&tier>0;
+ if(tier!==(P.rbTier||0)){if(tier===1){sfx('thud');impact('#1a0a2a',0.35);popText(P.pos,'黒鉄','#d8c8ff',true);ringFX(P.pos.x,P.pos.y+1,P.pos.z,0.9)}
+  if(tier===2){sfx('spark');sfx('ready');impact('#ff2030',0.5);flashL(P.pos,'#ff2030',6,0.3);popText(P.pos,'赤雷','#ff4a4a',true);shake=Math.max(shake,0.35)}P.rbTier=tier}
+ if(ch){const k=Math.min(1,(P.atkT-0.3)/0.8),F=tier?chFistB:chFist;F.position.set(0.42,0.95,0.35);F.scale.setScalar((0.6+k*2.2)*(tier===2?1.15:1)*(1+Math.sin(P.atkT*30)*(tier===2?0.09:0.05)));
+  if(tier===1&&rnd()<0.3){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*1.2,P.pos.y+0.4,P.pos.z+Math.sin(a)*1.2,0,1.5,0,0.5,0.5,0.1,CS_MONO)}
+  if(tier===2){const gk=P.giant||1;F.getWorldPosition(_t25);const R=0.7*F.scale.x*gk;for(let i=0;i<2;i++)if(rnd()<0.75)boltFX(_t25.x+(rnd()-0.5)*R,_t25.y+(rnd()-0.5)*R,_t25.z+(rnd()-0.5)*R,_t25.x+(rnd()-0.5)*R*2.2,_t25.y+(rnd()-0.3)*R*2.2,_t25.z+(rnd()-0.5)*R*2.2,i?'#ff9a8a':'#ff2030',0.07,1.1,0.6,0.05);
+   if(rnd()<0.15)boltFX(P.pos.x,P.pos.y+1,P.pos.z,P.pos.x+(rnd()-0.5)*5,P.pos.y,P.pos.z+(rnd()-0.5)*5,'#ff2030',0.1,1,0.4,0.05);if(rnd()<dt*6)sfx('spark')}
   if(rnd()<0.4){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*1.5,P.pos.y+1,P.pos.z+Math.sin(a)*1.5,-Math.cos(a)*3,0,-Math.sin(a)*3,0.3,0.3,0.05,1)}
   if(k>=1&&!P.rbFull){P.rbFull=true;sfx('ready');ringFX(P.pos.x,P.pos.y+1,P.pos.z,0.8)}}else P.rbFull=false;
  // ボヨン跳ね
