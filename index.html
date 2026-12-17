@@ -37,6 +37,8 @@ header span{color:var(--sub);font-size:12px;letter-spacing:.35em}
 #eggs i.got{background:linear-gradient(#e8fbff,#4ad8ff)}
 #hud .sp{flex:1}
 #mute{pointer-events:auto;min-height:36px;font-size:12px}
+#flip{pointer-events:auto;min-height:28px;min-width:30px;padding:0 6px;font-size:13px;opacity:.38;background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:6px;margin-right:6px;cursor:pointer}
+#flip:active{opacity:.8}
 #power{position:absolute;left:16px;bottom:16px;pointer-events:none;background:linear-gradient(90deg,#0a0c18e8,#0a0c1855);border-left:4px solid var(--pc,#ff6a1a);padding:8px 18px 10px 14px;display:grid;gap:5px;min-width:min(340px,72%);color:#fff}
 #upg{position:absolute;inset:0;z-index:9;display:grid;place-content:center;gap:10px;text-align:center;background:radial-gradient(#0a0618c8,#05030cee);color:#fff;padding:16px}
 #upg[hidden]{display:none}
@@ -143,7 +145,9 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 @media (pointer:coarse) and (orientation:portrait){
  main{position:fixed;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
  #view{height:100vw!important;height:100dvw!important}
+ html.flip main{transform:rotate(-90deg) translateX(-100%)}
 }
+@media (pointer:coarse) and (orientation:landscape){html.flipL main{transform:rotate(180deg)}}
 @media (pointer:coarse) and (orientation:portrait){
  #rot{display:grid;position:fixed;inset:0;z-index:50;place-content:center;gap:16px;text-align:center;background:#06080ff2;color:#fff;padding:24px}
  #rot b{font:400 30px/1.2 "Dela Gothic One",sans-serif;font-style:italic;color:var(--ac2)}
@@ -172,6 +176,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
   <div class="st">TIME<b id="time">800</b></div>
   <div class="st">SCORE<b id="score">0</b></div>
   <span class="sp"></span>
+  <button id="flip" title="画面の向きを前後に入れ替える" aria-label="画面の向きを入れ替える">⇅</button>
   <button id="mute" aria-pressed="false">音 オン</button>
  </div>
  <div id="bossbar" hidden>巨岩兵 ガルド<div><i></i></div></div>
@@ -1448,6 +1453,12 @@ function mkBoss(x,top,z){
 
 function ruin(x,top,z,h,r=1){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(r*0.8,r,h,8),mat.stone);c.position.y=h/2;c.castShadow=c.receiveShadow=true;g.add(c);
  const cap=new THREE.Mesh(new THREE.BoxGeometry(r*2.4,0.5,r*2.4),mat.stone);cap.position.y=h;cap.castShadow=true;g.add(cap);const rn=new THREE.Mesh(new THREE.TorusGeometry(r*0.95,0.08,4,16),mat.lampOn);rn.rotation.x=Math.PI/2;rn.position.y=h-1.2;g.add(rn);g.position.set(x,top,z);lvl.add(g)}
+function moreEnemies(){const base=enemies.slice();const ok=['beetle','spiky','bat','hinoko','tsurara','biri','tsumuji','yugami','mamoribi','rock'];
+ for(const e of base){if(!ok.includes(e.kind)||e.big)continue;const n=rnd()<0.45?2:1;
+  for(let k=0;k<n;k++){let placed=false;for(let t=0;t<6&&!placed;t++){const a=rnd()*6.28,d=1.8+rnd()*1.6,x=e.base.x+Math.cos(a)*d,z=e.base.z+Math.sin(a)*d,y=e.base.y;
+   if(!e.fly){let g=false;for(const s of solids)if(s.active&&(s.kind==='ground'||s.kind==='plat'||s.kind===undefined)&&x>s.min.x+0.5&&x<s.max.x-0.5&&z>s.min.z+0.5&&z<s.max.z-0.5&&Math.abs(s.max.y-y)<0.05){g=true;break}if(!g)continue}
+   enemy(e.kind,x,y,z,e.axis,e.amp,e.spd*(0.85+rnd()*0.3));placed=true}}}}
+buildLevel=(f=>function(){f();moreEnemies()})(buildLevel);
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
  for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;if(window.FX29){FX29.iceN=0;iceReset()}clearFX25();clearFX26();clearFX27();clearFX28();clearFX29();clearFX31();clearFX34();
@@ -1600,7 +1611,11 @@ function bgmTick(){
   bgmStep++;bgmNext+=sx;
  }
 }
-function setMute(){$('mute').textContent=st.mute?'音 オフ':'音 オン';$('mute').setAttribute('aria-pressed',st.mute);if(master)master.gain.value=st.mute?0:0.45}
+var FLIP=false;try{FLIP=localStorage.getItem('skyFlip')==='1'}catch(e){}
+function setFlip(f){FLIP=f;const h=document.documentElement;h.classList.toggle('flip',f);h.classList.remove('flipL');try{localStorage.setItem('skyFlip',f?'1':'0')}catch(e){}
+ if(MOB&&matchMedia('(orientation:landscape)').matches){const o=screen.orientation;if(o&&o.lock&&document.fullscreenElement)o.lock(f?'landscape-secondary':'landscape-primary').catch(()=>h.classList.toggle('flipL',f));else h.classList.toggle('flipL',f)}
+ setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
+function setMute(){$('mute').textContent=st.mute?'音 オフ':'音 オン';if(!window.__flipB){window.__flipB=1;const fb=$('flip');if(fb){fb.addEventListener('click',e=>{e.stopPropagation();setFlip(!FLIP);fb.blur()});fb.addEventListener('pointerdown',e=>e.stopPropagation());if(FLIP)setFlip(true)}}$('mute').setAttribute('aria-pressed',st.mute);if(master)master.gain.value=st.mute?0:0.45}
 $('mute').addEventListener('click',()=>{st.mute=!st.mute;save();setMute()});
 
 // ================= ゲーム状態 =================
@@ -1653,7 +1668,7 @@ function showTitle(){
 }
 const addScore=n=>{score+=n};
 function start(){
- if(MOB&&!document.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches){const d=document.documentElement;try{const p=d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+ if(MOB&&!document.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches){const d=document.documentElement;try{const p=d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock(FLIP?'landscape-secondary':'landscape')).catch(()=>{})}catch(e){}}
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
  buildLevel();resetUP();lives=3;coinN=0;score=0;time=800;eggN=[false,false,false];checkpoint.set(0,0,6);bossOn=false;
  P.spT=0;P.sp=0.3;combo=0;$('combo').classList.remove('on');
@@ -2882,7 +2897,7 @@ addEventListener('keyup',e=>{
 addEventListener('blur',()=>{keys.clear();P.jumpHeld=false;P.atk=false;P.inhale=false;joyX=joyY=0});
 {
  const joy=$('joy'),knob=joy.firstElementChild;let id=null;
- const upd=e=>{const r=joy.getBoundingClientRect(),rot=MOB&&matchMedia('(orientation:portrait)').matches,sx=e.clientX-(r.left+r.width/2),sy=e.clientY-(r.top+r.height/2),dx=rot?sy:sx,dy=rot?-sx:sy,R=r.width/2,l=Math.hypot(dx,dy),k=l>R?R/l:1;
+ const upd=e=>{const r=joy.getBoundingClientRect(),rot=MOB&&matchMedia('(orientation:portrait)').matches,fl=document.documentElement.classList,sx=e.clientX-(r.left+r.width/2),sy=e.clientY-(r.top+r.height/2),dx=rot?(fl.contains('flip')?-sy:sy):(fl.contains('flipL')?-sx:sx),dy=rot?(fl.contains('flip')?sx:-sx):(fl.contains('flipL')?-sy:sy),R=r.width/2,l=Math.hypot(dx,dy),k=l>R?R/l:1;
   joyX=dx*k/R;joyY=dy*k/R;knob.style.transform=`translate(${dx*k}px,${dy*k}px)`};
  joy.addEventListener('pointerdown',e=>{id=e.pointerId;joy.setPointerCapture(id);upd(e)});
  joy.addEventListener('pointermove',e=>{if(e.pointerId===id)upd(e)});
