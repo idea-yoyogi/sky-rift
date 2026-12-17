@@ -39,6 +39,10 @@ header span{color:var(--sub);font-size:12px;letter-spacing:.35em}
 #mute{pointer-events:auto;min-height:36px;font-size:12px}
 #flip{pointer-events:auto;min-height:28px;min-width:30px;padding:0 6px;font-size:13px;opacity:.38;background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:6px;margin-right:6px;cursor:pointer}
 #flip:active{opacity:.8}
+#look{pointer-events:auto;min-height:28px;min-width:30px;padding:0 6px;font-size:13px;opacity:.38;background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:6px;margin-right:6px;cursor:pointer}
+#look[aria-pressed=true]{opacity:1;background:#4ab8ff55;border-color:#9ad8ff}
+#lookHint{position:absolute;left:50%;top:56px;transform:translateX(-50%);pointer-events:none;font-size:12px;color:#dff4ff;background:#0a0c1899;padding:3px 10px;border-radius:10px;opacity:0;transition:opacity .3s;white-space:nowrap}
+#lookHint.on{opacity:1}
 #power{position:absolute;left:16px;bottom:16px;pointer-events:none;background:linear-gradient(90deg,#0a0c18e8,#0a0c1855);border-left:4px solid var(--pc,#ff6a1a);padding:8px 18px 10px 14px;display:grid;gap:5px;min-width:min(340px,72%);color:#fff}
 #upg{position:absolute;inset:0;z-index:9;display:grid;place-content:center;gap:10px;text-align:center;background:radial-gradient(#0a0618c8,#05030cee);color:#fff;padding:16px}
 #upg[hidden]{display:none}
@@ -179,9 +183,11 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
   <div class="st">TIME<b id="time">800</b></div>
   <div class="st">SCORE<b id="score">0</b></div>
   <span class="sp"></span>
+  <button id="look" title="周囲を見渡すモード（V）" aria-pressed="false">👁</button>
   <button id="flip" title="画面の向きを前後に入れ替える" aria-label="画面の向きを入れ替える">⇅</button>
   <button id="mute" aria-pressed="false">音 オン</button>
  </div>
+ <div id="lookHint">見渡しモード：画面をドラッグで回す／もう一度 👁 で戻る</div>
  <div id="bossbar" hidden>巨岩兵 ガルド<div><i></i></div></div>
  <div id="combo"><b id="comboN">0</b><span>HIT</span></div>
  <div id="power"><div class="nm"><b id="pname"></b><small id="phint"></small></div><div id="spbar"><i></i></div><span id="spready">必殺技ゲージ</span><div id="sa"><b>Q</b><span id="saN">特技</span><i><u id="saF"></u></i></div></div>
@@ -1618,7 +1624,7 @@ var FLIP=false;try{FLIP=localStorage.getItem('skyFlip')==='1'}catch(e){}
 function setFlip(f){FLIP=f;const h=document.documentElement;h.classList.toggle('flip',f);h.classList.remove('flipL');try{localStorage.setItem('skyFlip',f?'1':'0')}catch(e){}
  if(MOB&&matchMedia('(orientation:landscape)').matches){const o=screen.orientation;if(o&&o.lock&&document.fullscreenElement)o.lock(f?'landscape-secondary':'landscape-primary').catch(()=>h.classList.toggle('flipL',f));else h.classList.toggle('flipL',f)}
  setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
-function setMute(){$('mute').textContent=st.mute?'音 オフ':'音 オン';if(!window.__flipB){window.__flipB=1;const fb=$('flip');if(fb){fb.addEventListener('click',e=>{e.stopPropagation();setFlip(!FLIP);fb.blur()});fb.addEventListener('pointerdown',e=>e.stopPropagation());if(FLIP)setFlip(true)}}$('mute').setAttribute('aria-pressed',st.mute);if(master)master.gain.value=st.mute?0:0.45}
+function setMute(){$('mute').textContent=st.mute?'音 オフ':'音 オン';if(!window.__lookB){window.__lookB=1;const lb=$('look');if(lb){lb.addEventListener('click',e=>{e.stopPropagation();setLook(!LOOK);lb.blur()});lb.addEventListener('pointerdown',e=>e.stopPropagation())}}if(!window.__flipB){window.__flipB=1;const fb=$('flip');if(fb){fb.addEventListener('click',e=>{e.stopPropagation();setFlip(!FLIP);fb.blur()});fb.addEventListener('pointerdown',e=>e.stopPropagation());if(FLIP)setFlip(true)}}$('mute').setAttribute('aria-pressed',st.mute);if(master)master.gain.value=st.mute?0:0.45}
 $('mute').addEventListener('click',()=>{st.mute=!st.mute;save();setMute()});
 
 // ================= ゲーム状態 =================
@@ -1677,7 +1683,7 @@ function start(){
  P.spT=0;P.sp=0.3;combo=0;$('combo').classList.remove('on');
  setAbility(CH.main,true);respawn();P.hearts=MAXH;lastHearts=-1;$('ov').hidden=true;document.activeElement.blur();toast(CH.name+' 出撃！');wflash(0.5);fovKick=0.6;
 }
-function respawn(){
+function respawn(){camYaw=Math.PI;
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
@@ -1918,7 +1924,7 @@ function saHit(x,y,z,r,h,bossAmt){let n=0;for(const e of enemies)if(e.alive&&Mat
  for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-x,q.cz-z)<r&&Math.abs(q.cy-y-0.6)<h)breakCrate(q);
  if(bossAmt&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-x,boss.p.z-z)<r+boss.r&&y<boss.p.y+boss.h+1&&y+h>boss.p.y)bossDmg(bossAmt,true);return n}
 function saDir(){let ix=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'))+joyX,iz=(keys.has('KeyS')||keys.has('ArrowDown'))-(keys.has('KeyW')||keys.has('ArrowUp'))+joyY;
- const m=Math.hypot(ix,iz);return m>0.3?[ix/m,iz/m]:[Math.sin(P.face),Math.cos(P.face)]}
+ {const w=camRel(ix,iz);ix=w[0];iz=w[1]}const m=Math.hypot(ix,iz);return m>0.3?[ix/m,iz/m]:[Math.sin(P.face),Math.cos(P.face)]}
 function saPress(){
  const i=selIdx,onG=!!P.ground||P.coyote>0,fol=i===0&&!onG&&P.saFol>0;
  if(state!=='play'||(P.saCD>0&&!fol)||P.saK||P.stone||P.mouth||P.pound)return;
@@ -2884,6 +2890,7 @@ addEventListener('keydown',e=>{
   if(c==='KeyJ'||c==='KeyF')atkPress();
   if(c==='KeyE'||c==='KeyL')activateSpecial();
   if(c==='KeyQ'||c==='KeyU')saPress();
+  if(c==='KeyV')setLook(!LOOK);
   if(c==='KeyH')meleePress();
   if(state==='pick'&&['Digit1','Digit2','Digit3','Numpad1','Numpad2','Numpad3'].includes(c)){e.preventDefault();choosePick(+c.slice(-1)-1)}
   if(state==='select'&&['ArrowRight','ArrowLeft','KeyD','KeyA'].includes(c)){e.preventDefault();const n=(selIdx+(c==='ArrowRight'||c==='KeyD'?1:CHARS.length-1))%CHARS.length;const b=$('ov').querySelectorAll('.ch')[n];if(b)b.focus({preventScroll:true});pick(n)}
@@ -2967,6 +2974,19 @@ function updateSolids(dt){
 // ================= ループ =================
 const clock=new THREE.Clock();
 const camPos=v(0,7,18),camLook=v(0,1,0),_d=v(0,0,0);
+// 見渡しモード：ドラッグでカメラをキャラの周りに回す（オフなら固定カメラ）
+var LOOK=false,camYaw=Math.PI,camPitch=0.54,camZoom=1;
+function camRel(ix,iz){if(!LOOK)return[ix,iz];const c=Math.cos(camYaw),s=Math.sin(camYaw);return[-ix*c-iz*s,ix*s-iz*c]}
+function setLook(on){LOOK=on;const b=$('look');if(b)b.setAttribute('aria-pressed',on);const h=$('lookHint');if(h){h.classList.toggle('on',on);clearTimeout(h._t);if(on)h._t=setTimeout(()=>h.classList.remove('on'),3500)}
+ if(on){camYaw=Math.PI;camPitch=0.54;camZoom=1}}
+{const el=renderer.domElement;let id=null,lx=0,ly=0;
+ el.addEventListener('pointerdown',e=>{if(!LOOK||id!==null)return;id=e.pointerId;lx=e.clientX;ly=e.clientY;try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let sx=e.clientX-lx,sy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  const fl=document.documentElement.classList,rot=MOB&&matchMedia('(orientation:portrait)').matches;let dx=sx,dy=sy;
+  if(rot){dx=fl.contains('flip')?-sy:sy;dy=fl.contains('flip')?sx:-sx}else if(fl.contains('flipL')){dx=-sx;dy=-sy}
+  camYaw-=dx*0.009;camPitch=clamp(camPitch+dy*0.006,0.08,1.35)});
+ for(const ev of ['pointerup','pointercancel'])el.addEventListener(ev,e=>{if(e.pointerId===id)id=null});
+ el.addEventListener('wheel',e=>{if(!LOOK)return;e.preventDefault();camZoom=clamp(camZoom*(e.deltaY>0?1.1:0.9),0.55,1.9)},{passive:false})}
 const blob=new THREE.Mesh(new THREE.CircleGeometry(0.45,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false}));
 blob.rotation.x=-Math.PI/2;scene.add(blob);
 const ui={pw:$('power'),spI:$('spbar').firstElementChild,spR:$('spready'),ph:$('phint'),hearts:$('hearts'),coins:$('coins'),eggs:[...$('eggs').children],lives:$('lives'),time:$('time'),score:$('score'),boss:$('bossbar'),bossI:$('bossbar').querySelector('i')};
@@ -3020,6 +3040,7 @@ function loop(){
   }
   let ix=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'))+joyX;
   let iz=(keys.has('KeyS')||keys.has('ArrowDown'))-(keys.has('KeyW')||keys.has('ArrowUp'))+joyY;
+  {const w=camRel(ix,iz);ix=w[0];iz=w[1]}
   const im=Math.hypot(ix,iz);if(im>1){ix/=im;iz/=im}
   const inhaling=P.inhale&&!P.mouth&&!P.stone;
   const rooted=P.stone||(P.ability==='needle'&&P.atk)||inhaling&&P.ground;
@@ -3582,6 +3603,8 @@ function loop(){
   camPos.y+=(tyy+oy-camPos.y)*Math.min(1,dt*3);
   camPos.z+=(P.pos.z+oz-camPos.z)*Math.min(1,dt*5);
   camLook.set(P.pos.x*0.85,tyy+1,P.pos.z-5);
+  if(LOOK&&state==='play'){const R=Math.hypot(oy,oz)*camZoom,hc=Math.cos(camPitch)*R,fx=Math.sin(camYaw),fz=Math.cos(camYaw);
+   camPos.set(P.pos.x-fx*hc,tyy+1+Math.sin(camPitch)*R,P.pos.z-fz*hc);camLook.set(P.pos.x,tyy+1.2,P.pos.z)}
  }
  cam.position.set(camPos.x+(rnd()-0.5)*shake*0.5,camPos.y+(rnd()-0.5)*shake*0.5,camPos.z);
  cam.lookAt(camLook);
