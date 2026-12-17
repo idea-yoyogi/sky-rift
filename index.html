@@ -2619,7 +2619,7 @@ function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.5;const [fx,fz]=aimFace(16
  const L=(7+pw*13)*(IA()?1.5:1),y=slope>0?P.pos.y-0.3:P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.3);flashL(P.pos,'#9af4ff',3,0.25);
  popText(P.pos,slope>0?'氷界・昇り階段':slope<0?'氷界・降り階段':pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
  const W=IA()?4.2:3;let sh=null;
- if(!slope){FX29.rn=((FX29.rn||0)+1)%12;sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.04+FX29.rn*0.006,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);lvl.add(sh)}
+ if(!slope){FX29.rn=((FX29.rn||0)+1)%12;sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.1+FX29.rn*0.008,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);lvl.add(sh)}
  FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W,sh,slope})}
 function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);if(r.sh)r.sh.scale.z=Math.max(0.01,nd+1.2);
  while(r.d<nd){r.d+=1.5;const x=r.x+r.fx*r.d,z=r.z+r.fz*r.d,px=-r.fz,pz=r.fx,ty=r.y+r.slope*r.d;
