@@ -1670,14 +1670,14 @@ function showTitle(){
  +'<button class="go" id="go">PRESS START</button>');
 }
 const addScore=n=>{score+=n};
-function start(){camYaw=Math.PI;
+function start(){
  if(MOB&&!document.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches){const d=document.documentElement;try{const p=d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock(FLIP?'landscape-secondary':'landscape')).catch(()=>{})}catch(e){}}
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
  buildLevel();resetUP();lives=3;coinN=0;score=0;time=800;eggN=[false,false,false];checkpoint.set(0,0,6);bossOn=false;
  P.spT=0;P.sp=0.3;combo=0;$('combo').classList.remove('on');
  setAbility(CH.main,true);respawn();P.hearts=MAXH;lastHearts=-1;$('ov').hidden=true;document.activeElement.blur();toast(CH.name+' 出撃！');wflash(0.5);fovKick=0.6;
 }
-function respawn(){camYaw=Math.PI;
+function respawn(){
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
@@ -1918,7 +1918,7 @@ function saHit(x,y,z,r,h,bossAmt){let n=0;for(const e of enemies)if(e.alive&&Mat
  for(const q of solids)if(q.kind==='crate'&&q.active&&Math.hypot(q.cx-x,q.cz-z)<r&&Math.abs(q.cy-y-0.6)<h)breakCrate(q);
  if(bossAmt&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-x,boss.p.z-z)<r+boss.r&&y<boss.p.y+boss.h+1&&y+h>boss.p.y)bossDmg(bossAmt,true);return n}
 function saDir(){let ix=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'))+joyX,iz=(keys.has('KeyS')||keys.has('ArrowDown'))-(keys.has('KeyW')||keys.has('ArrowUp'))+joyY;
- {const w=camRel(ix,iz);ix=w[0];iz=w[1]}const m=Math.hypot(ix,iz);return m>0.3?[ix/m,iz/m]:[Math.sin(P.face),Math.cos(P.face)]}
+ const m=Math.hypot(ix,iz);return m>0.3?[ix/m,iz/m]:[Math.sin(P.face),Math.cos(P.face)]}
 function saPress(){
  const i=selIdx,onG=!!P.ground||P.coyote>0,fol=i===0&&!onG&&P.saFol>0;
  if(state!=='play'||(P.saCD>0&&!fol)||P.saK||P.stone||P.mouth||P.pound)return;
@@ -2967,9 +2967,6 @@ function updateSolids(dt){
 // ================= ループ =================
 const clock=new THREE.Clock();
 const camPos=v(0,7,18),camLook=v(0,1,0),_d=v(0,0,0);
-// カメラはキャラの向いている方向の後ろから見る。入力もカメラ基準
-var camYaw=Math.PI;
-function camRel(ix,iz){const c=Math.cos(camYaw),s=Math.sin(camYaw);return[-ix*c-iz*s,ix*s-iz*c]}
 const blob=new THREE.Mesh(new THREE.CircleGeometry(0.45,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.3,depthWrite:false}));
 blob.rotation.x=-Math.PI/2;scene.add(blob);
 const ui={pw:$('power'),spI:$('spbar').firstElementChild,spR:$('spready'),ph:$('phint'),hearts:$('hearts'),coins:$('coins'),eggs:[...$('eggs').children],lives:$('lives'),time:$('time'),score:$('score'),boss:$('bossbar'),bossI:$('bossbar').querySelector('i')};
@@ -3023,7 +3020,6 @@ function loop(){
   }
   let ix=(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'))+joyX;
   let iz=(keys.has('KeyS')||keys.has('ArrowDown'))-(keys.has('KeyW')||keys.has('ArrowUp'))+joyY;
-  {const w=camRel(ix,iz);ix=w[0];iz=w[1]}
   const im=Math.hypot(ix,iz);if(im>1){ix/=im;iz/=im}
   const inhaling=P.inhale&&!P.mouth&&!P.stone;
   const rooted=P.stone||(P.ability==='needle'&&P.atk)||inhaling&&P.ground;
@@ -3582,13 +3578,10 @@ function loop(){
   camLook.set(P.pos.x+0.2,P.pos.y-0.3,P.pos.z);
  }else if(state!=='dying'||P.pos.y>-10){
   const tyy=Math.max(P.pos.y,-4);
-  if(state==='play'){const sp=Math.hypot(P.vel.x,P.vel.z),k=Math.min(1,sp/5);let d=P.face-camYaw;d=Math.atan2(Math.sin(d),Math.cos(d));
-   if(Math.abs(d)<2.3)camYaw+=d*Math.min(1,dt*(0.5+2.5*k)*(0.15+0.85*Math.max(0,Math.cos(d))))}
-  const cfx=Math.sin(camYaw),cfz=Math.cos(camYaw);
-  camPos.x+=(P.pos.x-cfx*oz-camPos.x)*Math.min(1,dt*6);
+  camPos.x+=(P.pos.x*0.8-camPos.x)*Math.min(1,dt*4);
   camPos.y+=(tyy+oy-camPos.y)*Math.min(1,dt*3);
-  camPos.z+=(P.pos.z-cfz*oz-camPos.z)*Math.min(1,dt*6);
-  camLook.set(P.pos.x+cfx*5,tyy+1,P.pos.z+cfz*5);
+  camPos.z+=(P.pos.z+oz-camPos.z)*Math.min(1,dt*5);
+  camLook.set(P.pos.x*0.85,tyy+1,P.pos.z-5);
  }
  cam.position.set(camPos.x+(rnd()-0.5)*shake*0.5,camPos.y+(rnd()-0.5)*shake*0.5,camPos.z);
  cam.lookAt(camLook);
