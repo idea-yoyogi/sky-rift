@@ -2586,7 +2586,9 @@ function rubberRush(x,y,z,fx,fz){sfx('jump2');for(let i=0;i<8;i++){const f=mkFis
 
 // ================= v29：ヒョウガ（氷河の白熊）・シナト4段階目 =================
 var FX29={spears:[],birds:[],roads:[],waves:[],beast:[],iceN:0};
-const iceSolidM=new THREE.MeshStandardMaterial({color:lin('#cdeeff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.35,roughness:0.06,metalness:0.15,transparent:true,opacity:0.88,flatShading:true});
+const iceSolidM=new THREE.MeshStandardMaterial({color:lin('#cdeeff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.35,roughness:0.06,metalness:0.15,flatShading:true});
+const iceRoadM=new THREE.MeshStandardMaterial({color:lin('#bfe6ff'),emissive:lin('#1a5aaa'),emissiveIntensity:0.3,roughness:0.08,metalness:0.2,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+const iceRoadGeo=(()=>{const g=new THREE.PlaneGeometry(1,1);g.rotateX(-Math.PI/2);g.translate(0,0,0.5);return g})();
 const iceGlowM=new THREE.MeshStandardMaterial({color:lin('#e8faff'),emissive:lin('#4ab8ff'),emissiveIntensity:0.9,roughness:0.05,metalness:0.2,flatShading:true});
 const icicleGeo=new THREE.ConeGeometry(0.22,1,5);
 const IA=()=>P.ability==='iceage';
@@ -2602,17 +2604,17 @@ function iceSpears(){if((P.isCD||0)>0)return;P.isCD=IA()?0.3:0.38;sfx('freeze');
  trail(0.2)}
 // 長押し：手を地面につけて氷の道（足場になり、消えない）
 function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.6;const [fx,fz]=aimFace(16,0.6);
- const L=(7+pw*13)*(IA()?1.5:1),y=P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.4);impact('#9af4ff',0.45);flashL(P.pos,'#9af4ff',6,0.4);
+ const L=(7+pw*13)*(IA()?1.5:1),y=P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.4);flashL(P.pos,'#9af4ff',4,0.3);
  popText(P.pos,pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
- FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W:IA()?4.2:3})}
-function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);
+ const W=IA()?4.2:3,sh=new THREE.Mesh(iceRoadGeo,iceRoadM);sh.position.set(P.pos.x+fx*0.4,y+0.05,P.pos.z+fz*0.4);sh.rotation.y=Math.atan2(fx,fz);sh.scale.set(W,1,0.01);sh.receiveShadow=true;lvl.add(sh);
+ FX29.roads.push({x:P.pos.x+fx*1.2,y,z:P.pos.z+fz*1.2,fx,fz,L,d:0,t:0,W,sh})}
+function stepRoad(r,dt){r.t+=dt;const nd=Math.min(r.L,r.t*30);r.sh.scale.z=Math.max(0.01,nd+1.2);
  while(r.d<nd){r.d+=1.5;const x=r.x+r.fx*r.d,z=r.z+r.fz*r.d,px=-r.fz,pz=r.fx;
   // 足場（橋）：既存の床と重ならないところに置く
   let floor=false;for(const s of solids)if(s.active&&x>s.min.x&&x<s.max.x&&z>s.min.z&&z<s.max.z&&s.max.y<=r.y+0.3&&s.max.y>r.y-1.2){floor=true;break}
-  if(!floor&&FX29.iceN<400){const g=box(2.2,0.5,2.2,iceSolidM);solid(g,x,r.y,z,2.2,0.5,2.2,'ice');FX29.iceN++}
+  if(!floor&&FX29.iceN<400){const j=FX29.iceN%7*0.012,g=box(2.2+j,0.5-j*0.5,2.2+j,iceSolidM);solid(g,x,r.y,z,2.2,0.5,2.2,'ice');g.position.y-=0.01+j*0.3;FX29.iceN++}
   // 氷の床の見た目と、両側の氷柱
   for(const sd of [-1,1]){const ex=x+px*sd*r.W*0.55,ez=z+pz*sd*r.W*0.55;if(rnd()<0.8&&FX29.iceN<400){iceCrystals(ex,r.y,ez,2+(rnd()*2|0),0.6+rnd()*0.5);FX29.iceN++}}
-  const sheet=new THREE.Mesh(new THREE.BoxGeometry(r.W,0.06,1.6),iceSolidM);sheet.position.set(x,r.y+0.03,z);sheet.rotation.y=Math.atan2(r.fx,r.fz);sheet.receiveShadow=true;lvl.add(sheet);
   for(let i=0;i<6;i++)spawn(x+(rnd()-0.5)*r.W,r.y+0.2,z+(rnd()-0.5)*1.6,0,2+rnd()*3,0,0.5,0.45,0.05,5);
   for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-x,e.p.z-z)<r.W*0.6+e.r&&e.p.y<r.y+3&&e.p.y>r.y-2)freezeEnemy(e);
   if(boss&&bossOn&&boss.state!=='dead'&&!r.hitB&&Math.hypot(boss.p.x-x,boss.p.z-z)<boss.r+r.W*0.6){r.hitB=true;bossDmg(IA()?2:1.2,true);impact('#bff4ff',0.6)}
