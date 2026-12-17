@@ -104,7 +104,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .sel-wrap{width:100%;max-width:1120px;display:grid;gap:12px}
 .sel-wrap h2{font-family:"Dela Gothic One";font-weight:400;font-style:italic;margin:0;font-size:clamp(22px,3.6vw,36px);color:#fff;text-shadow:0 0 16px #ff6a1a;text-align:center;letter-spacing:.06em}
 .sel-wrap p{margin:0;text-align:center;color:var(--sub);font-size:12px;letter-spacing:.15em}
-.chars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #selDesc{color:#dfe6f6!important;font-size:13px!important;letter-spacing:.05em!important;min-height:1.6em}
 .ch{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:5px;align-content:start;padding:12px 14px;background:#0b0e1ce8;border:1px solid #ffffff22;border-top:3px solid var(--c);text-align:left;color:#fff;transition:transform .12s,background .12s,box-shadow .12s}
 .ch:hover,.ch:focus-visible,.ch.cur{background:#161a32f4;transform:translateY(-5px);box-shadow:0 0 0 1px var(--c),0 10px 30px -8px var(--c)}
@@ -186,7 +186,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <span><b>移動</b>：WASD・矢印キー（スマホは左のスティック）</span>
  <span><b>ジャンプ</b>：スペース。空中でもう一度押すと翼で空中ジャンプ、長押しで滑空</span>
  <span><b>こうげき</b>：J・F。竜ごとに技が変わる（長押しで別の技）</span>
- <span><b>特技</b>：Q・U。キャラごとの特殊アクション（ホムラ：昇竜／竜爪・炎牙砕、シナト：風分身、ヨミ：時空手裏剣、ヒョウガ：氷柱の波、カゲロウ：雷渡り、ソラ：光の雨）</span>
+ <span><b>特技</b>：Q・U。キャラごとの特殊アクション（ホムラ：昇竜／竜爪・炎牙砕、シナト：風分身、ヨミ：時空手裏剣、ヒョウガ：氷柱の波、カゲロウ：雷渡り、ソラ：光の雨、ハル：ボヨン跳ね）</span>
  <span><b>近接</b>：H。剣・爪の3連撃（3段目はキャラ別の大技、空中3段目は叩きつけ）。敵の弾を打ち返せる</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
@@ -221,11 +221,11 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('skyrift')||'{}'))}catch(e)
 const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){}};
 let MAXH=5,PUFFS=5;
 const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice',biri:'spark',tsumuji:'wind',yugami:'warp',mamoribi:'soul',rock:'none'};
-const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',shadow:'シャドウ',kage:'雷竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
+const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',shadow:'シャドウ',kage:'雷竜',rubber:'ビヨン',sun:'太陽の解放',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
 const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 冷気／長押しで凍える息',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
  wind:'J 旋風玉／長押しで風刃しゅりけん→大玉風刃しゅりけん→惑星旋風玉',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと黒雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
- aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
+ rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
  {name:'ホムラ',title:'炎竜爪の獅子',main:'fire',sp:'aura',spName:'炎竜王',spDur:12,spd:8,jump:12,puffs:4,hp:5,skill:'炎竜爪／ためて火拳砲',
   col:{skin:'#b8261a',belly:'#2a1416',wing:'#ff5a1a',horn:'#ffd27a',eye:'#ff9a2a'},cs:11,desc:'格闘型。炎の竜の爪で敵をつかんで爆砕し、ためると巨大な炎の拳を撃ち出す。必殺技で炎竜王の衣をまとい、巨大な竜の爪で暴れる'},
@@ -238,7 +238,9 @@ const CHARS=[
  {name:'カゲロウ',title:'雷狼の剣士',main:'shadow',sp:'kage',spName:'雷竜',spDur:12,spd:8.8,jump:12.2,puffs:5,hp:4,skill:'雷閃／ためて雷神一閃',cs:13,
   col:{skin:'#e8b830',belly:'#fff2c8',wing:'#ff9a1a',horn:'#ffffff',eye:'#ffd84a'},desc:'居合の雷剣士。稲妻のように一瞬で敵を斬り抜ける。ためて放つ雷神一閃は、斬った後に落雷が走る。必殺技で雷の竜を放ち、雷の残像と共に戦う'},
  {name:'ソラ',title:'天光の兎',main:'light',sp:'tenkou',spName:'天光',spDur:10,spd:8.2,jump:12.4,puffs:5,hp:5,skill:'光の矢／長押しで極太レーザー',cs:12,
-  col:{skin:'#efe8d6',belly:'#ffd56a',wing:'#ffe89a',horn:'#ffcf3a',eye:'#ffe27a'},desc:'射撃型。追尾する光の矢を連射し、長押しで敵を貫く極太レーザー。必殺技で天から光の柱を降らせる'}
+  col:{skin:'#efe8d6',belly:'#ffd56a',wing:'#ffe89a',horn:'#ffcf3a',eye:'#ffe27a'},desc:'射撃型。追尾する光の矢を連射し、長押しで敵を貫く極太レーザー。必殺技で天から光の柱を降らせる'},
+ {name:'ハル',title:'太陽の白猿',main:'rubber',sp:'sun',spName:'太陽の解放',spDur:12,spd:8.4,jump:13,puffs:5,hp:6,skill:'ビヨン拳／長押しでドデカ拳',cs:1,
+  col:{skin:'#f6f2ea',belly:'#ffe2c4',wing:'#ffd84a',horn:'#ffffff',eye:'#c38aff'},desc:'ゴムのように伸び縮みする陽気な戦士。腕を伸ばして遠くの敵を殴り、ためると巨大な拳。特技でゴムまりになって跳ね回る。必殺技で巨大化し、太鼓のリズムに乗って何でもふくらませて暴れる'}
 ];
 let CH=CHARS[0],selIdx=0;
 function applyChar(i){CH=CHARS[i];selIdx=i;const c=CH.col;skin.color.copy(lin(c.skin));belly.color.copy(lin(c.belly));wingM.color.copy(lin(c.wing));hornM.color.copy(lin(c.horn));heroEye.color.copy(lin(c.eye)).multiplyScalar(2);HERO.c.value.copy(lin(c.eye)).multiplyScalar(CH.rim??1);HERO.g.value.copy(lin(c.eye)).multiplyScalar(1.6);if(typeof crests!=='undefined')crests.forEach((g,k)=>g.forEach(o=>o.visible=k===i));chibiLay();MAXH=CH.hp;PUFFS=CH.puffs;lastHearts=-1}
@@ -524,7 +526,7 @@ const phaseRings=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.TorusGeometry(
 let phaseK=0;
 const segD=(ax,az,bx,bz,px,pz)=>{const dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz||1;const k=clamp(((px-ax)*dx+(pz-az)*dz)/L,0,1);return Math.hypot(px-ax-dx*k,pz-az-dz*k)};
 // ================= キャラクターモデル（4〜5等身） =================
-const crests=[[],[],[],[],[],[]],crestA=[],skinMats=[],_em=new THREE.Color(),_tv=new THREE.Vector3();
+const crests=[[],[],[],[],[],[],[]],crestA=[],skinMats=[],_em=new THREE.Color(),_tv=new THREE.Vector3();
 const arms=[1,-1].map(s=>{const g=new THREE.Group();g.position.set(0.25*s,1.27,0);body.add(g);return g});
 {const keep=new Set(Object.values(hats));for(const g of [body,headG,...legs,...wings,tailG])g.children.filter(o=>o.isMesh&&!keep.has(o)).forEach(o=>g.remove(o));
  const hatG=new THREE.Group();hatG.scale.setScalar(0.55);hatG.position.y=0.02;headG.add(hatG);for(const k in hats)if(hats[k].parent===headG)hatG.add(hats[k]);
@@ -1010,6 +1012,23 @@ const fan=(par,n,L0,dL,w,mA,mB,z0=0,spread=0.5)=>{for(let k=0;k<n;k++){const L=L
  for(const k of [0,1])cLeg(R.l[k],fur,bel);
  for(const g of R.w){const W=new THREE.Group();W.rotation.y=-0.3;W.scale.setScalar(0.7);g.add(W);fan(W,5,0.56,0.06,0.13,wt,hmB('#ffe89a'),0,0.5);fan(W,3,0.3,0.05,0.1,gd,wt,0.03,0.4)}
  mk(Sp(0.1,10,8),fur,R.t,0,0.04,-0.04)}
+// --- 6 ハル：太陽の白猿（ゴムのように伸びる陽気な戦士） ---
+{const R=rig(6),fur=hmF('#f6f2ea',{roughness:0.85,emissive:lin('#14110c')}),fc=hmB('#ffe2c4',{roughness:0.8}),pu=hmB('#9a5ad8',{emissive:lin('#1a0a30'),roughness:0.6}),dk=hmB('#1a1018',{roughness:0.4}),ey=hmG('#ffd23a',2.4),wt=hmB('#ffffff',{roughness:0.55,emissive:lin('#2a2620')});
+ const b=R.b;cBody(b,fur,fc);
+ mk(Tr(0.27,0.045,6,24),pu,b,0,0.5,0,Math.PI/2);{const sc=cloth(b,4,0.09,0.09,pu,0.12,0.48,-0.2),sc2=cloth(b,3,0.08,0.09,pu,0,0.48,-0.22);crestA.push(o=>{sc.forEach((g,i)=>g.rotation.x=0.4+SPD()*0.7+Math.sin(o*6-i)*0.25);sc2.forEach((g,i)=>g.rotation.x=0.35+SPD()*0.6+Math.sin(o*5.5-i)*0.22)})}
+ const h=R.h;mk(Sp(0.38,16,14),fur,h,0,0.02,0,0,0,0,1.05,0.97,1);
+ mk(Sp(0.27,14,12),fc,h,0,-0.04,0.17,0,0,0,1.15,0.95,0.8);mk(Sp(0.15,12,10),fc,h,0,-0.13,0.3,0,0,0,1.3,0.75,0.8);
+ {const m=new THREE.SphereGeometry(0.12,14,8,0,Math.PI*2,Math.PI*0.5,Math.PI*0.5);mk(m,dk,h,0,-0.12,0.38,0.15,0,0,1.5,0.75,0.5);mk(Bx(0.25,0.035,0.03),wt,h,0,-0.125,0.43)}
+ cEyes(h,ey,{y:0.07,z:0.33,tilt:0.2,brow:dk});
+ for(const x of [-1,1]){mk(Sp(0.11,10,8),fur,h,0.37*x,0.02,0,0,0,0,0.5,1,1);mk(Sp(0.07,10,8),fc,h,0.39*x,0.02,0.02,0,0,0,0.4,0.75,0.75)}
+ const hair=[];for(let k=0;k<11;k++){const a=(k/10-0.5)*2.6,g=new THREE.Group();g.position.set(Math.sin(a)*0.3,0.28+Math.cos(a)*0.08,-0.05-Math.abs(a)*0.05);g.rotation.z=-a*0.35;h.add(g);
+  mk(Sp(0.13-Math.abs(a)*0.015,10,8),wt,g,0,0.08,0);mk(Sp(0.085,8,6),wt,g,0,0.21,-0.05);mk(Sp(0.05,8,6),wt,g,0,0.31,-0.1);hair.push([g,k])}
+ for(let k=0;k<5;k++){const g=new THREE.Group();g.position.set((k-2)*0.12,0.2,-0.3);h.add(g);mk(Sp(0.1,10,8),wt,g,0,0,-0.06);mk(Sp(0.07,8,6),wt,g,0,0.06,-0.17);hair.push([g,k+11])}
+ crestA.push(o=>hair.forEach(([g,k])=>{g.scale.y=1+Math.sin(o*7+k)*0.15;g.rotation.x=-0.25+Math.sin(o*5+k*0.7)*0.12}));
+ for(const k of [0,1]){cArm(R.a[k],fur,fc);mk(Tr(0.07,0.02,6,16),pu,R.a[k],0,-0.2,0,Math.PI/2)}
+ for(const k of [0,1])cLeg(R.l[k],fur,fc);
+ {let par=R.t;const tl=[];for(let k=0;k<10;k++){const g=new THREE.Group();g.position.set(0,0,k?-0.09:0);g.rotation.x=k?-0.3:0.7;par.add(g);mk(Sp(0.06-k*0.003,8,6),fur,g,0,0,-0.05);tl.push(g);par=g}
+  crestA.push(o=>tl.forEach((g,k)=>{if(k)g.rotation.y=Math.sin(o*3-k*0.5)*0.12}))}}
 crests.forEach(c=>{c[0].scale.set(1.06,1.18,1.06);c[2].scale.y=c[3].scale.y=1.15;c[4].scale.y=c[5].scale.y=1.22});
 // ================= オーラ装備（常時まとう霊気の装具） =================
 const AUR=[],aGrp=(i,par=body)=>{const g=new THREE.Group();par.add(g);crests[i].push(g);return g},
@@ -1072,6 +1091,14 @@ const AUR=[],aGrp=(i,par=body)=>{const g=new THREE.Group();par.add(g);crests[i].
  ns(mk(Sp(0.36,16,12),fresM('#ffe27a',{a:0.3,flow:1}),g,0,0.62,0,0,0,0,1,1.3,0.95));
  AUR[5]=o=>{rb.rotation.x=Math.sin(o*1.5)*0.06+SPD()*0.3;rb.position.y=Math.sin(o*2)*0.02;W.forEach((w,i)=>{w.rotation.y=-0.3-Math.sin(o*2.2)*0.15;w.rotation.z=0.05+Math.sin(o*2.2)*0.07});
   orbs.forEach((b,k)=>{const a=o*2+k*2.094;b.position.set(Math.cos(a)*0.55,0.75+Math.sin(o*3+k)*0.2,Math.sin(a)*0.55)})}}
+// 太陽の白猿の衣（背の太陽輪・まわる白雲・立ちのぼる湯気）
+{const g=aGrp(6),sr=new THREE.Group();sr.position.set(0,0.95,-0.32);g.add(sr);ns(mk(Tr(0.42,0.022,6,48),hmG('#ffd84a',2.2),sr));
+ for(let k=0;k<12;k++){const a=k/12*Math.PI*2;ns(mk(Cn(0.035,k%2?0.16:0.26,4),hmG('#ffe8a0',2),sr,Math.cos(a)*0.53,Math.sin(a)*0.53,0,0,0,a-Math.PI/2))}
+ const cl=[];for(let k=0;k<5;k++){const c=new THREE.Group();g.add(c);for(let j=0;j<3;j++)ns(mk(Sp(0.07+j*0.015,10,8),adM('#ffffff',0.55,1.4),c,j*0.07-0.07,Math.sin(j)*0.02,0));cl.push(c)}
+ ns(mk(Sp(0.36,16,12),fresM('#fff4d8',{a:0.25,flow:1.4}),g,0,0.62,0,0,0,0,1,1.3,0.95));
+ AUR[6]=o=>{sr.rotation.z=o*0.8;cl.forEach((c,k)=>{const a=o*1.6+k*1.2566;c.position.set(Math.cos(a)*0.6,0.4+k*0.18+Math.sin(o*3+k)*0.05,Math.sin(a)*0.6);c.rotation.y=-a});
+  if(rnd()<0.25&&state==='play'&&hero.visible){const p=hero.position;spawn(p.x+(rnd()-0.5)*0.6,p.y+1.2+rnd()*0.4,p.z+(rnd()-0.5)*0.6,0,1.2,0,0.6,0.25,0.4,1)}}}
+
 crestA.push(o=>{const f=AUR[selIdx];if(f)f(o)});
 crests.forEach(g=>g.forEach(o=>o.visible=false));chibiLay();
 
@@ -1378,7 +1405,7 @@ function ruin(x,top,z,h,r=1){const g=new THREE.Group(),c=new THREE.Mesh(new THRE
  const cap=new THREE.Mesh(new THREE.BoxGeometry(r*2.4,0.5,r*2.4),mat.stone);cap.position.y=h;cap.castShadow=true;g.add(cap);const rn=new THREE.Mesh(new THREE.TorusGeometry(r*0.95,0.08,4,16),mat.lampOn);rn.rotation.x=Math.PI/2;rn.position.y=h-1.2;g.add(rn);g.position.set(x,top,z);lvl.add(g)}
 function buildLevel(){
  if(lvl)scene.remove(lvl);lvl=new THREE.Group();scene.add(lvl);
- for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();clearFX26();clearFX27();
+ for(const a of [solids,coins,eggs,items,enemies,lanterns,bridges,stars,rocks,abStars,shurikens,vortices,spears,sageShots,arrows,pillars,decoys])a.length=0;clearFX25();clearFX26();clearFX27();clearFX28();
  boss=null;gate=null;chests.length=0;battles.length=0;EB.length=0;MB=null;
  // ---- 1. 風の草原（広い） ----
  isl(0,0,-20,38,62);
@@ -1575,7 +1602,7 @@ function showSelect(){
 function pick(i){if(CH!==CHARS[i]){applyChar(i);setAbility(CH.main,true);sfx('star');burst(v(P.pos.x,P.pos.y+0.8,P.pos.z),24,5,CH.cs,0.4)}{const d=$('selDesc');if(d)d.textContent=CH.title+' '+CH.name+' ― '+CH.desc}$('ov').querySelectorAll('.ch').forEach((b,k)=>b.classList.toggle('cur',k===i))}
 function beginGame(i){applyChar(i);$('ov').classList.remove('sel');start()}
 function showTitle(){
- card('<p class="eyebrow">DRAGON ACTION</p><h2>竜翔 SKY RIFT</h2><p>夕焼けの空域を翔け抜け、巨岩兵ガルドを討て。<br>6人の戦士から1人を選んで出撃しよう。</p><p style="font-size:11px;opacity:.55;margin-top:6px">3Dモデル・アニメーション：Quaternius（CC0）</p>'
+ card('<p class="eyebrow">DRAGON ACTION</p><h2>竜翔 SKY RIFT</h2><p>夕焼けの空域を翔け抜け、巨岩兵ガルドを討て。<br>7人の戦士から1人を選んで出撃しよう。</p><p style="font-size:11px;opacity:.55;margin-top:6px">3Dモデル・アニメーション：Quaternius（CC0）</p>'
  +'<dl class="keys"><dt>移動</dt><dd>WASD・矢印キー</dd><dt>ジャンプ</dt><dd>スペース（空中でもう一度押すと空中ジャンプ）</dd><dt>こうげき</dt><dd>J・F（長押しで別の技）</dd><dt>必殺技</dt><dd>E・L（ゲージ満タンで発動・発動中は無敵）</dd><dt>ドスン</dt><dd>K・Shift（地上ならスライディング）</dd></dl>'
  +'<button class="go" id="go">PRESS START</button>');
 }
@@ -1591,7 +1618,7 @@ function respawn(){
  if(P.spT>0){P.spT=0;setAbility(CH.main,true)}clearClones();P.beamT=0;P.blinkCD=0;
  P.pos.copy(checkpoint);P.vel.set(0,0,0);P.hearts=MAXH;P.inv=1.2;P.pound=0;P.puffs=0;P.ground=null;P.face=Math.PI;P.fireT=0;P.mouth=null;P.stone=false;P.slideT=0;P.charge=0;P.phaseT=0;P.atk=false;P.soulOn=false;P.soul=1;P.soulT=0;P.soulCD=0;P.armT=0;P.dashT=0;P.orbCD.fill(0);P.saK="";P.saT=0;P.saCD=0;
  for(const x of spears)lvl.remove(x.g);spears.length=0;for(const x of sageShots)lvl.remove(x.m);sageShots.length=0;
- for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();clearFX27();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
+ for(const x of shurikens)lvl.remove(x.g);shurikens.length=0;clearFX25();clearFX26();clearFX27();clearFX28();for(const x of vortices)lvl.remove(x.g);vortices.length=0;
  hero.visible=true;hero.rotation.set(0,Math.PI,0);time=Math.max(time,150);state='play';
  for(const s of solids)if(s.ride){const r=s.ride;r.seg=0;r.run=false;r.done=false;r.wait=0;r.idle=0;s.cx=r.home.x;s.cy=r.home.y;s.cz=r.home.z;bounds(s);s.mesh.position.copy(r.home)}
  if(boss&&boss.state!=='dead'&&checkpoint.z>-500){bossOn=false;boss.state='wait'}
@@ -1677,12 +1704,14 @@ function atkPress(){
    for(let i=0;i<40;i++){const a=i/40*Math.PI*2;spawn(P.pos.x,P.pos.y+0.2,P.pos.z,Math.cos(a)*8,2+rnd()*3,Math.sin(a)*8,0.6,0.7,1.5,10)}}}
   else P.summonPress=false;return}
  if(P.ability==='light'||P.ability==='tenkou'){fireArrow();return}
+ if(P.ability==='rubber'||P.ability==='sun')return;
  if(P.ability==='stone'){P.stone=!P.stone;if(P.stone){sfx('thud');P.vel.x=P.vel.z=0}return}
  if(P.ability==='none'&&P.fireCD<=0){P.fireT=0.4;P.fireCD=0.65;sfx('fire')}
 }
 function atkRelease(){
  if(P.atk&&!P.atkSpit&&state==='play'){
   if(P.ability==='wind')releaseWind();
+  if(P.ability==='rubber'||P.ability==='sun'){if(P.atkT<0.3)rubberPunch(0,false);else rubberPunch(Math.min(1,(P.atkT-0.3)/0.8),true)}
   if(P.ability==='fire'){if(P.atkT<0.3)homuraClaw();else homuraFist(Math.min(1,(P.atkT-0.3)/0.7))}
   if(P.ability==='shadow'||P.ability==='kage'){if(P.atkT<0.4)shadowSlash();else raijinFlash(Math.min(1,(P.atkT-0.4)/0.8))}
   if((P.ability==='light'||P.ability==='tenkou')&&P.beamT>0){P.beamCD=0.8;P.beamT=0}
@@ -1813,7 +1842,7 @@ function stepFX(dt,rdt){
  if(fxPass){fxPass.uniforms.uImp.value=imp>0.62?1:imp*0.55;fxPass.uniforms.uImC.value.copy(impC)}imp=Math.max(0,imp-rdt*6.5);
 }
 // ================= 特殊アクション（Q） =================
-const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣で複数の敵に時空の歪み',cd:2.6},{n:'氷河衝',d:'氷柱の波で凍らせる',cd:3.4},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2}];
+const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣で複数の敵に時空の歪み',cd:2.6},{n:'氷河衝',d:'氷柱の波で凍らせる',cd:3.4},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2},{n:'ボヨン跳ね',d:'ゴムまりになって3回跳ね、着地で押しつぶす',cd:3}];
 const SAM={pil:flowM('#fff0b0','#ff3a0a',{speed:8}),rift:dsM('#e8d8a8','#040306',1),hole:new THREE.MeshBasicMaterial({color:0}),
  bolt:new THREE.MeshBasicMaterial({color:lin('#fff4c0').multiplyScalar(3),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),
  ice:new THREE.MeshStandardMaterial({color:lin('#bfeaff'),emissive:lin('#1a6aff'),emissiveIntensity:0.6,roughness:0.08,metalness:0.2,transparent:true,opacity:0.85,flatShading:true})};
@@ -1836,6 +1865,7 @@ function saPress(){
  else if(i===2)yomiStars(dx,dz);
  else if(i===3){if(onG)hyogaQuake();else{P.saK='qfall';P.vel.set(0,-36,0);sfx('charge');trail(0.5)}}
  else if(i===4)kageChain(dx,dz);
+ else if(i===6)rubberBounce(dx,dz);
  else{P.saK='rain';P.vel.set(P.vel.x*0.3,15,P.vel.z*0.3);P.ground=null;P.coyote=0;P.puffs=0;P.saN=0;P.saR=0;sfx('mode');sfx('pillar');trail(1.6);impact('#fff0a0',0.45);flashL(P.pos,'#fff0a0',6,0.6);ringFX(P.pos.x,P.pos.y+0.3,P.pos.z,1.6)}
 }
 function stepSA(dt){
@@ -1972,7 +2002,8 @@ const MFIN=[
   tfx(g,0.6,(o,k)=>o.children.forEach(m=>m.scale.y=Math.max(0.001,k<0.2?k*3.5:0.7*(1-(k-0.2)/0.8))));for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-x,e.p.z-z)<2.6*UP.rng&&Math.abs(e.p.y-y)<2)freezeEnemy(e);sfx('freeze')},
  (x,y,z,fx,fz)=>{const sx=fz,sz=-fx;slashFX(x+sx*1.6+fx*1.2,y+1.6,z+sz*1.6+fz*1.2,x-sx*1.6-fx*0.6,y+0.2,z-sz*1.6-fz*0.6,'#ffd84a',1.6);slashFX(x-sx*1.6+fx*1.2,y+1.6,z-sz*1.6+fz*1.2,x+sx*1.6-fx*0.6,y+0.2,z+sz*1.6-fz*0.6,'#ffd84a',1.6);ghostFX('#ffd84a',0.4);saHit(x,y,z,2.4*UP.rng,2,0.3)},
  (x,y,z,fx,fz)=>{const b=new THREE.Mesh(pillarGeo,SAM.bolt);b.position.set(x-fx*1.2,y+1,z-fz*1.2);b.rotation.set(Math.PI/2,0,0);b.rotation.y=P.face;b.scale.set(0.35,9,0.35);
-  const g=new THREE.Group();g.add(b);tfx(g,0.3,o=>{b.scale.x=b.scale.z=Math.max(0.02,b.scale.x*0.8)});slashHit(x,y,z,x+fx*8,y,z+fz*8,0.3,false);sfx('beam')}];
+  const g=new THREE.Group();g.add(b);tfx(g,0.3,o=>{b.scale.x=b.scale.z=Math.max(0.02,b.scale.x*0.8)});slashHit(x,y,z,x+fx*8,y,z+fz*8,0.3,false);sfx('beam')},
+ (x,y,z,fx,fz)=>rubberRush(x,y,z,fx,fz)];
 // ================= 敵の HP・弾 =================
 const EB=[],ebGeo=new THREE.IcosahedronGeometry(0.3,1),ebM=new THREE.MeshBasicMaterial({color:lin('#ff4a9a').multiplyScalar(2.2)}),ebMI=new THREE.MeshBasicMaterial({color:lin('#8af4ff').multiplyScalar(2.2)}),ebMF=new THREE.MeshBasicMaterial({color:lin('#ffffff').multiplyScalar(2.6)});
 function shoot(x,y,z,vx,vy,vz,ice){const m=new THREE.Mesh(ebGeo,ice?ebMI:ebM);m.position.set(x,y,z);lvl.add(m);EB.push({m,vel:v(vx,vy,vz),t:0,fr:false,par:lvl,ice})}
@@ -2413,6 +2444,83 @@ function stepFX27(dt){
  FX27.planets=FX27.planets.filter(q=>!q.dead)}
 function clearFX27(){if(!window.FX27)return;for(const q of FX27.planets)lvl.remove(q.g);FX27.planets.length=0}
 
+// ================= v28：ハル（太陽の白猿）：ビヨン拳・ドデカ拳・ボヨン跳ね・太陽の解放 =================
+var FX28={punch:[],ball:null,drumT:0,drumN:0};
+const rbFur=new THREE.MeshStandardMaterial({color:lin('#f6f2ea'),roughness:0.8,emissive:lin('#1a1612')}),rbBand=new THREE.MeshStandardMaterial({color:lin('#9a5ad8'),roughness:0.6,emissive:lin('#1a0a30')});
+const rbArmGeo=(()=>{const g=new THREE.CylinderGeometry(0.12,0.12,1,12,8,true);g.rotateX(Math.PI/2);g.translate(0,0,0.5);return g})();
+function mkFist(){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),rbFur);m.scale.set(1,0.9,1.05);g.add(m);
+ for(let i=0;i<4;i++){const k=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8),rbFur);k.position.set((i-1.5)*0.15,0.14,0.27);g.add(k)}
+ const th=new THREE.Mesh(new THREE.SphereGeometry(0.1,10,8),rbFur);th.position.set(-0.3,-0.06,0.14);g.add(th);
+ const bd=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.05,8,20),rbBand);bd.position.z=-0.3;g.add(bd);g.traverse(o=>{if(o.isMesh)o.castShadow=true});return g}
+const isRub=()=>P.ability==='rubber'||P.ability==='sun';
+const GK=()=>P.ability==='sun'?2:1;
+// 腕が伸びるパンチ（kind 0=ビヨン拳、1=ドデカ拳）
+function rubberPunch(pw,big){if(!big&&(P.rpCD||0)>0)return;P.rpCD=big?0.55:0.2;P.rpSide=-(P.rpSide||1);
+ const [fx,fz]=aimFace(big?20:14,0.55),gk=GK(),side=big?0:P.rpSide;
+ const size=(big?2.4+pw*2.6:1)*gk,L=(big?13:9)*(gk>1?1.6:1),dur=big?0.5:0.3;
+ const arm=new THREE.Mesh(rbArmGeo,rbFur);arm.castShadow=true;const fist=mkFist();fist.scale.setScalar(size);lvl.add(arm);lvl.add(fist);
+ FX28.punch.push({arm,fist,fx,fz,side,size,L,dur,t:0,hit:new Set(),hitB:false,big,pw});
+ sfx(big?'boom':'jump2');sfx('throw');if(big){impact('#ffffff',0.4);shake=Math.max(shake,0.4);popText(P.pos,'ドデカ拳！','#ffe6a0',true)}trail(big?0.5:0.15)}
+function stepPunch(q,dt){q.t+=dt;const k=Math.min(1,q.t/q.dur),gk=GK();
+ const ext=k<0.45?Math.sin(k/0.45*Math.PI/2):Math.cos((k-0.45)/0.55*Math.PI/2);
+ const px=-q.fz*q.side,pz=q.fx*q.side,sx=P.pos.x+px*0.32*gk+q.fx*0.2,sy=P.pos.y+0.85*gk,sz=P.pos.z+pz*0.32*gk+q.fz*0.2;
+ const L=Math.max(0.3,q.L*ext),wob=Math.sin(q.t*40)*0.25*(1-k);
+ const tx=sx+q.fx*L+px*wob,ty=sy+Math.sin(k*Math.PI)*0.3,tz=sz+q.fz*L+pz*wob;
+ q.arm.position.set(sx,sy,sz);q.arm.lookAt(tx,ty,tz);const th=(q.big?0.9:0.75)*gk*(1-0.4*ext);q.arm.scale.set(th,th,Math.hypot(tx-sx,ty-sy,tz-sz));
+ q.fist.position.set(tx,ty,tz);q.fist.rotation.y=Math.atan2(q.fx,q.fz);const sq=1+Math.sin(q.t*30)*0.06;q.fist.scale.set(q.size*sq,q.size/sq,q.size);
+ if(k<0.5){const R=0.42*q.size+0.3;
+  for(const e of enemies)if(e.alive&&!q.hit.has(e)){const d=segD(sx,sz,tx,tz,e.p.x,e.p.z);const nearTip=Math.hypot(e.p.x-tx,e.p.z-tz)<R+e.r;
+   if((nearTip||d<0.35*gk+e.r)&&e.p.y<ty+R+0.5&&e.p.y+e.h>ty-R-0.5){q.hit.add(e);killEnemy(e);sparkFX(v(e.p.x,e.p.y+0.6,e.p.z),'#ffffff',4,10);hitStop=Math.max(hitStop,q.big?0.05:0.02);shake=Math.max(shake,q.big?0.4:0.15)}}
+  for(const s of solids)if(s.kind==='crate'&&s.active&&Math.hypot(s.cx-tx,s.cz-tz)<R+0.6&&Math.abs(s.cy-ty)<R+1)breakCrate(s);
+  for(const r of rocks)if(r.m.position.distanceTo(q.fist.position)<R+0.6){r.dead=true;burst(r.m.position,10,4,1,0.4)}
+  if(!q.hitB&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-tx,boss.p.z-tz)<boss.r+R&&ty<boss.p.y+boss.h+R&&ty>boss.p.y-R){q.hitB=true;bossDmg((q.big?1.2+q.pw*1.6:0.45)*gk,true);impact('#ffffff',q.big?0.9:0.4);
+   popText(q.fist.position,q.big?'ドォン！':'ボカッ','#ffffff',q.big);if(q.big){waveFX(q.fist.position,1.6,0.5,0.6);ringFX(tx,ty,tz,1.6)}}}
+ if(q.big&&k>0.42&&!q.boomed){q.boomed=true;const p=q.fist.position.clone();saHit(p.x,p.y-1.5,p.z,0.6*q.size+1.2,3+q.size*0.6,0);waveFX(p,1.3,0.45,0.5);ringFX(p.x,p.y,p.z,0.8+q.pw);flashL(p,'#fff4d0',6,0.35);burst(p,30,8,1,0.6)}
+ if(k>=1){q.dead=true;lvl.remove(q.arm);lvl.remove(q.fist)}}
+// ためている間、手のこぶしがふくらむ
+const chFist=mkFist();chFist.visible=false;hero.add(chFist);
+// ボヨン跳ね
+const ballM=new THREE.Group();{const s=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),rbFur);ballM.add(s);const bd=new THREE.Mesh(new THREE.TorusGeometry(1,0.08,8,40),rbBand);bd.rotation.x=Math.PI/2;bd.position.y=-0.1;ballM.add(bd);
+ for(const x of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,8),new THREE.MeshBasicMaterial({color:0x1a1018}));e.position.set(0.3*x,0.25,0.93);e.scale.set(1,1.4,0.5);ballM.add(e)}
+ const m=new THREE.Mesh(new THREE.SphereGeometry(0.3,14,8,0,Math.PI*2,Math.PI*0.5,Math.PI*0.5),new THREE.MeshBasicMaterial({color:0x1a1018}));m.position.set(0,-0.08,0.9);m.scale.set(1.3,0.8,0.4);ballM.add(m);
+ ballM.traverse(o=>{if(o.isMesh)o.castShadow=true});ballM.visible=false;hero.add(ballM)}
+function rubberBounce(dx,dz){P.saK='ball';P.ballN=0;P.ballT=0;P.vel.set(dx*10,16,dz*10);P.ground=null;P.coyote=0;P.puffs=0;P.saD=[dx,dz];
+ sfx('jump2');sfx('spring');popText(P.pos,'ボヨン！','#ffffff',true);trail(0.5);burst(v(P.pos.x,P.pos.y+0.5,P.pos.z),18,5,1,0.6)}
+function stepBall(dt){P.ballT+=dt;P.blinkInv=Math.max(P.blinkInv,0.1);const gk=GK();const R=1.1*gk;
+ const [dx,dz]=P.saD;P.vel.x=dx*10;P.vel.z=dz*10;
+ for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.y+e.h/2-P.pos.y-R,e.p.z-P.pos.z)<R+e.r+0.3)killEnemy(e);
+ if(P.ballT>0.15&&P.ground&&P.vel.y<=0.5){P.ballN++;const p=P.pos.clone();
+  sfx('boom');sfx('spring');shake=Math.max(shake,0.5);impact('#ffffff',0.45);hitStop=Math.max(hitStop,0.04);
+  saHit(p.x,p.y,p.z,3.4*gk,3,0.8*gk);waveFX(p,1.4,0.5,0.5);ringFX(p.x,p.y+0.2,p.z,1.4*gk);burst(v(p.x,p.y+0.3,p.z),26,7,1,0.6);
+  popText(p,['ボヨン！','ボヨヨン！','ドッカーン！'][Math.min(2,P.ballN-1)],'#ffffff',true);P.sq=1;
+  if(P.ballN>=3){P.saK='';P.vel.set(dx*3,9,dz*3);P.ground=null;sparkFX(p,'#fff4d0',14,18);impact('#ffffff',0.8);fovKick=Math.max(fovKick,0.6)}
+  else{P.vel.y=P.ballN===1?15:13.5;P.ground=null;P.ballT=0}}
+ if(P.ballT>2.5){P.saK=''}}
+// 太陽の解放：巨大化・太鼓のリズム
+function stepFX28(dt){P.rpCD=Math.max(0,(P.rpCD||0)-dt);
+ for(const q of FX28.punch)stepPunch(q,dt);FX28.punch=FX28.punch.filter(q=>!q.dead);
+ const want=P.ability==='sun'?2.2:1;P.giant=(P.giant||1)+(want-(P.giant||1))*Math.min(1,dt*4);
+ // ため
+ const ch=state==='play'&&isRub()&&P.atk&&P.atkT>0.3;chFist.visible=ch;
+ if(ch){const k=Math.min(1,(P.atkT-0.3)/0.8);chFist.position.set(0.42,0.95,0.35);chFist.scale.setScalar((0.6+k*2.2)*(1+Math.sin(P.atkT*30)*0.05));
+  if(rnd()<0.4){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*1.5,P.pos.y+1,P.pos.z+Math.sin(a)*1.5,-Math.cos(a)*3,0,-Math.sin(a)*3,0.3,0.3,0.05,1)}
+  if(k>=1&&!P.rbFull){P.rbFull=true;sfx('ready');ringFX(P.pos.x,P.pos.y+1,P.pos.z,0.8)}}else P.rbFull=false;
+ // ボヨン跳ね
+ ballM.visible=P.saK==='ball';if(ballM.visible){P.lock=Math.max(P.lock,0.05);const s=1.1*(P.giant||1);ballM.position.y=1.05*(P.giant||1);ballM.scale.set(s*(1+(P.sq||0)*0.25),s*(1-(P.sq||0)*0.3),s*(1+(P.sq||0)*0.25));ballM.rotation.x+=dt*8;if(state==='play')stepBall(dt)}
+ // 太陽の解放
+ if(P.ability==='sun'&&state==='play'){
+  for(let i=0;i<2;i++){const a=rnd()*6.28,r=0.8*P.giant;spawn(P.pos.x+Math.cos(a)*r,P.pos.y+P.giant*(0.6+rnd()*1.2),P.pos.z+Math.sin(a)*r,0,2.5,0,0.6,0.5,0.9,1)}
+  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z)<1.1*P.giant+e.r&&Math.abs(e.p.y-P.pos.y)<2.2*P.giant){killEnemy(e);popText(e.p,'ポーン','#ffffff')}
+  FX28.drumT-=dt;if(FX28.drumT<=0){const pat=[0.42,0.42,0.21,0.63];FX28.drumT=pat[FX28.drumN%4];FX28.drumN++;sfx('thud');if(FX28.drumN%4===3){sfx('pound');popText(v(P.pos.x,P.pos.y+P.giant*1.6,P.pos.z),'ドン！','#ffffff');ringFX(P.pos.x,P.pos.y+0.2,P.pos.z,0.8*P.giant)}}
+  if(P.ground&&P.prevAir&&P.giant>1.5){sfx('pound');shake=Math.max(shake,0.5);saHit(P.pos.x,P.pos.y,P.pos.z,3.2,2.5,0.3);waveFX(P.pos,1.2,0.5,0.5);burst(v(P.pos.x,P.pos.y+0.2,P.pos.z),20,6,1,0.6)}}
+ P.prevAir=!P.ground}
+function clearFX28(){if(!window.FX28)return;for(const q of FX28.punch){lvl.remove(q.arm);lvl.remove(q.fist)}FX28.punch.length=0;if(P.saK==='ball')P.saK=''}
+// 3段目フィニッシュ：ビヨン連打
+function rubberRush(x,y,z,fx,fz){sfx('jump2');for(let i=0;i<8;i++){const f=mkFist(),a=(rnd()-0.5)*0.7,dx=Math.sin(Math.atan2(fx,fz)+a),dz=Math.cos(Math.atan2(fx,fz)+a),hy=y+0.6+(rnd()-0.3)*1.2;
+  f.position.set(x,hy,z);f.rotation.y=Math.atan2(dx,dz);f.scale.setScalar(0.9);f.visible=false;let shown=false;
+  tfx(f,0.32+i*0.04,(o,k)=>{const tt=k*(0.32+i*0.04)-i*0.04;if(tt<0)return;if(!shown){shown=true;o.visible=true;if(i%2===0)sfx('stomp')}const e=Math.sin(Math.min(1,tt/0.28)*Math.PI);o.position.set(x+dx*4.2*e,hy,z+dz*4.2*e)})}
+ saHit(x+fx*2.6,y,z+fz*2.6,2.8,2.6,0.35);setTimeout(()=>{if(state==='play'){saHit(x+fx*3.4,y,z+fz*3.4,2.6,2.6,0.2);popText(v(x+fx*3,y+1,z+fz*3),'ボボボボッ','#ffffff',true)}},160)}
+
 function inhalePress(){if(state!=='play')return;if(P.mouth){spit();return}if(!P.stone)P.inhale=true}
 function inhaleRelease(){P.inhale=false}
 function poundPress(){
@@ -2518,7 +2626,7 @@ let lastHearts=-1;
 
 function enemyContact(e,dx,dz){
  if(P.phase)return;
- const strong=P.ability==='aura'||P.dashT>0||P.shield||P.soulOn||P.stone||P.slideT>0||P.pound===2||(P.ability==='needle'&&P.atk);
+ const strong=P.ability==='aura'||P.ability==='sun'||P.saK==='ball'||P.dashT>0||P.shield||P.soulOn||P.stone||P.slideT>0||P.pound===2||(P.ability==='needle'&&P.atk);
  if(strong){killEnemy(e);if(P.pound===2){P.pound=0;P.vel.y=10;shockwave()}return}
  const above=P.vel.y<0&&P.pos.y>e.p.y+e.h*0.4;
  if(above&&e.kind!=='spiky'&&e.kind!=='biri'){killEnemy(e);P.vel.y=P.jumpHeld?13:9;P.puffs=0;P.spring=P.jumpHeld}
@@ -3032,7 +3140,7 @@ function loop(){
  body.position.y=onG?Math.abs(Math.sin(t*16))*0.08*run:0;
  P.sq+=(0-P.sq)*Math.min(1,dt*10);
  const puffed=P.puffs>0&&!onG,full=!!P.mouth,inh=P.inhale&&!P.mouth&&state==='play';
- const big=1;
+ const big=P.giant||1;
  const sq=P.sq>0?1-P.sq*0.25:1-P.sq*0.15;
  body.scale.set((P.sq>0?1+P.sq*0.2:1+P.sq*0.1)*big,(P.sq>0?sq:2-sq)*big,(P.sq>0?1+P.sq*0.2:1+P.sq*0.1)*big);
  snout.scale.set(1,0.72,1.5);
@@ -3080,7 +3188,7 @@ function loop(){
    else{const a=i/5*Math.PI*2+t*0.6;o.position.set(Math.cos(a)*0.9,Math.sin(a)*0.9,0)}});
   if(P.ability==='sage'&&!P.ground&&state==='play')hero.position.y+=Math.sin(t*3)*0.05;
  }
- stoneMesh.visible=P.stone;body.visible=!P.stone;
+ stoneMesh.visible=P.stone;body.visible=!P.stone&&P.saK!=='ball';
  hero.visible=state!=='play'||P.inv<=0||Math.floor(t*16)%2===0;
 
  // 影
@@ -3111,12 +3219,12 @@ function loop(){
  for(const f of flights){f.t+=rdt;f.L.intensity=f.t<f.d?f.I*(1-f.t/f.d):0}
  for(const g of ghosts){if(!g.w)continue;g.t+=rdt;const k=g.t/g.d;if(k>=1){scene.remove(g.w);g.w=null;continue}g.m.uniforms.uA.value=0.9*(1-k);g.w.scale.setScalar(1+k*0.15)}
  for(let i=slashes.length-1;i>=0;i--){const q=slashes[i];q.t+=rdt;const k=q.t/0.28;if(k>=1){scene.remove(q.m);q.m.material.dispose();slashes.splice(i,1);continue}q.m.material.uniforms.uA.value=1-k;q.m.scale.y=1.1*q.w*(1-k*0.7)}
- stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX27(dt);
+ stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX27(dt);stepFX28(dt);
 
  // カメラ
  shake=Math.max(0,shake-dt*2);
  const arena=bossOn&&boss&&boss.state!=='dead'||P.pos.z<-505;
- const oy=arena?10:7.5,oz=arena?16:12.5;
+ const gk=1+((P.giant||1)-1)*0.5,oy=(arena?10:7.5)*gk,oz=(arena?16:12.5)*gk;
  if(state==='select'||state==='title'){
   camPos.x+=(P.pos.x+0.6-camPos.x)*Math.min(1,dt*3);camPos.y+=(P.pos.y+0.4-camPos.y)*Math.min(1,dt*3);camPos.z+=(P.pos.z+6-camPos.z)*Math.min(1,dt*3);
   camLook.set(P.pos.x+0.2,P.pos.y-0.3,P.pos.z);
