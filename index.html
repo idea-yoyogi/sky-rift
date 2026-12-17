@@ -241,7 +241,7 @@ let MAXH=5,PUFFS=5;
 const ABIL={beetle:'stone',spiky:'needle',bat:'none',hinoko:'fire',tsurara:'ice',biri:'spark',tsumuji:'wind',yugami:'warp',mamoribi:'soul',rock:'none'};
 const ABN={none:'なし',fire:'ファイア',ice:'アイス',spark:'スパーク',iceage:'氷河期',shadow:'シャドウ',kage:'雷竜',rubber:'ビヨン',sun:'太陽の解放',dragon:'蒼龍',ryuou:'雷雲龍舞',raitei:'蒼雷天竜',light:'ライト',tenkou:'天光',needle:'ニードル',stone:'ストーン',wind:'ウィンド',warp:'ワープ',soul:'ソウル',aura:'竜気モード',sage:'星導モード'};
 const ABC={none:'#123048',fire:'#ff5a1a',ice:'#2a9adf',spark:'#d8a800',needle:'#c8344a',stone:'#6a6a72',wind:'#1f9a5e',warp:'#c89a10',soul:'#2a5ad0',aura:'#e85a00',sage:'#9a7a10'};
-const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで氷界（消えない氷の道）　ジャンプ中に離すと昇り階段、落下中は降り階段',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
+const ABH={none:'J で火をふく',fire:'J 炎竜爪／ためて火拳砲',ice:'J 氷槍／長押しで氷界（消えない氷の道）　空中で離すと昇り階段・橋・降り階段のどれか（ランダム）',iceage:'氷河期！ さわった敵は凍る　J 氷槍9本／氷界も特大',spark:'雷の結界で体当たり　ふれた敵は感電',needle:'J 長押しでトゲトゲ',stone:'J で石になる',
  wind:'J 旋風玉／長押しで風刃しゅりけん→大玉→惑星旋風玉→覇獣玉・風刃手裏剣',warp:'J 時空ねじれ／長押しですり抜けながら雷をため、はなすと蒼雷穿',soul:'J で竜霊のツメ／長押しで霊槍',
  raitei:'J 蒼雷竜を放つ（追いかける）／長押しで蒼雷穿',dragon:'J 蒼炎弾（追いかける）／長押しで龍の熱息（ビーム）',ryuou:'巨大化！ 雷雲が敵に雷を落とす　J 蒼炎弾も熱息も特大',rubber:'J ビヨン拳（腕が伸びる）／長押しでドデカ拳（ためると腕が黒く→赤い稲妻）',sun:'巨大化！ 触れた敵はふっとぶ　J ビヨン拳もドデカ拳も特大',aura:'J で炎竜王の爪／長押しで突進',shadow:'J 雷閃／長押しでためて雷神一閃',kage:'ためて雷神一閃で雷竜が走る　雷の残像も斬る',light:'J 光の矢／長押しで極太レーザー',tenkou:'光の柱が降りそそぐ　J 光の矢／長押しでレーザー',sage:'J で追尾する星／長押しで星の盾　飛行自在'};
 const CHARS=[
@@ -2642,7 +2642,7 @@ function iceTile(x,top,z){const k=iceTI%ICE_TMAX;iceTI++;
 function iceReset(){iceTiles.count=0;iceCry.count=0;iceCI=0;iceTI=0;iceTS.length=0;iceTiles.instanceMatrix.needsUpdate=true;iceCry.instanceMatrix.needsUpdate=true}
 // 長押しを離す：地上なら平らな道、ジャンプの上りなら上り階段、落ちながらなら下り階段
 function iceRoad(pw){if((P.irCD||0)>0)return;P.irCD=0.5;const [fx,fz]=aimFace(16,0.6);
- const slope=P.vel.y>1.5?0.34:P.vel.y<-2.5?-0.34:0;
+ const slope=P.ground?0:[0.34,0,-0.34][(rnd()*3)|0];
  const L=(7+pw*13)*(IA()?1.5:1),y=slope>0?P.pos.y-0.3:P.pos.y;sfx('freeze');sfx('boom');shake=Math.max(shake,0.3);flashL(P.pos,'#9af4ff',3,0.25);
  popText(P.pos,slope>0?'氷界・昇り階段':slope<0?'氷界・降り階段':pw>0.6?'氷界・大凍道':'氷界','#bff4ff',true);
  const W=IA()?4.2:3;let sh=null;
