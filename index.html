@@ -2255,10 +2255,13 @@ function yomiStars(dx,dz){const used=new Set(),tg=[];
 // 残る歪み：消えずにその場に残り、触れた敵を傷つける。上限を超えたら古いものから消える
 const RIFT_MAX=24,riftM=dsM('#ffffff','#000000',0.9),riftDG=new THREE.PlaneGeometry(2.7,2.7),riftHG=new THREE.CircleGeometry(0.3,20),riftRG=new THREE.TorusGeometry(0.72,0.035,6,36,Math.PI*1.35);
 const riftLM=new THREE.LineBasicMaterial({color:lin('#ffffff').multiplyScalar(2)}),riftCG=(()=>{const pts=[];for(let k=0;k<7;k++){let a=k/7*6.28,x=Math.cos(a)*0.35,y=Math.sin(a)*0.35;for(let j=0;j<3;j++){const nx=x+Math.cos(a)*0.34,ny=y+Math.sin(a)*0.34;pts.push(x,y,0.03,nx,ny,0.03);x=nx;y=ny;a+=(rnd()-0.5)*1.5}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return g})();
+// 攻撃2の斬り跡（×形の裂け目）。特技の歪みとは別に数える
+const cutGeo=(L,w,z)=>{const p=[];for(const a of [0.62,-0.62]){const c=Math.cos(a),n=Math.sin(a),q=(x,y)=>p.push(x*c-y*n,x*n+y*c,z);q(-L,0);q(0,-w);q(L,0);q(-L,0);q(L,0);q(0,w)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return g};
+const cutWG=cutGeo(1.75,0.24,0),cutBG=cutGeo(1.6,0.16,0.03);
 var RIFTS=[];
-function keepRift(p){const g=new THREE.Group(),h=new THREE.Mesh(riftHG,riftHoleM),r=new THREE.Mesh(riftRG,riftRingW);h.position.z=0.02;r.position.z=0.03;g.add(new THREE.Mesh(riftDG,riftM),h,r,new THREE.LineSegments(riftCG,riftLM));g.position.copy(p);g.position.y=Math.max(p.y,floorY(p.x,p.z,p.y+0.6)+1.25);g.scale.setScalar(0.01);lvl.add(g);
- RIFTS.push({g,r,t:rnd()*6,s:0.01,out:false,cd:0});let n=0;for(const q of RIFTS)if(!q.out)n++;for(const q of RIFTS){if(n<=RIFT_MAX)break;if(!q.out){q.out=true;n--}}}
-function stepRifts(dt){riftM.uniforms.uT.value+=dt*2;for(const q of RIFTS){q.t+=dt;q.cd-=dt;q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);q.g.lookAt(cam.position);q.g.scale.setScalar(Math.max(0.01,q.s*(1+Math.sin(q.t*2.5)*0.05)));q.r.rotation.z-=dt*4;const p=q.g.position;
+function keepRift(p,cut){const g=new THREE.Group();let r=null;if(cut)g.add(new THREE.Mesh(cutWG,riftRingW),new THREE.Mesh(cutBG,riftHoleM));else{const h=new THREE.Mesh(riftHG,riftHoleM),c=new THREE.Mesh(riftRG,riftRingW);r=c;h.position.z=0.02;r.position.z=0.03;g.add(new THREE.Mesh(riftDG,riftM),h,r,new THREE.LineSegments(riftCG,riftLM))}g.position.copy(p);g.position.y=Math.max(p.y,floorY(p.x,p.z,p.y+0.6)+1.25);g.scale.setScalar(0.01);lvl.add(g);
+ RIFTS.push({g,r,cut:!!cut,t:rnd()*6,s:0.01,out:false,cd:0});let n=0;const same=q=>!q.out&&q.cut===!!cut;for(const q of RIFTS)if(same(q))n++;for(const q of RIFTS){if(n<=RIFT_MAX)break;if(same(q)){q.out=true;n--}}}
+function stepRifts(dt){riftM.uniforms.uT.value+=dt*2;for(const q of RIFTS){q.t+=dt;q.cd-=dt;q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);q.g.lookAt(cam.position);q.g.scale.setScalar(Math.max(0.01,q.s*(1+Math.sin(q.t*2.5)*0.05)));if(q.r)q.r.rotation.z-=dt*4;const p=q.g.position;
   if(q.out){if(q.s<0.04){q.dead=true;lvl.remove(q.g)}continue}
   if(state==='play'&&q.cd<=0)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<1.3+e.r&&e.p.y<p.y+1.5&&e.p.y+e.h>p.y-1.5){q.cd=1.2;hitHP(e,1);sfx('warp');sparkFX(p,'#ffffff',5,9)}}
  RIFTS=RIFTS.filter(q=>!q.dead)}
@@ -3029,7 +3032,7 @@ const ATK2=[
    let hit=false;tfx(g,0.62,(o,k)=>{const t=k*0.62-i*0.06;if(t<0)return;if(!hit&&q.e&&q.e.alive){q.x=q.e.p.x;q.y=q.e.p.y;q.z=q.e.p.z}o.visible=true;o.position.set(q.x,q.y+1,q.z);o.lookAt(cam.position);
     const L=Math.min(1,t/0.1)*5.6*G,w=t<0.2?0.07:0.5*Math.max(0,1-(t-0.2)/0.28);W.children.forEach((m,j)=>m.scale.set(L,(j%2?w*0.72:w)+0.001,0.02));
     if(!hit){if(rnd()<0.8){const a=rnd()*6.28;spawn(q.x+Math.cos(a)*2.2,q.y+1,q.z+Math.sin(a)*2.2,-Math.cos(a)*9,0,-Math.sin(a)*9,0.22,0.35,0.05,CS_MONO)}
-     if(t>=0.2){hit=true;sfx('slash');sfx('boom');a2Hit(q.x,q.y,q.z,2.1*G,3,0.65);hitStop=Math.max(hitStop,0.035);shake=Math.max(shake,0.3);chroma=Math.max(chroma,0.6);impact('#ffffff',0.4);sparkFX(v(q.x,q.y+0.6,q.z),'#ffffff',8,14);
+     if(t>=0.2){hit=true;keepRift(v(q.x,q.y+1,q.z),true);sfx('slash');sfx('boom');a2Hit(q.x,q.y,q.z,2.1*G,3,0.65);hitStop=Math.max(hitStop,0.035);shake=Math.max(shake,0.3);chroma=Math.max(chroma,0.6);impact('#ffffff',0.4);sparkFX(v(q.x,q.y+0.6,q.z),'#ffffff',8,14);
       for(let j=0;j<14;j++){const a=rnd()*6.28;spawn(q.x,q.y+1,q.z,Math.cos(a)*8,(rnd()-0.3)*7,Math.sin(a)*8,0.4,0.5,0.05,CS_MONO)}}}})})},
  // ヒョウガ：頭上から巨大な氷塊
  (fx,fz,G)=>{sfx('freeze');const q=a2Spot(fx,fz,16,1,7)[0],g=new THREE.Group(),b=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),iceGlowM),r=new THREE.Mesh(a2Ring,a2Wht);b.scale.set(1.35*G,2.7*G,1.35*G);r.rotation.x=Math.PI/2;g.add(b,r);
