@@ -1914,7 +1914,7 @@ function stepFX(dt,rdt){
  if(fxPass){fxPass.uniforms.uImp.value=imp>0.62?1:imp*0.55;fxPass.uniforms.uImC.value.copy(impC)}imp=Math.max(0,imp-rdt*6.5);
 }
 // ================= 特殊アクション（Q） =================
-const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣。時空の歪みがその場に残り、触れた敵を傷つける',cd:2.6},{n:'凍鳥',d:'氷の大鳥が飛び、通り道を凍らせる',cd:3.2},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2},{n:'ボヨン跳ね',d:'ゴムまりになって3回跳ね、着地で押しつぶす',cd:3},{n:'龍巻',d:'竜巻を起こし、敵を吸い込んで巻き上げる',cd:3.4}];
+const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣。時空の歪みがその場に残り、触れた敵を傷つける',cd:2.6},{n:'凍鳥',d:'氷の大鳥が飛び、通り道を凍らせる',cd:3.2},{n:'雷渡り',d:'稲妻のように敵から敵へ渡り、10連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2},{n:'ボヨン跳ね',d:'ゴムまりになって3回跳ね、着地で押しつぶす',cd:3},{n:'龍巻',d:'竜巻を起こし、敵を吸い込んで巻き上げる',cd:3.4}];
 const SAM={pil:flowM('#fff0b0','#ff3a0a',{speed:8}),rift:dsM('#e8d8a8','#040306',1),hole:new THREE.MeshBasicMaterial({color:0}),
  bolt:new THREE.MeshBasicMaterial({color:lin('#fff4c0').multiplyScalar(3),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),
  ice:new THREE.MeshStandardMaterial({color:lin('#bfeaff'),emissive:lin('#1a6aff'),emissiveIntensity:0.6,roughness:0.08,metalness:0.2,transparent:true,opacity:0.85,flatShading:true})};
@@ -1954,7 +1954,7 @@ function stepSA(dt){
    if(rnd()<0.6)ghostFX('#5ab0ff',0.35);radial=Math.max(radial,0.8)}
   else{P.saK='';P.vel.x*=0.35;P.vel.z*=0.35;P.puffs=0;slashFX(P.saP.x,P.saP.y+0.9,P.saP.z,P.pos.x,P.pos.y+0.9,P.pos.z,'#5ab0ff',1.8);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,1.2);waveFX(P.pos,0.9,0.3,0.4);impact('#5ab0ff',0.4)}}
  else if(P.saK==='qfall'){P.vel.y=-36;if(P.ground||t>1.6){P.saK='';hyogaQuake()}}
- else if(P.saK==='chain'){P.blinkInv=Math.max(P.blinkInv,0.2);P.vel.set(0,0,0);if(t>=0.11){P.saT=0;kageStep()}}
+ else if(P.saK==='chain'){P.blinkInv=Math.max(P.blinkInv,0.2);P.vel.set(0,0,0);if(t>=0.085){P.saT=0;kageStep()}}
  else if(P.saK==='rain'){P.blinkInv=Math.max(P.blinkInv,0.1);if(P.vel.y<0.3&&t>0.25)P.vel.y=0.3;P.vel.x*=0.9;P.vel.z*=0.9;
   if(rnd()<0.6){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*1.4,P.pos.y+1.2,P.pos.z+Math.sin(a)*1.4,0,-1,0,0.5,0.5,0.05,12)}
   P.saR-=dt;if(t>0.3&&P.saR<=0&&P.saN<16){P.saR=0.075;P.saN++;soraBolt()}
@@ -1984,21 +1984,25 @@ function yomiBlink(dx,dz){const o=P.pos.clone();let d=0;
  let boom=false;tfx(g,0.95,(q,k,dt)=>{q.lookAt(cam.position);q.scale.setScalar(k<0.6?0.3+k*1.3:Math.max(0.01,(1-k)/0.4*1.08));SAM.rift.uniforms.uT.value+=dt*2;SAM.rift.uniforms.uA.value=1;
   if(k<0.6)for(const e of enemies)if(e.alive){const ex=o.x-e.p.x,ez=o.z-e.p.z,dd=Math.hypot(ex,ez);if(dd<6&&dd>0.3){e.free=true;e.p.x+=ex/dd*7*dt;e.p.z+=ez/dd*7*dt}}
   if(!boom&&k>=0.6){boom=true;sfx('boom');impact('#e8d8a8',0.7);saHit(o.x,o.y,o.z,4.5,3,1);waveFX(o,1.6,0.5,0.5);ringFX(o.x,o.y+1,o.z,1.8);sparkFX(o,'#e8d8a8',12,14);shake=Math.max(shake,0.5)}})}
-function kageChain(dx,dz){const tg=[],used=new Set();let cx=P.pos.x,cz=P.pos.z,cy=P.pos.y;
- for(let n=0;n<5;n++){let b=null,bd=n?10:16;for(const e of enemies)if(e.alive&&!used.has(e)){const d=Math.hypot(e.p.x-cx,e.p.z-cz);if(d<bd&&Math.abs(e.p.y-cy)<6){bd=d;b=e}}if(!b)break;used.add(b);tg.push(b);cx=b.p.x;cz=b.p.z;cy=b.p.y}
- if(!tg.length&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<18)tg.push(boss,boss);
- sfx('slash');ghostFX('#ffd84a',0.5);trail(0.9);
- if(!tg.length){P.blinkCD=0;shadowSlash();return}
- P.saK='chain';P.saO=P.pos.clone();P.saQ=tg;P.saT=0.11}
-function kageStep(){const e=P.saQ.shift();
- if(!e){P.saK='';chainHome();P.vel.set(0,7,0);P.puffs=0;impact('#ffd84a',0.7);sfx('boom');waveFX(P.pos,1.2,0.4,0.4);return}
- const isB=e===boss;if(!isB&&!e.alive)return;const ex=isB?boss.p.x:e.p.x,ez=isB?boss.p.z:e.p.z,ey=isB?boss.p.y:e.p.y,ox=P.pos.x,oy=P.pos.y,oz=P.pos.z;
- let ax=ex-ox,az=ez-oz;const L=Math.hypot(ax,az)||1;ax/=L;az/=L;const off=isB?boss.r+1.2:1.4;
- P.pos.set(ex+ax*off,ey,ez+az*off);for(let k=0;k<3;k++){let bad=false;for(const s of solids)if(overlaps(s,P.pos.x,P.pos.y,P.pos.z)){bad=true;break}if(!bad)break;P.pos.y+=1.2}
- hero.position.copy(P.pos);P.face=Math.atan2(-ax,-az);
- slashFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffd84a',1.6);boltFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffffff',0.25,0.7,0.4);sfx('zap');ghostFX('#ffd84a',0.45);sfx('slash');
- if(isB)bossDmg(1,true);else killEnemy(e);
- impact('#ffd84a',0.4);hitStop=Math.max(hitStop,0.05);shake=Math.max(shake,0.3);sparkFX(P.pos,'#ff4a5a',8,14)}
+const KCN=10;// 雷渡り：必ず10連撃。敵が少なければ同じ敵を何度も斬り、倒しきったらその場を斬り続ける
+function kagePick(K){const x=K.n?K.x:P.pos.x,y=K.n?K.y:P.pos.y,z=K.n?K.z:P.pos.z,find=skip=>{let b=null,bd=K.n?10:16;for(const e of enemies)if(e.alive&&!skip(e)){const d=Math.hypot(e.p.x-x,e.p.z-z);if(d<bd&&Math.abs(e.p.y-y)<6){bd=d;b=e}}return b};
+ let e=find(q=>K.used.has(q));if(!e&&K.used.size){K.used.clear();e=find(q=>q===K.cur)||find(()=>false)}
+ if(!e&&boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<18)e=boss;return e}
+function kageChain(dx,dz){const K={n:0,used:new Set(),cur:null,x:0,y:0,z:0};sfx('slash');ghostFX('#ffd84a',0.5);trail(1.2);
+ if(!kagePick(K)){P.blinkCD=0;shadowSlash();return}
+ P.saK='chain';P.saO=P.pos.clone();P.saQ=K;P.saT=1}
+function kageStep(){const K=P.saQ;
+ if(K.n>=KCN){P.saK='';chainHome();P.vel.set(0,7,0);P.puffs=0;return}
+ const e=kagePick(K),isB=e===boss&&!!e,fin=++K.n===KCN,ox=P.pos.x,oy=P.pos.y,oz=P.pos.z;
+ if(e){K.cur=e;K.x=e.p.x;K.y=e.p.y;K.z=e.p.z;if(!isB)K.used.add(e)}
+ const a=Math.atan2(K.x-ox,K.z-oz)+(K.n>1?(rnd()-0.5)*1.3:0),ax=Math.sin(a),az=Math.cos(a),off=isB?boss.r+1.2:e?1.4:2.2;
+ P.pos.set(K.x+ax*off,K.y,K.z+az*off);for(let k=0;k<3;k++){let bad=false;for(const s of solids)if(overlaps(s,P.pos.x,P.pos.y,P.pos.z)){bad=true;break}if(!bad)break;P.pos.y+=1.2}
+ hero.position.copy(P.pos);P.face=Math.atan2(-ax,-az);P.atkN=(P.atkN||0)+1;P.atkLinger=0.2;
+ slashFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffd84a',fin?2.6:1.6);boltFX(ox,oy+0.9,oz,P.pos.x,P.pos.y+0.9,P.pos.z,'#ffffff',0.25,0.7,0.4);sfx('zap');ghostFX('#ffd84a',0.45);sfx('slash');
+ const c=v(K.x,K.y,K.z);if(isB)bossDmg(0.15,false);else if(e){e.hinv=0;killEnemy(e)}
+ popText(v(K.x,K.y+0.5,K.z),fin?'十連！':K.n+'連',fin?'#ffffff':'#ffd84a',fin);
+ impact('#ffd84a',fin?0.9:0.3);hitStop=Math.max(hitStop,fin?0.09:0.02);shake=Math.max(shake,fin?0.5:0.2);sparkFX(c,'#ffd84a',fin?18:6,14);
+ if(fin){sfx('boom');waveFX(c,1.6,0.5,0.5);ringFX(c.x,c.y+0.4,c.z,1.6);flashL(c,'#ffd84a',7,0.4);for(let i=0;i<3;i++)boltFX(c.x+(rnd()-0.5)*3,c.y+9,c.z+(rnd()-0.5)*3,c.x,c.y,c.z,i?'#ffd84a':'#ffffff',0.35,1.2,0.5);if(e&&!isB)e.hinv=0;saHit(c.x,c.y,c.z,3,3,0.6)}}
 function soraBolt(){let tg=null,bd=16;for(const e of enemies)if(e.alive&&!e._sb){const d=Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z);if(d<bd){bd=d;tg=e}}
  let x,y,z,onB=false;if(tg){tg._sb=1;x=tg.p.x;y=tg.p.y;z=tg.p.z}
  else if(boss&&bossOn&&boss.state!=='dead'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<22){onB=true;x=boss.p.x+(rnd()-0.5)*2.5;y=boss.p.y;z=boss.p.z+(rnd()-0.5)*2.5}
