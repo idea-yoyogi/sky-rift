@@ -1914,7 +1914,7 @@ function stepFX(dt,rdt){
  if(fxPass){fxPass.uniforms.uImp.value=imp>0.62?1:imp*0.55;fxPass.uniforms.uImC.value.copy(impC)}imp=Math.max(0,imp-rdt*6.5);
 }
 // ================= 特殊アクション（Q） =================
-const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣で複数の敵に時空の歪み',cd:2.6},{n:'凍鳥',d:'氷の大鳥が飛び、通り道を凍らせる',cd:3.2},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2},{n:'ボヨン跳ね',d:'ゴムまりになって3回跳ね、着地で押しつぶす',cd:3},{n:'龍巻',d:'竜巻を起こし、敵を吸い込んで巻き上げる',cd:3.4}];
+const SA=[{n:'竜爪・炎牙砕',d:'地上で昇竜、空中から竜の爪で大地を砕く',cd:3},{n:'風分身',d:'分身が敵に飛びかかり旋風玉で爆砕',cd:2.6},{n:'時空手裏剣',d:'追尾する手裏剣。時空の歪みがその場に残り、触れた敵を傷つける',cd:2.6},{n:'凍鳥',d:'氷の大鳥が飛び、通り道を凍らせる',cd:3.2},{n:'雷渡り',d:'稲妻のように敵から敵へ連続で斬る',cd:3},{n:'天翔光雨',d:'舞い上がり光の雨',cd:4.2},{n:'ボヨン跳ね',d:'ゴムまりになって3回跳ね、着地で押しつぶす',cd:3},{n:'龍巻',d:'竜巻を起こし、敵を吸い込んで巻き上げる',cd:3.4}];
 const SAM={pil:flowM('#fff0b0','#ff3a0a',{speed:8}),rift:dsM('#e8d8a8','#040306',1),hole:new THREE.MeshBasicMaterial({color:0}),
  bolt:new THREE.MeshBasicMaterial({color:lin('#fff4c0').multiplyScalar(3),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),
  ice:new THREE.MeshStandardMaterial({color:lin('#bfeaff'),emissive:lin('#1a6aff'),emissiveIntensity:0.6,roughness:0.08,metalness:0.2,transparent:true,opacity:0.85,flatShading:true})};
@@ -2252,6 +2252,16 @@ function yomiStars(dx,dz){const used=new Set(),tg=[];
  for(let i=0;i<N;i++){const sp=(i-(N-1)/2)*0.38,a=Math.atan2(dx,dz)+sp,g=new THREE.Group(),b=new THREE.Mesh(ystGeo,ystBlk),w=new THREE.Mesh(ystEdgeGeo,ystWht);w.scale.setScalar(1.25);w.position.y=-0.03;g.add(w);g.add(b);
   g.position.set(P.pos.x+Math.sin(a)*0.8,P.pos.y+1.2,P.pos.z+Math.cos(a)*0.8);g.scale.setScalar(1.65);lvl.add(g);
   FX25.stars.push({g,vel:v(Math.sin(a)*24,4+Math.abs(sp)*4,Math.cos(a)*24),t:-i*0.04,tg:tg[i]||null,dead:false})}}
+// 残る歪み：消えずにその場に残り、触れた敵を傷つける。上限を超えたら古いものから消える
+const RIFT_MAX=24,riftM=dsM('#ffffff','#000000',0.9),riftDG=new THREE.PlaneGeometry(2.7,2.7),riftHG=new THREE.CircleGeometry(0.3,20),riftRG=new THREE.TorusGeometry(0.72,0.035,6,36,Math.PI*1.35);
+const riftLM=new THREE.LineBasicMaterial({color:lin('#ffffff').multiplyScalar(2)}),riftCG=(()=>{const pts=[];for(let k=0;k<7;k++){let a=k/7*6.28,x=Math.cos(a)*0.35,y=Math.sin(a)*0.35;for(let j=0;j<3;j++){const nx=x+Math.cos(a)*0.34,ny=y+Math.sin(a)*0.34;pts.push(x,y,0.03,nx,ny,0.03);x=nx;y=ny;a+=(rnd()-0.5)*1.5}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return g})();
+var RIFTS=[];
+function keepRift(p){const g=new THREE.Group(),h=new THREE.Mesh(riftHG,riftHoleM),r=new THREE.Mesh(riftRG,riftRingW);h.position.z=0.02;r.position.z=0.03;g.add(new THREE.Mesh(riftDG,riftM),h,r,new THREE.LineSegments(riftCG,riftLM));g.position.copy(p);g.position.y=Math.max(p.y,floorY(p.x,p.z,p.y+0.6)+1.25);g.scale.setScalar(0.01);lvl.add(g);
+ RIFTS.push({g,r,t:rnd()*6,s:0.01,out:false,cd:0});let n=0;for(const q of RIFTS)if(!q.out)n++;for(const q of RIFTS){if(n<=RIFT_MAX)break;if(!q.out){q.out=true;n--}}}
+function stepRifts(dt){riftM.uniforms.uT.value+=dt*2;for(const q of RIFTS){q.t+=dt;q.cd-=dt;q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);q.g.lookAt(cam.position);q.g.scale.setScalar(Math.max(0.01,q.s*(1+Math.sin(q.t*2.5)*0.05)));q.r.rotation.z-=dt*4;const p=q.g.position;
+  if(q.out){if(q.s<0.04){q.dead=true;lvl.remove(q.g)}continue}
+  if(state==='play'&&q.cd<=0)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<1.3+e.r&&e.p.y<p.y+1.5&&e.p.y+e.h>p.y-1.5){q.cd=1.2;hitHP(e,1);sfx('warp');sparkFX(p,'#ffffff',5,9)}}
+ RIFTS=RIFTS.filter(q=>!q.dead)}
 function spawnRift(p){sfx('vortex');sfx('warp');const g=new THREE.Group();g.position.copy(p);
  const dm=dsM('#ffffff','#000000',1);dm.depthTest=false;const disk=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5.2),dm);disk.renderOrder=5;g.add(disk);
  const hole=new THREE.Mesh(new THREE.CircleGeometry(0.45,24),riftHoleM);hole.renderOrder=6;hole.position.z=0.01;g.add(hole);
@@ -2268,12 +2278,12 @@ function spawnRift(p){sfx('vortex');sfx('warp');const g=new THREE.Group();g.posi
   rs.forEach((r,i)=>{r.rotation.z+=dt*(i%2?-7:5)*(1+i*0.3)});cm.opacity=k<0.6?0.9:0;
   if(k<0.62){for(const e of enemies)if(e.alive){const ex=p.x-e.p.x,ez=p.z-e.p.z,dd=Math.hypot(ex,ez);if(dd<5.5&&dd>0.3&&Math.abs(e.p.y-p.y)<4){e.free=true;e.p.x+=ex/dd*8*dt;e.p.z+=ez/dd*8*dt}}
    if(rnd()<0.8){const a=rnd()*6.28,r=2.4+rnd();spawn(p.x+Math.cos(a)*r,p.y+(rnd()-0.5)*2,p.z+Math.sin(a)*r,-Math.cos(a)*r*2.6,0,-Math.sin(a)*r*2.6,0.35,0.3,0.05,CS_MONO)}}
-  if(!boom&&k>=0.66){boom=true;sfx('boom');impact('#ffffff',1);hitStop=Math.max(hitStop,0.05);shake=Math.max(shake,0.55);
+  if(!boom&&k>=0.66){boom=true;keepRift(p);sfx('boom');impact('#ffffff',1);hitStop=Math.max(hitStop,0.05);shake=Math.max(shake,0.55);
    saHit(p.x,p.y-1,p.z,3.4,3.2,0.45);waveFX(p,1.6,0.5,0.5);ringFX(p.x,p.y,p.z,1.6);sparkFX(p,'#ffffff',12,16);
    for(let i=0;i<30;i++){const a=rnd()*6.28,b=(rnd()-0.4)*1.4,sp=6+rnd()*9;spawn(p.x,p.y,p.z,Math.cos(a)*Math.cos(b)*sp,Math.sin(b)*sp,Math.sin(a)*Math.cos(b)*sp,0.5,0.6,0.05,CS_MONO)}}})}
 
 function hitSolid(p){for(const q of solids)if(q.active&&p.x>q.min.x&&p.x<q.max.x&&p.y>q.min.y&&p.y<q.max.y&&p.z>q.min.z&&p.z<q.max.z)return true;return false}
-function stepFX25(dt){P.clawCD=Math.max(0,(P.clawCD||0)-dt);
+function stepFX25(dt){stepRifts(dt);P.clawCD=Math.max(0,(P.clawCD||0)-dt);
  if(P.ability!=='fire'||!P.atk){P.fChFull=false}
  // 炎竜爪
  for(const c of FX25.claws){c.t+=dt;const p=c.g.position;
@@ -2984,7 +2994,7 @@ function placeTraps(){
  spikes(0,8,-393,9,3);spikes(-16,8,-418,4,4,1);spikes(16,8,-406,4,4,2);saw(0,8,-435,'x',14,0.9);spikes(0,10,-492,5,2.2);
  battle(0,3,-140,7,[[['beetle',-6,4],['beetle',6,4],['tate',0,-7],['mamoribi',0,-9]],[['tsurara',-9,0],['tsurara',9,0],['tate',-4,-7],['tate',4,-7],['mamoribi',0,-9]]],[[0,-120.6,36,0.6],[0,-159.4,36,0.6]]);battles[battles.length-1].rz=8;
  battle(0,6,-262,5,[[['hinoko',-5,-4],['hinoko',5,-4],['houdai',0,-6]],[['tate',-5,-4],['tate',5,-4],['bat',0,-5],['mamoribi',0,-6]]],[[0,-254.4,26,0.6],[0,-269.6,26,0.6]])}
-buildLevel=(f=>function(){TRAPS.length=0;CHASE=null;f();boss.ph=1;placeTraps()})(buildLevel);
+buildLevel=(f=>function(){RIFTS.length=0;TRAPS.length=0;CHASE=null;f();boss.ph=1;placeTraps()})(buildLevel);
 function stepFX37(dt){if(state!=='play')return;stepAI(dt);stepTraps(dt)}
 // ================= v38：攻撃2（H／スマホは「攻撃2」）：キャラごとの中距離技。敵の弾も打ち返す =================
 const A2={cd:0,buf:0},A2D=[{n:'火柱走り',cd:1.1},{n:'旋風輪',cd:1.25},{n:'時空断',cd:1.2},{n:'氷塊落とし',cd:1.3},{n:'飛雷刃',cd:0.95},{n:'天輪',cd:1.7},{n:'ゴム連打',cd:1.35},{n:'龍の咆哮',cd:1.3}];
