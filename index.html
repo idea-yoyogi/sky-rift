@@ -202,9 +202,9 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <span><b>攻撃2</b>：H 時空断（離れた敵を空間ごと斬る・敵の弾を打ち返す）／長押しで次元共鳴（残っている跡がすべて爆ぜる）</span>
  <span><b>攻撃3・4・5</b>：I 次元穿（四方から黒い槍が突き刺さる）、O 次元牢（立方体に閉じこめて押しつぶす）、P 断界剣（空から巨大な剣を落とす）</span>
  <span><b>攻撃6</b>：N 次元床（乗れる足場の橋をかける。空中なら足元から）／長押しで昇り階段。24枚か、跡の合計の上限を超えると古いものから消える</span>
- <span><b>次元の跡</b>：すべての技がその場に跡を残す。触れた敵を傷つけ続け、種類ごとの上限か、合計50個を超えると古いものから消える</span>
+ <span><b>次元の跡</b>：すべての技がその場に跡を残す。触れた敵を傷つけ続け、種類ごとの上限か、合計100個を超えると古いものから消える</span>
  <span><b>攻撃7・8</b>：M 流星門（空の門から黒い流星が降る）、B 刻止め（まわりの敵と弾の時間を止め、動き出す瞬間に斬る）</span>
- <span><b>超必殺技</b>：R 万跡帰一。次元の跡が上限の50個に達すると使える。すべての跡を一点に集めて、まとめて斬り砕く</span>
+ <span><b>超必殺技</b>：R 万跡帰一。次元の跡が50個たまると使える。すべての跡を一点に集めて斬り砕く。集めた数が多いほど強い（最大100個）</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
  <span><b>必殺技</b>：E・L。敵を倒してゲージをためると発動。発動中は無敵</span>
@@ -1543,7 +1543,7 @@ const MK={v:{cap:12,c:'#f0dca0',r:1.5,face:1},// 時空ねじれ：黒と金の�
  m:{cap:12,c:'#f0d27a',r:1.8,dy:-1.05},// 流星門：地面にめりこんだ流星
  j:{cap:8,c:'#f0d27a',r:1.8},// 刻止め：砂時計
  u:{cap:1,c:'#ffffff',r:3.4,dy:0.9}};// 万跡帰一：すべての跡が集まった星
-const MKCAP=50;// 跡の合計の上限。ここに達すると超必殺技が使える
+const MKCAP=100,ULN=50;// 跡の合計の上限と、超必殺技に必要な数
 var mkN=0,mkFull=false,TS={t:0,r:0,x:0,y:0,z:0};
 // 時が止まっている範囲にいるか
 function stopped(p){return TS.t>0&&Math.hypot(p.x-TS.x,p.z-TS.z)<TS.r&&Math.abs(p.y-TS.y)<9}
@@ -1615,8 +1615,8 @@ function stepRifts(dt){{const u=flU.value;u.set(P.pos.x,P.pos.y,P.pos.z,u.w+((P.
   if(!q.out&&!q.gat&&state==='play'&&q.cd<=0)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<R+e.r&&e.p.y<p.y+1.5*q.sz&&e.p.y+e.h>p.y-1.5*q.sz){q.cd=1.2;hitHP(e,1);sfx('warp');sparkFX(p,K.c,5,9)}}
  for(const m of MKL){m.visible=m.count>0;if(m.visible){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
  if(dead)RIFTS=RIFTS.filter(q=>!q.dead);
- if(live>=MKCAP&&!mkFull){mkFull=true;if(state==='play'){toast('超必殺技 READY');sfx('ready')}}
- const n=mkFull?MKCAP:live;if(n!==mkN||mkHud!==mkFull){mkN=n;mkHud=mkFull;$('mkF').style.width=n/MKCAP*100+'%';$('mkT').textContent=mkFull?'超必殺技 OK':n+' / '+MKCAP;$('mkb').classList.toggle('rd',mkFull);$('tUl').classList.toggle('on',mkFull)}}
+ if(live>=ULN&&!mkFull){mkFull=true;if(state==='play'){toast('超必殺技 READY');sfx('ready')}}
+ const n=live;if(n!==mkN||mkHud!==mkFull){mkN=n;mkHud=mkFull;$('mkF').style.width=Math.min(1,mkFull?1:n/ULN)*100+'%';$('mkT').textContent=mkFull?'OK '+n+' / '+MKCAP:n+' / '+ULN;$('mkb').classList.toggle('rd',mkFull);$('tUl').classList.toggle('on',mkFull)}}
 var mkHud=null;
 // ================= 攻撃3〜5（I・O・P）：次元穿・次元牢・断界剣 =================
 const AX=[{id:'tA3',n:'次元穿',cd:2,f:dimLance},{id:'tA4',n:'次元牢',cd:3.2,f:dimCage},{id:'tA5',n:'断界剣',cd:5,f:dimSword},{id:'tA6',n:'次元床',cd:0.8},{id:'tA7',n:'流星門',cd:4.5,f:dimMeteor},{id:'tA8',n:'刻止め',cd:8,f:dimStop}],AXT=AX.map(()=>0);let flH=0;
@@ -1726,7 +1726,7 @@ function dimStop(fx,fz,G){const R=9.5*G*UP.rng,D=2.6,p=v(P.pos.x+fx*3,P.pos.y,P.
    a2Hit(p.x,p.y,p.z,R/UP.rng,4,1.5);sfx('slash');sfx('break');sfx('boom');impact('#ffffff',0.9);hitStop=Math.max(hitStop,0.09);shake=Math.max(shake,0.6);chroma=Math.max(chroma,1.1);waveFX(p,2.4,0.7,0.7);
    S.slice(0,10).forEach((q,i)=>{for(let j=0;j<2;j++){const a=0.6+j*1.9+rnd()*0.5;slashFX(q.p.x-Math.cos(a)*2.4,q.p.y+0.7-Math.sin(a)*1.6,q.p.z,q.p.x+Math.cos(a)*2.4,q.p.y+0.7+Math.sin(a)*1.6,q.p.z,j?'#f0d27a':'#ffffff',0.9)}sparkFX(v(q.p.x,q.p.y+0.6,q.p.z),'#ffffff',6,16)});
    for(let i=0;i<40;i++){const a=rnd()*6.28,r=R*(0.3+rnd()*0.6);spawn(p.x+Math.cos(a)*r,p.y+0.5+rnd()*2,p.z+Math.sin(a)*r,Math.cos(a)*9,rnd()*5,Math.sin(a)*9,0.5,0.5,0.05,i%3?CS_MONO:2)}}})}
-// ================= 超必殺技 万跡帰一（R）：跡が上限に達すると使える。すべての跡を一点に集め、星空ごと斬り砕く =================
+// ================= 超必殺技 万跡帰一（R）：跡が50個たまると使える。すべての跡を一点に集め、星空ごと斬り砕く =================
 const uLines=mergeG(Array.from({length:8},(_,i)=>{const a=i/8*Math.PI,L=i%2?2.1:3;return[new THREE.OctahedronGeometry(0.09,0),mtx(0,0,0,0,0,a,L/0.09,1,1)]})),uOrb=mergeG([[tor(1.35,0.04),mtx(0,0,0,flatX)],[tor(1.6,0.03),mtx(0,0,0,0.5,0.4)],[tor(1.85,0.025),mtx(0,0,0,-0.6,0.9)]]);
 mkL('u',new THREE.SphereGeometry(1,24,16),mkBk,2);mkL('u',uOrb,cgGold,3,(o,q)=>{o.rotateY(q.t*1.3);o.rotateX(q.t*0.7)});mkL('u',uLines,mkWh,1,(o,q)=>{o.quaternion.copy(cam.quaternion);o.rotateZ(q.t*0.25);o.scale.multiplyScalar(0.8)});
 const ulM=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uA:{value:1}},transparent:true,depthWrite:false,vertexShader:'varying vec3 vP,vN,vV;void main(){vP=position;vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-w.xyz);gl_Position=projectionMatrix*w;}',
@@ -1741,7 +1741,8 @@ function ultimate(){if(state!=='play'||!mkFull||P.ult>0||P.pound)return;const [f
  sfx('mode');sfx('warp');sfx('vortex');impact('#05060c',1);hitStop=Math.max(hitStop,0.3);chroma=Math.max(chroma,1.4);waveFX(P.pos,2.6,0.9,0.9);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);
  L.forEach((q,i)=>{q.gat=true;q.p0=q.p.clone();q.z0=q.sz;q.d0=0.25+i/n*0.65;if(q.solid)dropFloor(q)});
  const g=new THREE.Group(),core=new THREE.Mesh(shGeo,ulM),rim=new THREE.Mesh(uOrb,cgGold),star=new THREE.Mesh(uLines,mkWh),cuts=[];core.renderOrder=5;rim.renderOrder=star.renderOrder=6;g.add(core,rim,star);g.position.copy(C);
- for(let i=0;i<26;i++){const m=new THREE.Mesh(ulCut,i%4?ulWh:ulGd);m.rotation.set(0,(rnd()-0.5)*1.2,i*2.399+rnd()*0.3);m.position.set((rnd()-0.5)*5,(rnd()-0.5)*5,(rnd()-0.5)*4);m.visible=false;m.renderOrder=7;g.add(m);cuts.push(m)}
+ const pw=Math.min(1.6,0.4+0.6*Math.max(1,n/ULN)),nc=Math.round(clamp(n/2,24,50));// 集めた数で威力と斬撃の数が増える
+ for(let i=0;i<nc;i++){const m=new THREE.Mesh(ulCut,i%4?ulWh:ulGd);m.rotation.set(0,(rnd()-0.5)*1.2,i*2.399+rnd()*0.3);m.position.set((rnd()-0.5)*5,(rnd()-0.5)*5,(rnd()-0.5)*4);m.visible=false;m.renderOrder=7;g.add(m);cuts.push(m)}
  let got=0,st=0,ct=0,gr=0;const D=3.5;
  tfx(g,D,(o,k,dt)=>{const t=k*D;ulM.uniforms.uT.value+=dt*(t<1.5?4:1.5);
   // 1. 跡が渦を描いて一点に集まる
@@ -1753,19 +1754,19 @@ function ultimate(){if(state!=='play'||!mkFull||P.ult>0||P.pound)return;const [f
   core.scale.setScalar(R);rim.visible=t<1.75;rim.scale.setScalar(Math.max(0.01,R));rim.rotation.y+=dt*(4+got*0.12);rim.rotation.x+=dt*3;star.quaternion.copy(cam.quaternion);star.scale.setScalar(t<1.5?R*0.9:t<1.8?0.6+(t-1.5)*9:Math.max(0.01,3.3-(t-1.8)*12));
   // 2. 一瞬ちぢんで、星空の球が広がる
   if(st===0&&t>=1.5){st=1;sfx('phase');impact('#05060c',1);hitStop=Math.max(hitStop,0.14)}
-  if(st===1&&t>=1.75){st=2;sfx('boom');sfx('thud');sfx('break');impact('#ffffff',1);wflash(0.55);fovKick=1;shake=Math.max(shake,1);chroma=Math.max(chroma,1.5);radial=Math.max(radial,1);waveFX(C,3,0.9,0.9);flashL(C,'#f0d27a',12,0.6);ultHit(C,0.35);
+  if(st===1&&t>=1.75){st=2;sfx('boom');sfx('thud');sfx('break');impact('#ffffff',1);wflash(0.55);fovKick=1;shake=Math.max(shake,1);chroma=Math.max(chroma,1.5);radial=Math.max(radial,1);waveFX(C,3,0.9,0.9);flashL(C,'#f0d27a',12,0.6);ultHit(C,false,pw);
    for(let i=0;i<70;i++){const a=rnd()*6.28,b=(rnd()-0.5)*2.4,w=14+rnd()*12;spawn(C.x,C.y,C.z,Math.cos(a)*Math.cos(b)*w,Math.sin(b)*w,Math.sin(a)*Math.cos(b)*w,0.8,0.9,0.05,i%3?CS_MONO:2)}}
   // 3. 集めた跡の数だけ斬撃が走る
-  if(t>=1.95&&t<3){while(ct<cuts.length&&t>=1.95+ct*0.035){const m=cuts[ct++];m.visible=true;m.userData.t=t;if(ct%4===1){sfx('slash');impact('#ffffff',0.3);shake=Math.max(shake,0.4)}}}
+  if(t>=1.95&&t<3){while(ct<cuts.length&&t>=1.95+ct*0.92/nc){const m=cuts[ct++];m.visible=true;m.userData.t=t;if(ct%4===1){sfx('slash');impact('#ffffff',0.3);shake=Math.max(shake,0.4)}}}
   for(const m of cuts)if(m.visible){const a=(t-m.userData.t),w=t>2.98?Math.max(0.001,1-(t-2.98)*6):1;m.scale.set(11*Math.min(1,a/0.07),w*(a<0.12?9:3.4),w*(a<0.12?9:3.4))}
   // 4. 砕けて消え、一つの星が残る
-  if(st===2&&t>=3){st=3;TS.t=0;sfx('break');sfx('boom');sfx('boss');impact('#ffffff',1);wflash(0.7);hitStop=Math.max(hitStop,0.22);shake=Math.max(shake,1.1);chroma=Math.max(chroma,1.5);radial=Math.max(radial,1.2);waveFX(C,3,1,1.1);ringFX(C.x,C.y,C.z,6);ringFX(C.x,C.y-2,C.z,9);ultHit(C,1);popText(v(C.x,C.y+1,C.z),'万跡帰一 ×'+n,'#f0d27a',true);sparkFX(C,'#f0d27a',30,28);
+  if(st===2&&t>=3){st=3;TS.t=0;sfx('break');sfx('boom');sfx('boss');impact('#ffffff',1);wflash(0.7);hitStop=Math.max(hitStop,0.22);shake=Math.max(shake,1.1);chroma=Math.max(chroma,1.5);radial=Math.max(radial,1.2);waveFX(C,3,1,1.1);ringFX(C.x,C.y,C.z,6);ringFX(C.x,C.y-2,C.z,9);ultHit(C,true,pw);popText(v(C.x,C.y+1,C.z),'万跡帰一 ×'+n,'#f0d27a',true);sparkFX(C,'#f0d27a',30,28);
    const fl=floorY(C.x,C.z,C.y);mark('u',v(C.x,fl>-50?fl+1.25:C.y-1,C.z));for(let i=0;i<14;i++){const a=i/14*6.28;boltFX(C.x,C.y,C.z,C.x+Math.cos(a)*9,C.y-3+rnd()*5,C.z+Math.sin(a)*9,i%2?'#ffffff':'#f0d27a',0.35,1,0.5)}
    for(let i=0;i<110;i++){const a=rnd()*6.28,b=(rnd()-0.5)*2.6,r=7.5,w=9+rnd()*12;spawn(C.x+Math.cos(a)*Math.cos(b)*r,C.y+Math.sin(b)*r*0.7,C.z+Math.sin(a)*Math.cos(b)*r,Math.cos(a)*w,Math.sin(b)*w,Math.sin(a)*w,1,0.8,0.05,i%3?CS_MONO:2)}}})}
 // 超必殺技の当たり：広い範囲の敵をまとめて倒す。中ボスとボスは大きく削る
-function ultHit(C,k){const R=24,fin=k>=1;for(const b of EB)if(!b.fr&&b.m.position.distanceTo(C)<R)b.t=99;
- for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-C.x,e.p.z-C.z)<R&&Math.abs(e.p.y-C.y)<14){e.hinv=0;if(e.big)hitHP(e,Math.ceil((e.max||10)*(fin?0.35:0.1)));else if(fin){e.hp=1;killEnemy(e)}else {e.hflash=1;sparkFX(e.p,'#ffffff',4,12)}}
- if(nBoss(C,12)&&boss.state!=='dead'){const m=(boss.state==='tired'?1.5:0.4)*(P.spT>0?0.7:1);boss.inv=0;boss.gT=GT.value+2;bossDmg((fin?6:2)/m,true)}}
+function ultHit(C,fin,pw){const R=24;for(const b of EB)if(!b.fr&&b.m.position.distanceTo(C)<R)b.t=99;
+ for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-C.x,e.p.z-C.z)<R&&Math.abs(e.p.y-C.y)<14){e.hinv=0;if(e.big)hitHP(e,Math.ceil((e.max||10)*(fin?0.35:0.1)*pw));else if(fin){e.hp=1;killEnemy(e)}else {e.hflash=1;sparkFX(e.p,'#ffffff',4,12)}}
+ if(nBoss(C,12)&&boss.state!=='dead'){const m=(boss.state==='tired'?1.5:0.4)*(P.spT>0?0.7:1);boss.inv=0;boss.gT=GT.value+2;bossDmg((fin?6:2)*pw/m,true)}}
 // ---- 高速移動技で足場の外へ出ない ----
 function overFloor(x,z,m=0.35){const y=P.pos.y+0.6;for(const s of solids)if(s.active&&s.kind!=='wall'&&s.max.y<=y&&x>s.min.x+m&&x<s.max.x-m&&z>s.min.z+m&&z<s.max.z-m)return true;return false}
 // 一気に進む。止まる先は必ず足場の上（谷は向こう岸まで届くときだけ越える）。届かない分は斬撃だけが飛ぶ
