@@ -1542,7 +1542,7 @@ const mtx=(x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new THREE.Matrix4().com
 function byMat(root){root.updateMatrixWorld(true);const m=new Map();root.traverse(o=>{if(!o.isMesh)return;if(!m.has(o.material))m.set(o.material,[]);m.get(o.material).push([o.geometry,o.matrixWorld])});return [...m].map(([mt,ps])=>[mergeG(ps),mt])}
 // 種類ごとの見た目の層。まとめて描くので、跡が増えても描画は重くなりにくい
 function mkL(kind,geo,mat,order=2,fn=null){const m=mat.clone(),n=MK[kind].cap*2,im=new THREE.InstancedMesh(geo,m,n);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.renderOrder=order;im.count=0;
- if(m.isShaderMaterial){if(!mat.userData.own)m.vertexShader='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}';mkDisks.push(m)}else im.setColorAt(0,new THREE.Color());
+ if(m.isShaderMaterial){if(!mat.userData.own)m.vertexShader='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}';mkDisks.push(m)}if(!m.isShaderMaterial||mat.userData.col)im.setColorAt(0,new THREE.Color());
  scene.add(im);MK[kind].L.push({im,fn,max:n});MKL.push(im)}
 const spin=s=>(o,q)=>o.rotateZ(q.t*s),mkBM=c=>new THREE.MeshBasicMaterial({color:lin(c).multiplyScalar(c==='#ffffff'?2:1.3),side:THREE.DoubleSide}),mkBk=mkBM('#000000'),mkWh=mkBM('#ffffff'),mkGd=mkBM('#e0cc90');
 const tor=(r,t,arc=Math.PI*2)=>new THREE.TorusGeometry(r,t,6,36,arc),flatX=Math.PI/2;
@@ -1590,9 +1590,9 @@ function mark(kind,p,o={}){const K=MK[kind],y=o.air?p.y:Math.max(p.y,floorY(p.x,
  const a=RIFTS.filter(q=>!q.out&&q.kind===kind);for(let i=0;i<a.length-K.cap;i++)a[i].out=true}
 // 走り抜けた道すじに、蒼い斬り跡を並べる
 function markBolt(ax,ay,az,bx,by,bz){const n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/2.2));for(let i=0;i<n;i++){const k=(i+0.5)/n;mark('b',v(ax+(bx-ax)*k,ay+(by-ay)*k+1,az+(bz-az)*k),{rz:(i%2?-0.7:0.7)+(rnd()-0.5)*0.4})}}
-function stepRifts(dt){for(const m of mkDisks)m.uniforms.uT.value+=dt*2.4;for(const m of MKL)m.count=0;let dead=false;
+function stepRifts(dt){{const u=flU.value;u.set(P.pos.x,P.pos.y,P.pos.z,u.w+((P.ground?1:0)-u.w)*Math.min(1,dt*8))}for(const m of mkDisks)m.uniforms.uT.value+=dt*2.4;for(const m of MKL)m.count=0;let dead=false;
  for(const q of RIFTS){const K=MK[q.kind],p=q.p,R=K.r*q.sz;q.t+=dt;q.cd-=dt;q.hot=Math.max(0,q.hot-dt*3);q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);if(q.out&&q.solid&&q.s<0.6)dropFloor(q);if(q.out&&q.s<0.04){q.dead=dead=true;continue}
-  if(q.kind==='f')_ms.setScalar(Math.max(0.01,q.s));else _ms.setScalar(Math.max(0.01,q.s*q.sz*(q.kind==='p'?2.5:q.kind==='g'?1.5:1)*(1+Math.sin(q.t*2.5)*0.04+q.hot*0.6+mkGlow*0.1*Math.sin(q.t*22))));
+  if(q.kind==='f'){liveFloor(q,dt);_ms.setScalar(Math.max(0.01,q.out?q.s:Math.min(1,0.35+q.t*2.2)))}else _ms.setScalar(Math.max(0.01,q.s*q.sz*(q.kind==='p'?2.5:q.kind==='g'?1.5:1)*(1+Math.sin(q.t*2.5)*0.04+q.hot*0.6+mkGlow*0.1*Math.sin(q.t*22))));
   _mc.setScalar(1+q.hot*2+mkGlow*0.6);_mp.copy(p);_mp.y+=K.dy||0;_mo.position.copy(_mp);if(K.face)_mo.lookAt(cam.position);else _mo.rotation.set(q.pt,q.a,0);_mq.copy(_mo.quaternion);
   for(const L of K.L){const im=L.im;if(im.count>=L.max)continue;_mo.position.copy(_mp);_mo.quaternion.copy(_mq);_mo.scale.copy(_ms);if(L.fn)L.fn(_mo,q);_mo.updateMatrix();im.setMatrixAt(im.count,_mo.matrix);if(im.instanceColor)im.setColorAt(im.count,_mc);im.count++}
   if(!q.out&&state==='play'&&q.cd<=0)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<R+e.r&&e.p.y<p.y+1.5*q.sz&&e.p.y+e.h>p.y-1.5*q.sz){q.cd=1.2;hitHP(e,1);sfx('warp');sparkFX(p,K.c,5,9)}}
@@ -1605,9 +1605,28 @@ function stepAtkX(dt){if(flH){const b=flH;flH+=dt;if(b<0.35&&flH>=0.35)sfx('char
 const cdE=[...$('cds').children];
 // 攻撃6 次元床：短押しで橋、長押しで昇り階段。乗れる足場が残り、上限を超えると古いものから消える
 const FW=2.2,FH=0.24,frame=(w,t,y)=>mergeG([-1,1].flatMap(k=>[[new THREE.BoxGeometry(w,t,t),mtx(0,y,k*w/2)],[new THREE.BoxGeometry(t,t,w),mtx(k*w/2,y,0)]]));
-const flStar=mergeG([0,Math.PI/4].map(a=>[frame(1.05,0.04,FH/2+0.02),mtx(0,0,0,0,a,0)]).concat([[tor(0.86,0.02),mtx(0,FH/2+0.02,0,flatX)]]));
-mkL('f',new THREE.BoxGeometry(FW,FH,FW),new THREE.MeshBasicMaterial({color:0x04050c}),1);mkL('f',frame(FW-0.04,0.07,FH/2),mkWh,2);mkL('f',flStar,cgGold0(),2,(o,q)=>o.rotateY(q.t*0.6));
-function cgGold0(){return mkBM('#f0d27a')}
+// 床の表面：奥に星が流れ、魔法陣の輪が逆向きに回り、縁を光が走る。乗ると足元から波紋が広がる
+const flM=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uP:{value:new THREE.Vector4(0,0,0,0)}},
+ vertexShader:'varying vec2 vUv;varying vec3 vW;varying float vS,vB;void main(){vUv=uv;vec4 p=vec4(position,1.);vB=1.;\n#ifdef USE_INSTANCING\np=instanceMatrix*p;vS=fract(sin(dot(instanceMatrix[3].xz,vec2(12.9,78.2)))*437.5);\n#endif\n#ifdef USE_INSTANCING_COLOR\nvB=instanceColor.r;\n#endif\nvec4 w=modelMatrix*p;vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:'uniform float uT;uniform vec4 uP;varying vec2 vUv;varying vec3 vW;varying float vS,vB;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}float L(float d,float w){return smoothstep(w,w*.25,abs(d));}'
+ +'float star(vec2 p,float k,float t){vec2 q=p*k+vec2(t,t*.6),c=floor(q);return step(.82,h(c))*smoothstep(.2,0.,length(fract(q)-.5))*(.4+.6*sin(uT*2.+h(c+2.)*50.));}float sq(vec2 p,float r){return max(abs(p.x),abs(p.y))-r;}'
+ +'void main(){vec2 p=vUv*2.-1.;float T=uT+vS*20.,r=length(p),a=atan(p.y,p.x);vec3 col=vec3(.004,.005,.014);'
+ +'float w=n(vec2(a*1.9+r*5.-T*.45,r*4.+T*.2))*n(p*2.6+T*.12);col+=vec3(.04,.16,.6)*w*w*1.3+vec3(.6,.36,.06)*pow(w,3.)*2.;col+=vec3(.8,.9,1.2)*(star(p,6.,T*.1)+star(p,11.,-T*.06)*.6);'
+ +'float g=L(r-.84,.03)+L(r-.74,.015)+L(r-.79,.04)*step(.45,fract(a*3.8197+T*.35));'
+ +'vec2 q=R(T*.28)*p,u=R(-T*.28+.7854)*p;g+=(L(sq(q,.5),.022)+L(sq(u,.5),.022))*step(r,.74);g+=L(r-.34,.02)+L(r-.28,.05)*step(.5,fract(a*1.2732-T*.6));g+=smoothstep(.16,.0,r)*(.6+.4*sin(T*2.2));'
+ +'float pu=fract(T*.16),wv=L(r-pu*1.5,.16)*(1.-pu);col+=vec3(1.25,.82,.22)*g*(.55+wv*1.6)+vec3(.25,.45,1.)*wv*.35;'
+ +'float e=max(abs(p.x),abs(p.y)),b=smoothstep(.9,.97,e),c1=pow(.5+.5*cos(a-T*1.5),14.),c2=pow(.5+.5*cos(a-T*1.5+3.1416),14.);col+=b*(vec3(.5,.58,.8)+vec3(2.,1.6,.8)*(c1+c2));col+=smoothstep(.6,1.,e)*(c1+c2)*vec3(.9,.55,.12);'
+ +'float d=distance(vW.xz,uP.xz),rp=(.5+.5*sin(d*7.-uT*4.5))*exp(-d*1.15)*uP.w*step(abs(vW.y-uP.y),.6);col+=vec3(.55,.95,1.7)*rp*rp*1.7;gl_FragColor=vec4(col*(.6+.4*vB),1.);}'});
+flM.userData={own:1,col:1};var flU=null;
+const flTop=new THREE.PlaneGeometry(FW,FW);flTop.rotateX(-flatX);flTop.translate(0,FH/2+0.01,0);
+// 出現：下から裏返りながらせり上がる
+const flIn=(o,q)=>{const k=Math.min(1,q.t/0.38),e=1-Math.pow(1-k,3);if(k<1){o.translateY(-(1-e)*2.6);o.rotateX((1-e)*3.6)}};
+mkL('f',flTop,flM,1,flIn);flU=MKL[MKL.length-1].material.uniforms.uP;mkL('f',new THREE.BoxGeometry(FW-0.02,FH,FW-0.02),mkBk,1,flIn);mkL('f',frame(FW-0.02,0.045,-FH/2),mkBM('#f0d27a'),2,flIn);
+// 床の下：逆さの結晶と、まわりを回る光のかけら
+mkL('f',mergeG([[new THREE.ConeGeometry(0.62,0.85,4),mtx(0,-0.62,0,Math.PI)]]),mkBk,1,(o,q)=>{flIn(o,q);o.translateY(Math.sin(q.t*2)*0.07);o.rotateY(q.t*0.8)});
+mkL('f',mergeG(Array.from({length:9},(_,i)=>{const a=i/9*6.283,r=1.0+(i%3)*0.22;return[new THREE.OctahedronGeometry(0.05+(i%3)*0.025,0),mtx(Math.cos(a)*r,-0.4-(i*5%4)*0.14,Math.sin(a)*r,0,a,0,1,1.9,1)]})),mkBM('#f0d27a'),2,(o,q)=>{flIn(o,q);o.translateY(Math.sin(q.t*1.7)*0.1);o.rotateY(-q.t*1.5)});
+// 乗った床が光り、ときどき光の粒が立ちのぼる
+function liveFloor(q,dt){if(q.solid&&P.ground===q.solid)q.hot=Math.max(q.hot,0.9);if(rnd()<dt*1.6)spawn(q.p.x+(rnd()-0.5)*2,q.p.y+0.15,q.p.z+(rnd()-0.5)*2,0,1.2+rnd(),0,0.7,0.16,0.02,rnd()<0.5?2:CS_MONO)}
 function addFloor(x,top,z){for(const q of solids)if(q.active&&q.kind!=='wall'&&x>q.min.x-0.2&&x<q.max.x+0.2&&z>q.min.z-0.2&&z<q.max.z+0.2&&q.max.y>top-0.35&&q.min.y<top+0.5)return false;
  mark('f',v(x,top-FH/2,z),{air:true});const m=RIFTS[RIFTS.length-1];m.t=0;m.solid=solid(new THREE.Group(),x,top,z,FW,FH,FW,'ice');const p=m.p;a2Hit(p.x,p.y-0.5,p.z,1.5,2.4,0);
  for(let i=0;i<8;i++){const a=rnd()*6.28;spawn(p.x+Math.cos(a)*2,p.y,p.z+Math.sin(a)*2,-Math.cos(a)*5,0.5,-Math.sin(a)*5,0.35,0.4,0.05,i%2?CS_MONO:2)}return true}
