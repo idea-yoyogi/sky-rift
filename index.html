@@ -1488,11 +1488,11 @@ function a2Spot(fx,fz,R,n,far){const used=new Set(),o=[];for(let i=0;i<n;i++){co
  if(!o.length)o.push({x:P.pos.x+fx*far,y:P.pos.y,z:P.pos.z+fz*far});return o}
 // 離れた敵のいる空間ごと斬る（自分は動かない）
 function spaceCut(fx,fz,G){sfx('warp');const sp=a2Spot(fx,fz,17,3,7);impact('#ffffff',0.25);
-  sp.forEach((q,i)=>{const g=new THREE.Group(),W=new THREE.Group();g.add(W);g.visible=false;for(const s of [-1,1]){const a=new THREE.Mesh(a2Box,a2Wht),b=new THREE.Mesh(a2Box,a2Blk);a.rotation.z=b.rotation.z=s*0.62;b.position.z=0.12;W.add(a,b)}const gs=new THREE.Mesh(gashPG,gashM);gs.visible=false;gs.position.z=0.1;gs.renderOrder=3;g.add(gs);
-   let hit=false;tfx(g,0.62,(o,k)=>{const t=k*0.62-i*0.06;if(t<0)return;if(!hit&&q.e&&q.e.alive){q.x=q.e.p.x;q.y=q.e.p.y;q.z=q.e.p.z}o.visible=true;o.position.set(q.x,q.y+1,q.z);o.lookAt(cam.position);
-    const L=Math.min(1,t/0.1)*5.6*G,w=t<0.2?0.07:0.16*Math.max(0,1-(t-0.2)/0.1);gs.visible=t>=0.2;if(gs.visible){gashM.uniforms.uT.value+=0.02;gs.scale.setScalar(Math.max(0.01,G*(t<0.28?0.5+(t-0.2)*16:1.78*Math.max(0.3,1-(t-0.28)*2.4))))}W.children.forEach((m,j)=>m.scale.set(L,(j%2?w*0.72:w)+0.001,0.02));
+  sp.forEach((q,i)=>{const g=new THREE.Group(),W=new THREE.Group();g.add(W);g.visible=false;for(const s of [-1,1]){const a=new THREE.Mesh(a2Box,a2Wht),b=new THREE.Mesh(a2Box,a2Blk);a.rotation.z=b.rotation.z=s*0.62;b.position.z=0.12;W.add(a,b)}
+   let hit=false;tfx(g,0.62,(o,k)=>{const t=k*0.62-i*0.06;if(t<0)return;if(!hit&&q.e&&q.e.alive){q.x=q.e.p.x;q.y=q.e.p.y;q.z=q.e.p.z}o.visible=true;o.position.set(q.x,hit?hit.y+MK.x.dy:Math.max(q.y+1,floorY(q.x,q.z,q.y+1.6)+1.25)+MK.x.dy,q.z);o.lookAt(cam.position);
+    const L=Math.min(1,t/0.1)*5.6*G,w=t<0.2?0.07:0.16*Math.max(0,1-(t-0.2)/0.06);W.children.forEach((m,j)=>m.scale.set(L,(j%2?w*0.72:w)+0.001,0.02));
     if(!hit){if(rnd()<0.8){const a=rnd()*6.28;spawn(q.x+Math.cos(a)*2.2,q.y+1,q.z+Math.sin(a)*2.2,-Math.cos(a)*9,0,-Math.sin(a)*9,0.22,0.35,0.05,CS_MONO)}
-     if(t>=0.2){hit=true;mark('x',v(q.x,q.y+1,q.z));sfx('slash');sfx('boom');a2Hit(q.x,q.y,q.z,2.1*G,3,0.65);hitStop=Math.max(hitStop,0.035);shake=Math.max(shake,0.3);chroma=Math.max(chroma,0.6);impact('#ffffff',0.4);sparkFX(v(q.x,q.y+0.6,q.z),'#ffffff',8,14);
+     if(t>=0.2){mark('x',v(q.x,q.y+1,q.z));const m=RIFTS[RIFTS.length-1];m.s=0.4;m.hot=1;hit=m.p;sfx('slash');sfx('boom');a2Hit(q.x,q.y,q.z,2.1*G,3,0.65);hitStop=Math.max(hitStop,0.035);shake=Math.max(shake,0.3);chroma=Math.max(chroma,0.6);impact('#ffffff',0.4);sparkFX(v(q.x,q.y+0.6,q.z),'#ffffff',8,14);
       for(let j=0;j<14;j++){const a=rnd()*6.28;spawn(q.x,q.y+1,q.z,Math.cos(a)*8,(rnd()-0.3)*7,Math.sin(a)*8,0.4,0.5,0.05,CS_MONO)}}}})})}
 function atk2Press(){if(state!=='play'||P.pound)return;A2.h=0.001}
 function atk2Release(){if(!A2.h)return;const big=A2.h>=0.45;A2.h=0;if(state!=='play')return;if(big&&A2.rcd<=0&&RIFTS.some(q=>!q.out)){resonance();return}if(A2.cd>0){A2.buf=0.25;return}doCut()}
@@ -1586,12 +1586,14 @@ mkL('o',oRing,mkWh,2,oA);mkL('o',tor(0.82,0.07),mkBk,2,oB);mkL('o',oRing,mkWh,2,
 
 const _mo=new THREE.Object3D(),_mq=new THREE.Quaternion(),_mp=new THREE.Vector3(),_ms=new THREE.Vector3(),_mc=new THREE.Color();_mo.rotation.order='YXZ';
 function mark(kind,p,o={}){const K=MK[kind],y=o.air?p.y:Math.max(p.y,floorY(p.x,p.z,p.y+0.6)+1.25);
+ // 時空断の傷は大きいので、重なる古い傷は新しい傷に置き換える
+ if(kind==='x')for(const q of RIFTS)if(q.kind==='x'&&Math.hypot(q.p.x-p.x,q.p.y-y,q.p.z-p.z)<3){q.out=true;q.s=0}
  RIFTS.push({kind,p:v(p.x,y,p.z),a:o.a||0,pt:o.pt||0,rz:o.rz||0,sz:o.sz||1,t:rnd()*6,s:0.01,out:false,cd:0,hot:0});
  const a=RIFTS.filter(q=>!q.out&&q.kind===kind);for(let i=0;i<a.length-K.cap;i++)a[i].out=true}
 // 走り抜けた道すじに、蒼い斬り跡を並べる
 function markBolt(ax,ay,az,bx,by,bz){const n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/2.2));for(let i=0;i<n;i++){const k=(i+0.5)/n;mark('b',v(ax+(bx-ax)*k,ay+(by-ay)*k+1,az+(bz-az)*k),{rz:(i%2?-0.7:0.7)+(rnd()-0.5)*0.4})}}
 function stepRifts(dt){{const u=flU.value;u.set(P.pos.x,P.pos.y,P.pos.z,u.w+((P.ground?1:0)-u.w)*Math.min(1,dt*8))}for(const m of mkDisks)m.uniforms.uT.value+=dt*2.4;for(const m of MKL)m.count=0;let dead=false;
- for(const q of RIFTS){const K=MK[q.kind],p=q.p,R=K.r*q.sz;q.t+=dt;q.cd-=dt;q.hot=Math.max(0,q.hot-dt*3);q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);if(q.out&&q.solid&&q.s<0.6)dropFloor(q);if(q.out&&q.s<0.04){q.dead=dead=true;continue}
+ for(const q of RIFTS){const K=MK[q.kind],p=q.p,R=K.r*q.sz;q.t+=dt;q.cd-=dt;q.hot=Math.max(0,q.hot-dt*3);q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*(q.kind==='x'?18:6));if(q.out&&q.solid&&q.s<0.6)dropFloor(q);if(q.out&&q.s<0.04){q.dead=dead=true;continue}
   if(q.kind==='f'){liveFloor(q,dt);_ms.setScalar(Math.max(0.01,q.out?q.s:Math.min(1,0.35+q.t*2.2)))}else _ms.setScalar(Math.max(0.01,q.s*q.sz*(q.kind==='p'?2.5:q.kind==='g'?1.5:1)*(1+Math.sin(q.t*2.5)*0.04+q.hot*0.6+mkGlow*0.1*Math.sin(q.t*22))));
   _mc.setScalar(1+q.hot*2+mkGlow*0.6);_mp.copy(p);_mp.y+=K.dy||0;_mo.position.copy(_mp);if(K.face)_mo.lookAt(cam.position);else _mo.rotation.set(q.pt,q.a,0);_mq.copy(_mo.quaternion);
   for(const L of K.L){const im=L.im;if(im.count>=L.max)continue;_mo.position.copy(_mp);_mo.quaternion.copy(_mq);_mo.scale.copy(_ms);if(L.fn)L.fn(_mo,q);_mo.updateMatrix();im.setMatrixAt(im.count,_mo.matrix);if(im.instanceColor)im.setColorAt(im.count,_mc);im.count++}
