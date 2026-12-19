@@ -117,6 +117,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  #tb{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(2,auto);gap:8px;align-items:end}
  #tb button{border-radius:50%;width:66px;height:66px;padding:0;font-size:12px;background:#0b0e1cb8;touch-action:none;letter-spacing:0}
  #tMel{background:linear-gradient(#5a7aff,#2a2a9a)!important;border:0!important;color:#fff!important}#tb .cd{opacity:.45}
+ #tb #tA6{position:absolute;right:calc(100% + 10px);bottom:0;line-height:1.3}
  #tb .ax{background:radial-gradient(circle at 50% 35%,#3a4468,#05060c)!important;border:1px solid #dfe6ff88!important;color:#fff!important}
  #tJump{width:84px!important;height:84px!important;background:linear-gradient(var(--ac2),var(--ac))!important;color:#14060a!important;border:0!important}
  #tSp{background:linear-gradient(#fff,#4ad8ff)!important;color:#06080f!important;border:0!important}
@@ -179,12 +180,12 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <div id="lookHint">見渡しモード：画面をドラッグで回す／もう一度 👁 で戻る</div>
  <div id="bossbar" hidden>巨岩兵 ガルド<div><i></i></div></div>
  <div id="combo"><b id="comboN">0</b><span>HIT</span></div>
- <div id="power"><div class="nm"><b id="pname"></b><small id="phint"></small></div><div id="spbar"><i></i></div><span id="spready">必殺技ゲージ</span><div id="sa"><b>Q</b><span id="saN">特技</span><i><u id="saF"></u></i></div><div id="cds"><span><b>H</b>時空断</span><span><b>I</b>次元穿</span><span><b>O</b>次元牢</span><span><b>P</b>断界剣</span></div></div>
+ <div id="power"><div class="nm"><b id="pname"></b><small id="phint"></small></div><div id="spbar"><i></i></div><span id="spready">必殺技ゲージ</span><div id="sa"><b>Q</b><span id="saN">特技</span><i><u id="saF"></u></i></div><div id="cds"><span><b>H</b>時空断</span><span><b>I</b>次元穿</span><span><b>O</b>次元牢</span><span><b>P</b>断界剣</span><span><b>N</b>次元床</span></div></div>
  <div id="toast"></div>
  <div id="cutin"><div class="bd"></div><b id="ciN"></b><small id="ciS"></small></div>
  <div id="touch">
   <div id="joy"><i></i></div>
-  <div id="tb"><button id="tA5" class="ax">攻撃5</button><button id="tA4" class="ax">攻撃4</button><button id="tA3" class="ax">攻撃3</button><button id="tPound">ドスン</button><button id="tSa">特技</button><button id="tSp">必殺</button><button id="tMel">攻撃2</button><button id="tAtk">こうげき</button><button id="tJump">ジャンプ</button></div>
+  <div id="tb"><button id="tA6" class="ax">攻撃6<br>足場</button><button id="tA5" class="ax">攻撃5</button><button id="tA4" class="ax">攻撃4</button><button id="tA3" class="ax">攻撃3</button><button id="tPound">ドスン</button><button id="tSa">特技</button><button id="tSp">必殺</button><button id="tMel">攻撃2</button><button id="tAtk">こうげき</button><button id="tJump">ジャンプ</button></div>
  </div>
  <div id="upg" hidden></div>
  <div id="ov"></div>
@@ -196,6 +197,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <span><b>特技</b>：Q・U 時空手裏剣（自動で追尾）／長押しで大時空手裏剣（敵を貫いて戻ってくる）</span>
  <span><b>攻撃2</b>：H 時空断（離れた敵を空間ごと斬る・敵の弾を打ち返す）／長押しで次元共鳴（残っている跡がすべて爆ぜる）</span>
  <span><b>攻撃3・4・5</b>：I 次元穿（四方から黒い槍が突き刺さる）、O 次元牢（立方体に閉じこめて押しつぶす）、P 断界剣（空から巨大な剣を落とす）</span>
+ <span><b>攻撃6</b>：N 次元床（乗れる足場の橋をかける。空中なら足元から）／長押しで昇り階段。24枚を超えると古いものから消える</span>
  <span><b>次元の跡</b>：すべての技がその場に跡を残す。触れた敵を傷つけ続け、種類ごとの上限を超えると古いものから消える</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
@@ -900,7 +902,7 @@ function toast(m){toastEl.textContent=m;toastEl.classList.remove('show');void to
 function card(html,fn=beginGame){const ov=$('ov');ov.hidden=false;ov.innerHTML='<div class="card">'+html+'</div>';const b=$('go');if(b){b.addEventListener('click',fn);b.focus({preventScroll:true})}}
 function showTitle(){
  card('<p class="eyebrow">DRAGON ACTION</p><h2>竜翔 SKY RIFT</h2><p>夕焼けの空域を翔け抜け、巨岩兵ガルドを討て。<br>漆黒の時空竜ヨミの技は、すべて“次元の跡”を残す。</p>'
- +'<dl class="keys"><dt>移動</dt><dd>WASD・矢印キー</dd><dt>ジャンプ</dt><dd>スペース（空中でもう一度押すと空中ジャンプ）</dd><dt>こうげき</dt><dd>J 時空ねじれ／長押し 蒼雷穿</dd><dt>特技</dt><dd>Q 時空手裏剣／長押し 大時空手裏剣</dd><dt>攻撃2</dt><dd>H 時空断／長押し 次元共鳴（残った跡がすべて爆ぜる）</dd><dt>攻撃3〜5</dt><dd>I 次元穿／O 次元牢／P 断界剣</dd><dt>必殺技</dt><dd>E・L（ゲージ満タンで発動・発動中は無敵）</dd><dt>ドスン</dt><dd>空中で K・Shift 時空落とし（地上ならスライディング）</dd></dl>'
+ +'<dl class="keys"><dt>移動</dt><dd>WASD・矢印キー</dd><dt>ジャンプ</dt><dd>スペース（空中でもう一度押すと空中ジャンプ）</dd><dt>こうげき</dt><dd>J 時空ねじれ／長押し 蒼雷穿</dd><dt>特技</dt><dd>Q 時空手裏剣／長押し 大時空手裏剣</dd><dt>攻撃2</dt><dd>H 時空断／長押し 次元共鳴（残った跡がすべて爆ぜる）</dd><dt>攻撃3〜5</dt><dd>I 次元穿／O 次元牢／P 断界剣</dd><dt>攻撃6</dt><dd>N 次元床（足場の橋）／長押し 階段</dd><dt>必殺技</dt><dd>E・L（ゲージ満タンで発動・発動中は無敵）</dd><dt>ドスン</dt><dd>空中で K・Shift 時空落とし（地上ならスライディング）</dd></dl>'
  +'<button class="go" id="go">PRESS START</button>');
 }
 const addScore=n=>{score+=n};
@@ -1508,7 +1510,7 @@ function stepAtk2(dt){A2.cd=Math.max(0,A2.cd-dt);A2.rcd=Math.max(0,A2.rcd-dt);P.
  mkGlow+=((A2.h>0.3&&A2.rcd<=0?1:0)-mkGlow)*Math.min(1,dt*10);mkDiskF.uniforms.uT.value+=dt*5;
  chStar.visible=P.saH>0.2;if(chStar.visible){const k=Math.min(1,(P.saH-0.2)/0.25);chStar.position.set(P.pos.x,P.pos.y+2.3,P.pos.z);chStar.rotation.y+=dt*(8+k*18);chStar.scale.setScalar(0.3+k*2.4);if(rnd()<0.6){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*2.2,P.pos.y+2.3,P.pos.z+Math.sin(a)*2.2,-Math.cos(a)*7,0,-Math.sin(a)*7,0.28,0.35,0.05,CS_MONO)}}
  if(A2.h>0.3&&A2.rcd<=0&&rnd()<0.7){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*1.6,P.pos.y+0.9,P.pos.z+Math.sin(a)*1.6,-Math.cos(a)*5,1,-Math.sin(a)*5,0.3,0.35,0.05,CS_MONO)}}
-function clearHold(){AXT.fill(0);P.saCD=A2.cd=A2.buf=A2.h=A2.rcd=0;P.saH=0;chStar.visible=false}
+function clearHold(){AXT.fill(0);flH=0;P.saCD=A2.cd=A2.buf=A2.h=A2.rcd=0;P.saH=0;chStar.visible=false}
 // 時空落とし：ドスンの着地点へ周りの敵を引き寄せてから爆ぜる。歪みが残る
 function timeDrop(){if((P.tdCD||0)>0)return;P.tdCD=0.5;const p=P.pos.clone();sfx('vortex');popText(p,'時空落とし',CH.col.eye);chroma=Math.max(chroma,0.8);mark('p',v(p.x,p.y+1,p.z));{const d=new THREE.Group(),h1=new THREE.Mesh(handG(0.66),dialM),h2=new THREE.Mesh(handG(0.44),dialM);d.add(new THREE.Mesh(dialG,dialM),h1,h2);d.position.set(p.x,p.y+0.2,p.z);tfx(d,0.75,(o,k,dt)=>{h1.rotation.y+=dt*30;h2.rotation.y+=dt*9;o.scale.setScalar(Math.max(0.01,5.4*(k<0.15?k/0.15:k<0.7?1:1-(k-0.7)*1.8)))})}
  const dm=dsM('#ffe9b0','#040306',1),g=new THREE.Mesh(new THREE.PlaneGeometry(1,1),dm);g.rotation.x=-Math.PI/2;g.position.set(p.x,p.y+0.12,p.z);let boom=false;
@@ -1525,6 +1527,7 @@ const MK={v:{cap:12,c:'#f0dca0',r:1.5,face:1},// 時空ねじれ：黒と金の�
  x:{cap:24,c:'#ffffff',r:1.4,face:1,dy:0.5},// 時空断：星空がのぞく空間の裂け目
  l:{cap:10,c:'#ffffff',r:1.9},// 次元穿：突き刺さった槍
  c:{cap:8,c:'#f0d27a',r:1.8},// 次元牢：回る二重の立方体
+ f:{cap:24,c:'#f0d27a',r:1.5},// 次元床：乗れる足場
  k:{cap:5,c:'#f0d27a',r:2.2,dy:-1.2},// 断界剣：突き立った巨剣
  b:{cap:18,c:'#5ab8ff',r:1.3,face:1},// 蒼雷穿：蒼い斬り跡
  d:{cap:30,c:'#3aa8ff',r:1.6},h:{cap:5,c:'#9ad8ff',r:1.8},// 蒼雷天竜・蒼雷竜：竜の胴と頭
@@ -1588,18 +1591,36 @@ function mark(kind,p,o={}){const K=MK[kind],y=o.air?p.y:Math.max(p.y,floorY(p.x,
 // 走り抜けた道すじに、蒼い斬り跡を並べる
 function markBolt(ax,ay,az,bx,by,bz){const n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/2.2));for(let i=0;i<n;i++){const k=(i+0.5)/n;mark('b',v(ax+(bx-ax)*k,ay+(by-ay)*k+1,az+(bz-az)*k),{rz:(i%2?-0.7:0.7)+(rnd()-0.5)*0.4})}}
 function stepRifts(dt){for(const m of mkDisks)m.uniforms.uT.value+=dt*2.4;for(const m of MKL)m.count=0;let dead=false;
- for(const q of RIFTS){const K=MK[q.kind],p=q.p,R=K.r*q.sz;q.t+=dt;q.cd-=dt;q.hot=Math.max(0,q.hot-dt*3);q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);if(q.out&&q.s<0.04){q.dead=dead=true;continue}
-  _ms.setScalar(Math.max(0.01,q.s*q.sz*(q.kind==='p'?2.5:q.kind==='g'?1.5:1)*(1+Math.sin(q.t*2.5)*0.04+q.hot*0.6+mkGlow*0.1*Math.sin(q.t*22))));
+ for(const q of RIFTS){const K=MK[q.kind],p=q.p,R=K.r*q.sz;q.t+=dt;q.cd-=dt;q.hot=Math.max(0,q.hot-dt*3);q.s+=((q.out?0:1)-q.s)*Math.min(1,dt*6);if(q.out&&q.solid&&q.s<0.6)dropFloor(q);if(q.out&&q.s<0.04){q.dead=dead=true;continue}
+  if(q.kind==='f')_ms.setScalar(Math.max(0.01,q.s));else _ms.setScalar(Math.max(0.01,q.s*q.sz*(q.kind==='p'?2.5:q.kind==='g'?1.5:1)*(1+Math.sin(q.t*2.5)*0.04+q.hot*0.6+mkGlow*0.1*Math.sin(q.t*22))));
   _mc.setScalar(1+q.hot*2+mkGlow*0.6);_mp.copy(p);_mp.y+=K.dy||0;_mo.position.copy(_mp);if(K.face)_mo.lookAt(cam.position);else _mo.rotation.set(q.pt,q.a,0);_mq.copy(_mo.quaternion);
   for(const L of K.L){const im=L.im;if(im.count>=L.max)continue;_mo.position.copy(_mp);_mo.quaternion.copy(_mq);_mo.scale.copy(_ms);if(L.fn)L.fn(_mo,q);_mo.updateMatrix();im.setMatrixAt(im.count,_mo.matrix);if(im.instanceColor)im.setColorAt(im.count,_mc);im.count++}
   if(!q.out&&state==='play'&&q.cd<=0)for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-p.x,e.p.z-p.z)<R+e.r&&e.p.y<p.y+1.5*q.sz&&e.p.y+e.h>p.y-1.5*q.sz){q.cd=1.2;hitHP(e,1);sfx('warp');sparkFX(p,K.c,5,9)}}
  for(const m of MKL){m.visible=m.count>0;if(m.visible){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
  if(dead)RIFTS=RIFTS.filter(q=>!q.dead)}
 // ================= 攻撃3〜5（I・O・P）：次元穿・次元牢・断界剣 =================
-const AX=[{id:'tA3',n:'次元穿',cd:2,f:dimLance},{id:'tA4',n:'次元牢',cd:3.2,f:dimCage},{id:'tA5',n:'断界剣',cd:5,f:dimSword}],AXT=[0,0,0];
+const AX=[{id:'tA3',n:'次元穿',cd:2,f:dimLance},{id:'tA4',n:'次元牢',cd:3.2,f:dimCage},{id:'tA5',n:'断界剣',cd:5,f:dimSword},{id:'tA6',n:'次元床',cd:0.8}],AXT=[0,0,0,0];let flH=0;
 function atkX(i){const A=AX[i];if(state!=='play'||P.pound||AXT[i]>0)return;AXT[i]=A.cd*UP.cd;P.atkN=(P.atkN||0)+1;P.atkLinger=0.35;const [fx,fz]=aimFace(18,0.4);if(!P.ground&&P.vel.y<2)P.vel.y=2;popText(P.pos,A.n,'#ffffff',true);A.f(fx,fz,P.spT>0?1.3:1)}
-function stepAtkX(dt){for(let i=0;i<3;i++){AXT[i]=Math.max(0,AXT[i]-dt);const c=AXT[i]>0;$(AX[i].id).classList.toggle('cd',c);cdE[i+1].classList.toggle('cd',c)}cdE[0].classList.toggle('cd',A2.cd>0)}
+function stepAtkX(dt){if(flH){const b=flH;flH+=dt;if(b<0.35&&flH>=0.35)sfx('charge')}for(let i=0;i<4;i++){AXT[i]=Math.max(0,AXT[i]-dt);const c=AXT[i]>0;$(AX[i].id).classList.toggle('cd',c);cdE[i+1].classList.toggle('cd',c)}cdE[0].classList.toggle('cd',A2.cd>0)}
 const cdE=[...$('cds').children];
+// 攻撃6 次元床：短押しで橋、長押しで昇り階段。乗れる足場が残り、上限を超えると古いものから消える
+const FW=2.2,FH=0.24,frame=(w,t,y)=>mergeG([-1,1].flatMap(k=>[[new THREE.BoxGeometry(w,t,t),mtx(0,y,k*w/2)],[new THREE.BoxGeometry(t,t,w),mtx(k*w/2,y,0)]]));
+const flStar=mergeG([0,Math.PI/4].map(a=>[frame(1.05,0.04,FH/2+0.02),mtx(0,0,0,0,a,0)]).concat([[tor(0.86,0.02),mtx(0,FH/2+0.02,0,flatX)]]));
+mkL('f',new THREE.BoxGeometry(FW,FH,FW),new THREE.MeshBasicMaterial({color:0x04050c}),1);mkL('f',frame(FW-0.04,0.07,FH/2),mkWh,2);mkL('f',flStar,cgGold0(),2,(o,q)=>o.rotateY(q.t*0.6));
+function cgGold0(){return mkBM('#f0d27a')}
+function addFloor(x,top,z){for(const q of solids)if(q.active&&q.kind!=='wall'&&x>q.min.x-0.2&&x<q.max.x+0.2&&z>q.min.z-0.2&&z<q.max.z+0.2&&q.max.y>top-0.35&&q.min.y<top+0.5)return false;
+ mark('f',v(x,top-FH/2,z),{air:true});const m=RIFTS[RIFTS.length-1];m.t=0;m.solid=solid(new THREE.Group(),x,top,z,FW,FH,FW,'ice');const p=m.p;a2Hit(p.x,p.y-0.5,p.z,1.5,2.4,0);
+ for(let i=0;i<8;i++){const a=rnd()*6.28;spawn(p.x+Math.cos(a)*2,p.y,p.z+Math.sin(a)*2,-Math.cos(a)*5,0.5,-Math.sin(a)*5,0.35,0.4,0.05,i%2?CS_MONO:2)}return true}
+function dropFloor(q){const i=solids.indexOf(q.solid);if(i>=0){lvl.remove(q.solid.mesh);solids.splice(i,1);if(P.ground===q.solid)P.ground=null}q.solid=null}
+function floorPress(){if(state!=='play'||P.pound||AXT[3]>0)return;flH=0.001}
+function floorRelease(){if(!flH)return;const up=flH>=0.35;flH=0;if(state!=='play'||AXT[3]>0)return;AXT[3]=AX[3].cd*UP.cd;const [fx,fz]=saDir();P.face=Math.atan2(fx,fz);P.atkLinger=0.3;
+ const x0=P.pos.x,z0=P.pos.z,y0=P.pos.y-0.03,air=!P.ground,L=[];let d0=up?1.6:1.2;
+ if(air){L.push([x0,y0-0.1,z0]);d0=1.9;if(P.vel.y<0)P.vel.y=0}
+ else if(!up){let g=0;for(let d=0.6;d<=9;d+=0.3)if(floorY(x0+fx*d,z0+fz*d,y0+0.6)<y0-0.7){g=d;break}d0=g?g+0.75:1.6}
+ const gap=air||up||floorY(x0+fx*(d0+0.3),z0+fz*(d0+0.3),y0+0.6)<y0-0.7,base=air?y0-0.1:gap?y0:y0+1.3;
+ for(let i=0;i<(up?6:4);i++){const d=d0+i*(up?1.6:1.95);L.push([x0+fx*d,base+(up?0.5*(i+1):0),z0+fz*d])}
+ popText(P.pos,up?'次元床・階段':'次元床','#ffffff',true);sfx('warp');sfx('phase');chroma=Math.max(chroma,0.5);ringFX(x0,P.pos.y+0.2,z0,1.2);
+ let n=0;if(air)addFloor(...L[n++]);const C=lvl;tfx(new THREE.Object3D(),0.5,(o,k)=>{while(n<L.length&&k*0.5>=n*0.045&&C===lvl){addFloor(...L[n++]);sfx('sw')}})}
 const track=q=>{if(q.e&&q.e.alive){q.x=q.e.p.x;q.y=q.e.p.y;q.z=q.e.p.z}},nBoss=(p,r)=>boss&&bossOn&&Math.hypot(boss.p.x-p.x,boss.p.z-p.z)<boss.r+r;
 // 攻撃3 次元穿：敵のまわりに裂け目が開き、四方から黒い槍が突き刺さる。槍は刺さったまま残る
 const lanceB=mergeG([[new THREE.ConeGeometry(0.15,1.5,4),mtx(0,0,0.75,-flatX)],[new THREE.CylinderGeometry(0.06,0.06,2.1,5),mtx(0,0,2.4,flatX)],[new THREE.ConeGeometry(0.2,0.5,4),mtx(0,0,1.6,flatX)]]);
@@ -1667,7 +1688,7 @@ addEventListener('keydown',e=>{
   if(c==='KeyV')setLook(!LOOK);
   if(c==='KeyH')atk2Press();
   if(state==='pick'&&['Digit1','Digit2','Digit3','Numpad1','Numpad2','Numpad3'].includes(c)){e.preventDefault();choosePick(+c.slice(-1)-1)}
-  if(c==='KeyI')atkX(0);if(c==='KeyO')atkX(1);if(c==='KeyP')atkX(2);
+  if(c==='KeyI')atkX(0);if(c==='KeyO')atkX(1);if(c==='KeyP')atkX(2);if(c==='KeyN')floorPress();
   if(c==='KeyK'||c==='ShiftLeft'||c==='ShiftRight')poundPress();
  }
  keys.add(c);
@@ -1679,8 +1700,9 @@ addEventListener('keyup',e=>{
  if(e.code==='KeyJ'||e.code==='KeyF')atkRelease();
  if(e.code==='KeyQ'||e.code==='KeyU')saRelease();
  if(e.code==='KeyH')atk2Release();
+ if(e.code==='KeyN')floorRelease();
 });
-addEventListener('blur',()=>{keys.clear();P.jumpHeld=false;P.atk=false;A2.h=P.saH=0;joyX=joyY=0});
+addEventListener('blur',()=>{keys.clear();P.jumpHeld=false;P.atk=false;A2.h=P.saH=flH=0;joyX=joyY=0});
 {
  const joy=$('joy'),knob=joy.firstElementChild;let id=null;
  const upd=e=>{const r=joy.getBoundingClientRect(),rot=MOB&&matchMedia('(orientation:portrait)').matches,fl=document.documentElement.classList,sx=e.clientX-(r.left+r.width/2),sy=e.clientY-(r.top+r.height/2),dx=rot?(fl.contains('flip')?-sy:sy):(fl.contains('flipL')?-sx:sx),dy=rot?(fl.contains('flip')?sx:-sx):(fl.contains('flipL')?-sy:sy),R=r.width/2,l=Math.hypot(dx,dy),k=l>R?R/l:1;
@@ -1690,7 +1712,7 @@ addEventListener('blur',()=>{keys.clear();P.jumpHeld=false;P.atk=false;A2.h=P.sa
  const end=e=>{if(e.pointerId===id){id=null;joyX=joyY=0;knob.style.transform=''}};
  joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
  const hold=(el,down,up)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();down()});if(up)for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,up)};
- hold($('tJump'),jumpPress,()=>P.jumpHeld=false);hold($('tAtk'),atkPress,atkRelease);hold($('tSp'),activateSpecial);hold($('tSa'),saPress,saRelease);hold($('tMel'),atk2Press,atk2Release);AX.forEach((A,i)=>hold($(A.id),()=>atkX(i)));
+ hold($('tJump'),jumpPress,()=>P.jumpHeld=false);hold($('tAtk'),atkPress,atkRelease);hold($('tSp'),activateSpecial);hold($('tSa'),saPress,saRelease);hold($('tMel'),atk2Press,atk2Release);AX.forEach((A,i)=>i<3?hold($(A.id),()=>atkX(i)):hold($(A.id),floorPress,floorRelease));
  hold($('tPound'),poundPress);
 }
 // ================= 物理 =================
