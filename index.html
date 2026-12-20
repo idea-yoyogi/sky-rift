@@ -1691,14 +1691,14 @@ function dimStop(fx,fz,G){const R=9.5*G*UP.rng,D=2.6,p=v(P.pos.x+fx*3,P.pos.y,P.
    a2Hit(p.x,p.y,p.z,R/UP.rng,4,1.5);sfx('slash');sfx('break');sfx('boom');impact('#ffffff',0.9);hitStop=Math.max(hitStop,0.09);shake=Math.max(shake,0.6);chroma=Math.max(chroma,1.1);waveFX(p,2.4,0.7,0.7);
    S.slice(0,10).forEach((q,i)=>{for(let j=0;j<2;j++){const a=0.6+j*1.9+rnd()*0.5;slashFX(q.p.x-Math.cos(a)*2.4,q.p.y+0.7-Math.sin(a)*1.6,q.p.z,q.p.x+Math.cos(a)*2.4,q.p.y+0.7+Math.sin(a)*1.6,q.p.z,j?'#f0d27a':'#ffffff',0.9)}sparkFX(v(q.p.x,q.p.y+0.6,q.p.z),'#ffffff',6,16)});
    for(let i=0;i<40;i++){const a=rnd()*6.28,r=R*(0.3+rnd()*0.6);spawn(p.x+Math.cos(a)*r,p.y+0.5+rnd()*2,p.z+Math.sin(a)*r,Math.cos(a)*9,rnd()*5,Math.sin(a)*9,0.5,0.5,0.05,i%3?CS_MONO:2)}}})}
-// ---- 蒼き巨神：竜角の霊体（時計の光輪・炎の翼・大太刀） ----
+// ---- 蒼き巨神：竜角の霊体（天狗の翼・大太刀） ----
 const ugU={uT:{value:0},uR:{value:0},uD:{value:-99},uA:{value:1}};
 const ugVS='attribute vec3 aC;varying vec3 vN,vV,vC,vP;void main(){vC=aC;vN=normalMatrix*normal;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vec4 m=viewMatrix*w;vV=-m.xyz;gl_Position=projectionMatrix*m;}';
 const ugN='uniform float uT,uR,uD,uA;varying vec3 vN,vV,vC,vP;float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),b=mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y);return mix(a,b,f.z);}';
 // 体は下から組み上がり、最後は足元から炎になって消える
 const ugM=new THREE.ShaderMaterial({uniforms:ugU,transparent:true,side:THREE.DoubleSide,vertexShader:ugVS,fragmentShader:ugN+'void main(){float z=n(vP*1.3-vec3(0.,uT*1.6,0.)),y=vP.y+(z-.5)*2.4;if(y>uR||y<uD)discard;float f=1.-abs(dot(normalize(vN),normalize(vV))),e=smoothstep(.55,0.,min(uR-y,y-uD));vec3 c=vC*(.62+.75*z*z+.12*sin(vP.y*2.6-uT*5.))+vec3(.1,.75,1.25)*pow(f,2.6)*.85+vec3(.7,1.7,2.2)*e;gl_FragColor=vec4(c,uA*(.74+.26*f));}'});
 const ugLn=new THREE.ShaderMaterial({uniforms:ugU,transparent:true,depthWrite:false,vertexShader:'varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vec4 m=viewMatrix*w;m.xyz*=.997;gl_Position=projectionMatrix*m;}',fragmentShader:'uniform float uR,uD,uA;varying vec3 vP;void main(){if(vP.y>uR-.4||vP.y<uD+.4)discard;gl_FragColor=vec4(.35,1.25,1.6,uA*.8);}'});
-const ugFl=flameM.clone(),UG={g:new THREE.Group()};
+const UG={g:new THREE.Group()};
 {const DP='#0f3fae',PL='#7f9cf2',MD='#3a6cf0',CY='#5fe6ff',S3=THREE.CylinderGeometry;
  // 部品を1つの形にまとめ、角の線だけ光らせる
  const join=(par,L)=>{const p=[],nn=[],c=[],ln=[];for(const [g0,m,col,noLine] of L){const g=(g0.index?g0.toNonIndexed():g0.clone()).applyMatrix4(m),k=lin(col);p.push(...g.attributes.position.array);nn.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)c.push(k.r,k.g,k.b);if(!noLine)ln.push(...new THREE.EdgesGeometry(g0.clone().applyMatrix4(m),32).attributes.position.array)}
@@ -1723,11 +1723,22 @@ const ugFl=flameM.clone(),UG={g:new THREE.Group()};
  UG.R=arm(1);UG.L=arm(-1);
  {const w=UG.sw=new THREE.Group();w.position.set(0,-0.9,0.05);UG.R.f.add(w);const s=new THREE.Shape(),n=14,cv=x=>0.5*x*x;s.moveTo(0,0.2);for(let i=1;i<=n;i++)s.lineTo(i/n*4,cv(i/n)+0.2+0.1*(i/n)*(i<n-1?1:-0.5));for(let i=n;i>=0;i--)s.lineTo(i/n*4,cv(i/n)-(i===n?-0.24:0.2+0.16*(i/n)*(i>n-3?0.2:1)));const b=new THREE.ExtrudeGeometry(s,{depth:0.1,bevelEnabled:false});b.translate(0.3,0,-0.05);b.rotateY(-flatX);
   join(w,[[b,mtx(),'#2fd0f5'],[new S3(0.07,0.07,1.1,8),mtx(0,0,-0.2,flatX),DP],[new S3(0.36,0.36,0.1,8),mtx(0,0,0.28,flatX),PL],[new THREE.OctahedronGeometry(0.15,0),mtx(0,0,-0.8),CY]])}
- // 時計の光輪と炎の翼
- const ha=UG.ha=new THREE.Group();ha.position.set(0,1.75,-0.75);top.add(ha);const K=[[new THREE.TorusGeometry(1.75,0.05,6,48),mtx(),CY,1],[new THREE.TorusGeometry(1.45,0.025,6,48),mtx(),CY,1]];for(let i=0;i<12;i++){const a=i/12*6.283,L=i%3?0.3:0.7;K.push([new THREE.OctahedronGeometry(1,0),mtx(Math.cos(a)*(1.75+L*0.5),Math.sin(a)*(1.75+L*0.5),0,0,0,a,L,0.09,0.06),i%3?MD:CY])}join(ha,K);
- const F=[];for(const s of [-1,1])for(let i=0;i<4;i++){const b=0.5+i*0.42,L=3.3-i*0.3;F.push({c0:'#0f3fd0',c1:'#4ac8ff',ph:i*1.7+s,amp:0.3,p:t=>{const a=s*b*(1.25-0.5*t),r=L*t;return v(s*0.4+Math.sin(a)*r,1.1+Math.cos(a)*r,-0.6-0.7*Math.sin(t*2.4))},r:t=>0.02+0.42*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.94+0.06)),0.85)})}
- for(const x of [-1,1])F.push({c0:'#2a6cf0',c1:'#b8f4ff',ph:x,amp:0.2,p:t=>v(x*(1.25+0.25*Math.sin(t*5)),1.6+1.2*t,-0.1),r:t=>0.2*Math.pow(1-t,0.7)});
- UG.fl=new THREE.Mesh(flameGeo(F),ugFl);UG.fl.frustumCulled=false;UG.fl.renderOrder=2;top.add(UG.fl)}
+ // 天狗の翼：骨に沿って長い風切羽と、短い羽根が三重に重なる。肩と手首で動く
+ const fs=new THREE.Shape();fs.moveTo(-0.3,0);fs.quadraticCurveTo(-0.62,-0.5,-0.42,-0.84);fs.quadraticCurveTo(-0.25,-0.97,0.12,-1);fs.quadraticCurveTo(0.6,-0.72,0.3,0);fs.closePath();const feG=new THREE.ExtrudeGeometry(fs,{depth:1,bevelEnabled:false,curveSegments:5});feG.translate(0,0,-0.5);
+ UG.fl=new THREE.Group();UG.fl.position.set(0,1.25,-0.5);top.add(UG.fl);UG.wg=[];
+ for(const s of [-1,1]){const w=new THREE.Group(),hn=new THREE.Group();w.position.x=0.3*s;w.rotation.order=hn.rotation.order='YXZ';hn.position.set(1.15*s,0.95,-0.05);w.add(hn);UG.fl.add(w);UG.wg.push({w,hn,s});
+  const fe=(L,x,y,z,an,l,wd,c)=>L.push([feG,mtx(x*s,y,z,0,0,an*s,wd*s,l,0.03),c]),bone=(L,x,y,r0,r1)=>{const l=Math.hypot(x,y);L.push([new S3(r1,r0,l,8),mtx(x*s/2,y/2,0.04,0,0,-Math.atan2(x,y)*s),PL,1],[new THREE.SphereGeometry(r1*1.25,10,8),mtx(x*s,y,0.04),PL,1])};
+  const A=[],B=[];bone(A,1.15,0.95,0.2,0.15);bone(B,1,0.3,0.15,0.07);
+  for(let i=0;i<7;i++){const u=i/6;fe(A,0.1+1.1*u,0.95*u,-0.1-i*0.012,-0.05+0.4*u,1.5+0.65*u,0.46,i%2?DP:MD)}
+  for(let i=0;i<7;i++){const u=i/6;fe(A,0.12+1.05*u,0.95*u,0-i*0.01,0.05+0.35*u,0.95+0.3*u,0.4,i%2?MD:PL)}
+  for(let i=0;i<6;i++){const u=i/5;fe(A,0.15+1*u,0.04+0.92*u,0.1-i*0.008,0.1+0.3*u,0.5,0.36,i%2?PL:CY)}
+  for(let i=0;i<9;i++){const u=i/8;fe(B,0.05+0.95*u,0.3*u,-0.12-i*0.014,0.36+1.5*u,2.2+0.75*Math.sin(u*2.6),0.44-0.1*u,i%2?DP:MD)}
+  for(let i=0;i<7;i++){const u=i/6;fe(B,0.05+0.92*u,0.3*u,0-i*0.012,0.42+1.25*u,1.2+0.35*Math.sin(u*2.6),0.38,i%2?MD:PL)}
+  for(let i=0;i<6;i++){const u=i/5;fe(B,0.05+0.9*u,0.02+0.3*u,0.1-i*0.01,0.5+1*u,0.6,0.33,i%2?PL:CY)}
+  join(w,A);join(hn,B)}
+}
+// 翼の動き：地上ではゆったり、空中では大きく羽ばたく。fold＝たたむ量
+let ugAir=0;function ugWing(o,fold){ugAir+=((P.ground?0:1)-ugAir)*0.12;const f=Math.sin(o*1.7)*0.07*(1-ugAir)+Math.sin(o*8)*0.36*ugAir,g=Math.sin(o*1.7-0.7)*0.09*(1-ugAir)+Math.sin(o*8-0.9)*0.42*ugAir,k=TI.sw<0.3?0.22*(1-TI.sw/0.3):0;for(const q of UG.wg){q.w.rotation.set(0,(0.34+fold*0.5+k)*q.s,(f-fold*0.35+k)*q.s);q.hn.rotation.set(0,(0.15+fold*0.4)*q.s,(g-fold*0.75)*q.s)}}
 // 構え：[右腕x,y,z, 右ひじ, 刀, 左腕x,y,z, 左ひじ, 体のひねり, 前かがみ]
 const UGI=[-0.55,0.15,0.35,-1.05,-0.2,-0.25,0,-0.35,-0.6,0,0.05],UGW=[[-2.5,0.5,0.4,-0.6,0.5,-0.7,0,-0.4,-0.9,0.55,-0.15],[-0.9,-1.1,0,-0.1,1.35,0.4,0,-0.5,-0.4,-0.7,0.2],[-3.2,-0.1,0,-0.6,0.5,-3.1,0.2,0,-0.7,0,-0.3]],UGE=[[-0.8,-0.9,0,-0.1,1.35,0.4,0,-0.5,-0.4,-0.6,0.2],[-1.4,1.4,0,-0.1,1.45,0,0,-0.6,-0.7,0.6,0.1],[-0.95,-0.35,0,-0.05,1.4,-0.95,0.4,0,-0.1,0,0.42]];
 function ugPose(q){UG.R.a.rotation.set(q[0],q[1],q[2]);UG.R.f.rotation.x=q[3];UG.sw.rotation.x=q[4];UG.L.a.rotation.set(q[5],q[6],q[7]);UG.L.f.rotation.x=q[8];UG.top.rotation.set(q[10],q[9],0);UG.hd.rotation.set(-q[10]*0.6,-q[9]*0.7,0)}
@@ -1744,11 +1755,11 @@ var TI={gt:0,t:0,o:9,y:0,k:0,m:-1,sw:9,d:1,n:0,cd:0,buf:0,rst:0,ch:0,q:UGI.slice
 UG.g.visible=false;UG.g.scale.setScalar(TS0);scene.add(UG.g);ugU.uA.value=0.66;
 const titanOn=()=>P.ability==='titan';
 crestA.push(o=>{const on=titanOn(),g=UG.g,pt=!on&&TI.o>=0.6,vis=!pt||AU.b>0.02;g.visible=vis;if(!vis)return;
- g.scale.setScalar(pt?0.62+0.1*AU.b+0.16*AU.g2:TS0);UG.lg[0].visible=UG.lg[1].visible=UG.ha.visible=UG.fl.visible=!pt;ugU.uA.value=pt?0.6*AU.b:0.66;
- if(pt){g.position.set(P.pos.x,hero.position.y-0.72,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=1e4;ugU.uD.value=-1e4;for(const e of UG.gl)e.visible=AU.b>0.5;UG.top.position.y=2+Math.sin(o*3)*0.03;ugPose(TI.q);return}
+ g.scale.setScalar(pt?0.62+0.1*AU.b+0.16*AU.g2:TS0);UG.lg[0].visible=UG.lg[1].visible=!pt;UG.fl.visible=!pt||AU.g2>0.03;ugU.uA.value=pt?0.6*AU.b:0.66;
+ if(pt){UG.fl.scale.setScalar(Math.max(0.01,0.75*AU.g2));ugWing(o,1-AU.g2);g.position.set(P.pos.x,hero.position.y-0.72,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=1e4;ugU.uD.value=-1e4;for(const e of UG.gl)e.visible=AU.b>0.5;UG.top.position.y=2+Math.sin(o*3)*0.03;ugPose(TI.q);return}
  const y=on?P.pos.y:TI.y,u=on?TI.t/0.75:1;TI.y=y;hero.position.y+=TI.k*(1.75+0.08*Math.sin(o*2.4));
- g.position.set(P.pos.x,y,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugFl.uniforms.uT.value=o*1.6;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
- UG.fl.scale.setScalar(Math.max(0.01,TI.k*clamp((TI.t-0.5)/0.3,0,1)));UG.ha.rotation.z=o*0.8;for(const e of UG.gl)e.visible=on&&TI.t>0.6;
+ g.position.set(P.pos.x,y,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
+ UG.fl.scale.setScalar(Math.max(0.01,TI.k*clamp((TI.t-0.5)/0.3,0,1)));ugWing(o,0);for(const e of UG.gl)e.visible=on&&TI.t>0.6;
  const run=P.ground?Math.min(1.2,Math.hypot(P.vel.x,P.vel.z)/7.5):0,s=Math.sin(o*9)*0.5*run;UG.lg[0].rotation.x=P.ground?s:0.35;UG.lg[1].rotation.x=P.ground?-s:-0.25;UG.top.position.y=2+Math.abs(Math.cos(o*9))*0.07*run+Math.sin(o*2)*0.025;ugPose(TI.q)});
 function titanOnFX(nm=CH.spName){const p=P.pos.clone();Object.assign(TI,{gt:0,t:0,o:9,m:-1,sw:9,n:0,cd:0.6,buf:0,rst:0,ch:0,q:UGI.slice()});sfx('mode');sfx('phase');sfx('boss');impact('#05060c',1);popText(p,nm,'#6ad8ff',true);
  ringFX(p.x,p.y+0.4,p.z,4);flashL(p,'#4ac8ff',12,0.9);for(let i=0;i<8;i++){const a=i*0.785;boltFX(p.x,p.y+0.3,p.z,p.x+Math.cos(a)*4,p.y+1+rnd()*4,p.z+Math.sin(a)*4,i%2?'#ffffff':'#4ac8ff',0.4,0.9,0.5)}
