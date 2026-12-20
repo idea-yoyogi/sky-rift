@@ -200,7 +200,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
  <span><b>次元の跡</b>：時空手裏剣の歪みと、アーサーの断界剣はその場に残り、触れた敵を傷つけ続ける。上限（手裏剣24・大手裏剣10・大剣5）を超えると古いものから消える</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
- <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは時空武神（J 大太刀の三連斬り／長押し 天断）、アーサーは蒼き巨神（J 巨神の三連斬り／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトだけは変身ではなく、超巨大な嵐の玉を投げつける「天嵐大玉」</span>
+ <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは時空武神（J 大太刀の三連斬り／長押し 天断）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトだけは変身ではなく、超巨大な嵐の玉を投げつける「天嵐大玉」</span>
  <span><b>ドスン／スライディング</b>：K・Shift。空中なら急降下、地上ならスライディング</span>
  <span><b>竜晶</b>：コースに3つ隠れている。光る竜珠を取ると必殺技ゲージが満タンになる</span>
 </div>
@@ -228,7 +228,7 @@ const st={best:0,mute:false};
 try{Object.assign(st,JSON.parse(localStorage.getItem('skyrift')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){}};
 let MAXH=4;const PUFFS=4;
-const ABH={warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 巨神の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
+const ABH={warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 飛ぶ斬撃の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
 // 攻撃は「こうげき・特技・攻撃2」の3つ。必殺技で変身する
 const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時空武神',spDur:11,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣'],on:()=>mushaOn(),
   sa:{n:'時空手裏剣',d:'長押しで大時空手裏剣',cd:2.6},a2:{n:'刻止め',cd:8,f:dimStop},tx:'渦・手裏剣・時止め<br>必殺：時空武神に変身'},
@@ -1767,13 +1767,20 @@ function titanOnFX(nm=CH.spName){const p=P.pos.clone();Object.assign(TI,{gt:0,t:
 // 巨神の斬撃：袈裟斬り → 横薙ぎ → 両手の斬り下ろし（長押しは、光の剣が走る 蒼天斬）
 function titanSwing(m,d,cd){TI.m=m;TI.sw=0;TI.d=d;TI.cd=cd;TI.q=UGW[m].slice();if(!P.ground&&P.vel.y<2)P.vel.y=2}
 function titanArc(f,tl,sg,sc,y,hit){const M=ulArc.clone(),g=new THREE.Mesh(yArcG,M);g.rotation.order='YXZ';g.rotation.set(0.06,f,tl);g.position.set(P.pos.x,P.pos.y+y,P.pos.z);g.renderOrder=6;sc*=UP.rng;let h=false;tfx(g,0.46,(o,k,dt)=>{M.uniforms.uT.value+=dt*4;M.uniforms.uK.value=k*2.8;M.uniforms.uA.value=k<0.45?1:1-(k-0.45)/0.55;const q=sc*(0.9+0.2*k);o.scale.set(q*sg,q,q);if(!h&&k>0.2){h=true;hit()}})}
+// 飛ぶ斬撃：振りぬいた三日月が、そのまま前へ飛んで敵を貫く。ボスに当たると砕ける
+function ulFly(f,x,y,z,tl,sc,L,amt){sc*=UP.rng;const fx=Math.sin(f),fz=Math.cos(f),g=new THREE.Group(),S=[1,0.8].map((s,i)=>{const M=ulArc.clone(),m=new THREE.Mesh(yArcG,M);M.uniforms.uK.value=9;m.scale.setScalar(sc*s);m.position.z=-i*1.1;m.rotation.z=tl;m.renderOrder=6;g.add(m);return M}),T=L/25,W=3.6*sc;g.rotation.y=f;let n=0,end=false;sfx('throw');
+ tfx(g,T,(o,k,dt)=>{if(end)return;const d=1.5+L*k,px=x+fx*(d+W),pz=z+fz*(d+W);o.position.set(x+fx*d,y,z+fz*d);S.forEach((M,i)=>{M.uniforms.uT.value+=dt*5;M.uniforms.uA.value=(i?0.4:1)*Math.min(1,(1-k)*4)});
+  for(let i=0;i<3;i++){const q=(rnd()-0.5)*W*1.6;spawn(px-fx*1.5+Math.cos(tl)*fz*q,y+Math.sin(tl)*q,pz-fz*1.5-Math.cos(tl)*fx*q,fx*5,1+rnd()*2,fz*5,0.4,0.5,0.04,i?5:CS_MONO)}
+  if(state!=='play'){end=true;o.visible=false;return}
+  const nb=nBoss({x:px,z:pz},1)&&y<boss.p.y+boss.h+2;if(nb||L*k>=n*3.6+1.5){n++;a2Hit(px,y-1.4,pz,2.5*sc,4,amt)}
+  if(nb){end=true;o.visible=false;const p=v(px,y,pz);sfx('boom');ringFX(px,y,pz,2);sparkFX(p,'#9ae8ff',14,17);flashL(p,'#4ac8ff',7,0.3)}})}
 function titanTap(){if(state!=='play')return;if(TI.cd>0){TI.buf=0.4;return}TI.buf=0;const n=TI.n%3;TI.n++;TI.rst=1.2;titanSwing(n,0.2,n===2?0.6:0.36);
  const [fx,fz]=aimFace(13,0),f=Math.atan2(fx,fz),x=P.pos.x,y=P.pos.y,z=P.pos.z;hero.rotation.y=f;sfx('slash');sfx('wind');sfx('spear');
- titanArc(f,[0.55,-0.1,1.2][n],n===1?-1:1,1.25,[2.6,1.6,2.8][n],()=>{const p=v(x+fx*4.3,y+1,z+fz*4.3);a2Hit(x+fx*1.5,y,z+fz*1.5,2.6,4.5,n===2?1.6:0.95);a2Hit(x+fx*4.6,y,z+fz*4.6,n===2?3.2:3.6,4.5,n===2?1.6:0.95);
+ titanArc(f,[0.55,-0.1,1.2][n],n===1?-1:1,1.25,[2.6,1.6,2.8][n],()=>{ulFly(f,x,y+1.7,z,[0.55,-0.1,1.2][n],n===2?1.3:1.05,n===2?24:19,n===2?1.2:0.8);const p=v(x+fx*4.3,y+1,z+fz*4.3);a2Hit(x+fx*1.5,y,z+fz*1.5,2.6,4.5,n===2?1.6:0.95);a2Hit(x+fx*4.6,y,z+fz*4.6,n===2?3.2:3.6,4.5,n===2?1.6:0.95);
   if(n===2){sfx('thud');ringFX(p.x,y+0.3,p.z,2.6);waveFX(p,1.8,0.5,0.5)}
   sfx('boom');impact('#bff0ff',n===2?0.7:0.35);shake=Math.max(shake,n===2?0.7:0.35);hitStop=Math.max(hitStop,n===2?0.07:0.035);flashL(p,'#4ac8ff',7,0.3);sparkFX(p,'#9ae8ff',n===2?16:8,17)})}
 function titanSmash(){if(state!=='play')return;if((P.ymCD||0)>0){titanTap();return}P.ymCD=1.6;TI.n=0;titanSwing(2,0.24,0.7);const [fx,fz]=aimFace(22,0.2),f=Math.atan2(fx,fz),x=P.pos.x,y=P.pos.y,z=P.pos.z;hero.rotation.y=f;popText(P.pos,'蒼天斬','#6ad8ff',true);sfx('slash');sfx('spear');sfx('mode');impact('#05060c',0.8);
- titanArc(f,1.25,1,1.45,3,()=>{sfx('boom');sfx('thud');a2Hit(x+fx*3.6,y,z+fz*3.6,3.6,5,1.6);shake=Math.max(shake,0.9);hitStop=Math.max(hitStop,0.1);radial=Math.max(radial,0.7);chroma=Math.max(chroma,1);waveFX(v(x+fx*4,y,z+fz*4),2.2,0.6,0.6);ringFX(x+fx*4,y+0.3,z+fz*4,4);flashL(v(x+fx*4,y+1,z+fz*4),'#4ac8ff',12,0.5);
+ titanArc(f,1.25,1,1.45,3,()=>{ulFly(f,x,y+2.4,z,1.25,1.7,30,1.6);sfx('boom');sfx('thud');a2Hit(x+fx*3.6,y,z+fz*3.6,3.6,5,1.6);shake=Math.max(shake,0.9);hitStop=Math.max(hitStop,0.1);radial=Math.max(radial,0.7);chroma=Math.max(chroma,1);waveFX(v(x+fx*4,y,z+fz*4),2.2,0.6,0.6);ringFX(x+fx*4,y+0.3,z+fz*4,4);flashL(v(x+fx*4,y+1,z+fz*4),'#4ac8ff',12,0.5);
   let i=0;tfx(new THREE.Object3D(),0.7,(o,k)=>{while(i<5&&k>i*0.17){const d=7+i*3.6,px=x+fx*d,pz=z+fz*d,gy=floorY(px,pz,y+1.6);i++;if(gy<y-4)continue;mark('ap',v(px,gy+1.25,pz),{a:f,sz:1.05+i*0.08});a2Hit(px,gy,pz,2.4,4,1);sfx('spear');sfx('zap');shake=Math.max(shake,0.45);ringFX(px,gy+0.3,pz,1.5);boltFX(px,gy,pz,px,gy+7,pz,'#9ae8ff',0.25,0.7,0.5);for(let j=0;j<10;j++)spawn(px+(rnd()-0.5),gy+0.3,pz+(rnd()-0.5),(rnd()-0.5)*5,6+rnd()*8,(rnd()-0.5)*5,0.5,0.7,0.05,j%3?5:CS_MONO)}})})}
 // 通常時のオーラ：攻撃すると蒼炎をまとい、長押しで巨神の上半身が浮かぶ。離すと 蒼霊斬
 const AUT=2,AUG=12;var AU={g2:0,k:0,b:0,t:0,bt:0,rd:0,hold:false};const auF=flameM.clone();
@@ -1789,7 +1796,7 @@ function stepAura(dt){const me=CH===CHS[1]&&!titanOn();if(!me){AU.k=AU.b=AU.t=AU
 function auFull(){setAbility('titan');titanOnFX('蒼き巨神・完全体');TI.gt=AUG;P.atkT=1;shake=Math.max(shake,0.7);radial=Math.max(radial,0.6);waveFX(P.pos,2,0.6,0.7)}
 function auFullEnd(){TI.gt=0;ghostFX(CH.end,0.6);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,2);setAbility(CH.main);sfx('soulOff')}
 function auSlash(){if(state!=='play'||(P.ymCD||0)>0)return;P.ymCD=1.2;AU.bt=0.6;P.atkLinger=0.4;titanSwing(2,0.22,0.5);const [fx,fz]=aimFace(14,0.2),f=Math.atan2(fx,fz),x=P.pos.x,y=P.pos.y,z=P.pos.z;hero.rotation.y=f;popText(P.pos,'蒼霊斬','#6ad8ff',true);sfx('slash');sfx('spear');impact('#05060c',0.5);
- titanArc(f,1.2,1,0.85,1.7,()=>{const p=v(x+fx*3,y+0.8,z+fz*3);sfx('boom');a2Hit(p.x,y,p.z,3.4,4,1);shake=Math.max(shake,0.45);hitStop=Math.max(hitStop,0.05);waveFX(v(p.x,y,p.z),1.5,0.5,0.5);ringFX(p.x,y+0.3,p.z,2.2);flashL(p,'#4ac8ff',8,0.4);sparkFX(p,'#9ae8ff',12,16)})}
+ titanArc(f,1.2,1,0.85,1.7,()=>{ulFly(f,x,y+1.3,z,1.2,0.8,16,0.6);const p=v(x+fx*3,y+0.8,z+fz*3);sfx('boom');a2Hit(p.x,y,p.z,3.4,4,1);shake=Math.max(shake,0.45);hitStop=Math.max(hitStop,0.05);waveFX(v(p.x,y,p.z),1.5,0.5,0.5);ringFX(p.x,y+0.3,p.z,2.2);flashL(p,'#4ac8ff',8,0.4);sparkFX(p,'#9ae8ff',12,16)})}
 function stepTitan(dt){if(titanOn()&&P.spT<=0){if(state==='play')TI.gt-=dt;if(TI.gt<=0)auFullEnd()}stepAura(dt);const on=titanOn();if(on){TI.t+=dt;TI.o=0}else TI.o+=dt;TI.k+=((on?1:0)-TI.k)*Math.min(1,dt*6);if(!on&&TI.k<0.02)TI.k=0;TI.sw+=dt;TI.cd=Math.max(0,TI.cd-dt);TI.rst-=dt;if(TI.rst<=0)TI.n=0;
  const T=TI.m>=0&&TI.sw<TI.d+0.18?UGE[TI.m]:TI.ch>0.05?UGW[2]:UGI,r=Math.min(1,dt*(T===UGI?7:T===UGW[2]?12:20));for(let i=0;i<11;i++)TI.q[i]+=(T[i]-TI.q[i])*r;
  if(!on){TI.ch=AU.hold?1:0;return}if(TI.buf>0){TI.buf-=dt;if(TI.cd<=0)titanTap()}TI.ch=state==='play'&&P.atk?Math.min(1,Math.max(0,P.atkT-0.2)/0.35):Math.max(0,TI.ch-dt*8);
