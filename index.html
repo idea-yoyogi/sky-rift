@@ -178,6 +178,14 @@ h1{width:min(300px,70vw);height:63px}.logo{width:min(440px,94%);aspect-ratio:900
 #sa i,#sa u{border-radius:3px}
 #bossbar div{height:14px;transform:none;border-radius:8px;border:2px solid #d8a040;background:#10060c;box-shadow:0 2px 8px #000a}#bossbar i{border-radius:5px;background:linear-gradient(#ffffff66,#fff0 50%),linear-gradient(90deg,#ff2a4a,#ffb04a)}
 .res{width:min(400px,100%);justify-self:center}
+/* 戦い方ランク・反撃タイム */
+#rank{--rc:#9aa6c8;position:absolute;right:26px;top:17%;width:120px;text-align:right;pointer-events:none;opacity:0;transition:opacity .3s}#rank.on{opacity:1}
+#rank b{display:block;font:italic 400 64px/.95 "Dela Gothic One",sans-serif;color:var(--rc);text-shadow:0 3px 0 #0a0c1e,0 0 18px var(--rc)}#rank.up b{animation:pop .22s ease-out}
+#rank i{display:block;height:5px;margin:5px 0 3px;background:#0a0c1ecc;transform:skewX(-22deg);overflow:hidden}#rank u{display:block;height:100%;background:var(--rc)}#rank span{font-weight:700;font-size:12px;color:#fff;text-shadow:0 0 4px #000,0 1px 2px #000}
+#just{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,transparent 45%,#1a6aff55 80%,#0a2a8acc);box-shadow:inset 0 0 60px #8af4ff88}#just.on{opacity:1}
+.total em{display:inline-block;margin-left:.5em;color:var(--rc);font-style:italic;text-shadow:0 0 18px var(--rc)}.total small{font:700 12px/1 sans-serif;color:#fff;letter-spacing:.1em;margin-right:8px;vertical-align:middle;text-shadow:none}
+@media (pointer:coarse){#rank{right:14px;top:46px;width:84px}#rank b{font-size:36px}#rank i{height:4px;margin:3px 0 2px}#rank span{font-size:10px}#combo{top:32%;right:14px}#combo b{font-size:34px}#combo span{font-size:10px}}
+@media (max-height:480px){.res{grid-template-columns:auto auto auto auto;width:min(560px,100%)}}
 /* 枠つきのカード */
 .card{position:relative;max-width:900px;border:0;padding:18px 34px 22px;gap:11px;background:radial-gradient(ellipse at 50% 0,#26306af2,#0c1128f5 62%);clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px),0 15px)}
 .card::after,#upg button::after{content:"";position:absolute;inset:0;pointer-events:none;border:31px solid transparent;border-image:var(--frame) 62 stretch}
@@ -213,6 +221,7 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
 <div id="view">
  <canvas id="speed"></canvas><div id="vig"></div>
  <div id="flash"></div><div id="wflash"></div>
+ <div id="just"></div>
  <div id="hud">
   <div id="hearts"></div>
   <div class="st" title="コイン"><i class="ic" style="background-image:var(--i-coin)"></i><b id="coins">0</b></div>
@@ -227,13 +236,14 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  </div>
  <div id="lookHint">見渡しモード：画面をドラッグで回す／もう一度 目のボタンで戻る</div>
  <div id="bossbar" hidden>巨岩兵 ガルド<div><i></i></div></div>
+ <div id="rank"><b>D</b><i><u></u></i><span></span></div>
  <div id="combo"><b id="comboN">0</b><span>HIT</span></div>
  <div id="power"><i id="pimg"></i><div class="nm"><b id="pname"></b><small id="phint"></small></div><div id="spbar"><i></i></div><span id="spready">必殺技ゲージ</span><div id="sa"><b>Q</b><span id="saN">特技</span><i><u id="saF"></u></i></div><div id="cds" class="cds"><span><b>H</b><i id="a2N" style="font-style:normal"></i></span></div></div>
  <div id="toast"></div>
  <div id="cutin"><div class="bd"></div><b id="ciN"></b><small id="ciS"></small></div>
  <div id="touch">
   <div id="joy"><i></i></div>
-  <div id="tb"><button id="tPound" style="--b:var(--b-pound)">ドスン</button><button id="tSa" style="--b:var(--b-sa)">特技</button><button id="tSp" style="--b:var(--b-sp)">必殺</button><button id="tMel" style="--b:var(--b-a2)">攻撃2</button><button id="tAtk" style="--b:var(--b-atk)">こうげき</button><button id="tJump" style="--b:var(--b-jump)">ジャンプ</button></div>
+  <div id="tb"><button id="tPound" style="--b:var(--b-pound)">回避</button><button id="tSa" style="--b:var(--b-sa)">特技</button><button id="tSp" style="--b:var(--b-sp)">必殺</button><button id="tMel" style="--b:var(--b-a2)">攻撃2</button><button id="tAtk" style="--b:var(--b-atk)">こうげき</button><button id="tJump" style="--b:var(--b-jump)">ジャンプ</button></div>
  </div>
  <div id="upg" hidden></div>
  <div id="ov"></div>
@@ -250,7 +260,8 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
  <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは時空武神（J 大太刀の三連斬り／長押し 天断）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトだけは変身ではなく、超巨大な嵐の玉を投げつける「天嵐大玉」</span>
- <span><b>ドスン／スライディング</b>：K・Shift。空中なら急降下、地上ならスライディング</span>
+ <span><b>回避／ドスン</b>：K・Shift。地上なら回避（出だしは無敵）、空中なら急降下。敵が光った直後にギリギリで回避すると「ジャスト回避」になり、約2秒間、敵だけが遅くなって攻撃力が上がる</span>
+ <span><b>戦い方ランク</b>：ちがう技をつなぐほどD→SSSへ上がり、スコアと必殺技ゲージが増える。同じ技ばかりだと上がりにくく、ダメージを受けると下がる</span>
  <span><b>竜晶</b>：コースに3つ隠れている。光る竜珠を取ると必殺技ゲージが満タンになる</span>
 </div>
 </main>
@@ -985,7 +996,7 @@ function card(html,fn=beginGame){const ov=$('ov');ov.hidden=false;ov.innerHTML='
 function showTitle(){
  card('<h2 class="logo">竜翔 SKY RIFT</h2><p class="tg">夕焼けの空域を翔け抜け、巨岩兵ガルドを討て。時空手裏剣と断界剣は“次元の跡”を残す。</p>'
  +'<div class="chs">'+CHS.map((c,i)=>'<button data-i="'+i+'" aria-pressed="'+(c===CH)+'" class="'+(c===CH?'on':'')+'" style="--c:'+c.col.eye+'"><img alt="" src="'+CIMG[i]+'"><small>'+c.title+'</small><b>'+c.name+'</b></button>').join('')+'</div>'
- +'<dl class="sks">'+[['atk','こうげき','J',CH.kt[0].replace(/^J /,'')],['sa','特技','Q',CH.kt[1].replace(/^Q /,'')],['a2','攻撃2','H',CH.a2.n],['sp','必殺技','E',CH.spName+(CH.sp?'に変身（無敵）':'：超巨大な嵐の玉を投げる')],['jump','ジャンプ','Space','空中でもう一度。移動は '+(MOB?'スティック':'WASD・矢印キー')],['pound','ドスン','K','空中で急降下、地上ならスライディング']].map(q=>'<div><i class="ic" style="background-image:var(--b-'+q[0]+')"></i><span><dt>'+q[1]+(q[2]?'<kbd>'+q[2]+'</kbd>':'')+'</dt><dd>'+q[3]+'</dd></span></div>').join('')+'</dl>'
+ +'<dl class="sks">'+[['atk','こうげき','J',CH.kt[0].replace(/^J /,'')],['sa','特技','Q',CH.kt[1].replace(/^Q /,'')],['a2','攻撃2','H',CH.a2.n],['sp','必殺技','E',CH.spName+(CH.sp?'に変身（無敵）':'：超巨大な嵐の玉を投げる')],['jump','ジャンプ','Space','空中でもう一度。移動は '+(MOB?'スティック':'WASD・矢印キー')],['pound','回避・ドスン','K','敵が光ったら回避！ ギリギリで反撃タイム']].map(q=>'<div><i class="ic" style="background-image:var(--b-'+q[0]+')"></i><span><dt>'+q[1]+(q[2]?'<kbd>'+q[2]+'</kbd>':'')+'</dt><dd>'+q[3]+'</dd></span></div>').join('')+'</dl>'
  +'<button class="go" id="go">PRESS START</button>');
  for(const b of document.querySelectorAll('.chs button'))b.addEventListener('click',()=>{setChar(+b.dataset.i);showTitle()});
 }
@@ -1543,8 +1554,8 @@ function stepBoss37(b,dt,t){b.p.y=b.top;b.g.position.copy(b.p);
  if(on){if(rnd()<dt*8)sfx('beam');shake=Math.max(shake,0.15);const x=P.pos.x-b.p.x,z=P.pos.z-b.p.z,al=x*Math.sin(a)+z*Math.cos(a);if(al>0&&al<30&&Math.abs(x*Math.cos(a)-z*Math.sin(a))<0.8&&P.pos.y<b.top+1.2)hurt(x,z)}
  if(T>N*1.7+0.2){lvl.remove(b.las);b.las=null;bossTire(b)}}
 bossDmg=(f=>function(a,d){const b=boss;if(!b||b.state==='dead'||!bossOn||b.state==='rage'||b.nr||(d&&b.inv>0))return;
- const weak=b.state==='tired';a*=weak?1.5:0.4;if(P.spT>0)a*=0.7;
- if(d&&!weak&&(b.gT||0)<GT.value){b.gT=GT.value+1.2;popText(v(b.p.x,b.top+3.5,b.p.z),'硬い！','#c8c8d8')}
+ const weak=b.state==='tired';a*=weak?1.5:JT>0?1:0.4;if(P.spT>0)a*=0.7;
+ if(d&&!weak&&JT<=0&&(b.gT||0)<GT.value){b.gT=GT.value+1.2;popText(v(b.p.x,b.top+3.5,b.p.z),'硬い！','#c8c8d8')}
  const cap=b.hp-b.max*(3-b.ph)/3;if(b.ph<3&&a>=cap){f(Math.max(0,cap),d);b.ph++;if(b.air)b.nr=true;else bossRage(b)}else {if(b.hp-a<=0){bossCalm(b);for(const e of enemies)if(!e.upd)e.hp=1}f(a,d)}})(bossDmg);
 respawn=(f=>function(){const b=boss&&boss.state!=='dead'?boss:null;f();resetChase();if(!b)return;bossCalm(b);b.air=false;b.nr=false;b.jc=0;b.t=0;b.thrown=0;b.p.set(0,b.top,-528);b.g.position.copy(b.p);
  if(bossOn){b.state='idle';b.hp=b.max*(4-b.ph)/3}else {b.state='wait';b.hp=b.max;b.ph=1;b.rage=false}})(respawn);
@@ -1578,6 +1589,59 @@ function placeTraps(){
  battle(0,6,-262,5,[[['hinoko',-5,-4],['hinoko',5,-4],['houdai',0,-6]],[['tate',-5,-4],['tate',5,-4],['bat',0,-5],['mamoribi',0,-6]]],[[0,-254.4,26,0.6],[0,-269.6,26,0.6]])}
 buildLevel=(f=>function(){RIFTS.length=0;TS.t=0;TRAPS.length=0;CHASE=null;f();boss.ph=1;placeTraps()})(buildLevel);
 function stepFX37(dt){if(state!=='play')return;stepAI(dt);stepTraps(dt)}
+// ================= ジャスト回避と戦い方ランク =================
+let JT=0,TRAPF=false;const JSLOW=0.25;
+const RK=[['D','#9aa6c8',''],['C','#7ad0ff','いいぞ'],['B','#6affb0','その調子'],['A','#ffe27a','すごい'],['S','#ffb03a','スタイリッシュ'],['SS','#ff7a3a','無双'],['SSS','#ff4a8a','竜翔乱舞']],RKV=[0,70,160,270,400,540,690,800];
+const STY={};function styReset(){Object.assign(STY,{v:0,r:0,max:0,idle:9,last:'',prev:'',rep:0,cur:'',pid:0,hid:-1,just:0,dmg:0,t:0})}styReset();
+function styTech(id){STY.cur=P.ability+id;STY.pid++}
+function styAdd(x){STY.v=clamp(STY.v+x,0,800);if(x>0)STY.idle=0}
+function styHit(kill){const s=STY;let g=4;if(s.hid!==s.pid){s.hid=s.pid;if(s.cur===s.last)s.rep++;else {g=s.cur===s.prev?1:1.45;s.prev=s.last;s.last=s.cur;s.rep=0}g=22*(s.rep?Math.max(0.12,1-0.28*s.rep):g)}
+ if(kill)g+=8;if(JT>0)g*=1.5;styAdd(g);if(P.spT<=0)P.sp=Math.min(1,P.sp+0.005*s.r);if(kill&&s.r)addScore(40*s.r)}
+function comboUp(){combo++;comboT=2.4;if(combo>=2){const el=$('combo');$('comboN').textContent=combo;el.classList.add('on');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+onKill=(f=>function(p){f(p);styHit(true)})(onKill);
+hitHP=(f=>function(e,n){if(!e.alive||e.hinv>0)return;const h=e.hp;if(JT>0){n+=1;popText(v(e.p.x+1.3,e.p.y+0.5,e.p.z),'反撃！','#8af4ff')}f(e,n);if(e.alive&&e.hp<h){styHit(false);comboUp()}})(hitHP);
+bossDmg=(f=>function(a,d){const b=boss,h=b?b.hp:0;f(a,d);if(d&&b&&b.hp<h){styHit(false);comboUp()}})(bossDmg);
+// どの技を出したかを覚える（同じ技が続くとランクが上がりにくい）
+atkPress=(f=>function(){if(state==='play')styTech('J');f()})(atkPress);
+atkRelease=(f=>function(){if(P.atk&&P.atkT>=0.5)styTech('L');f()})(atkRelease);
+atk2Press=(f=>function(){if(state==='play'&&!P.pound&&A2.cd<=0)styTech('H');f()})(atk2Press);
+saPress=(f=>function(){if(state==='play'&&!P.pound&&P.saCD<=0&&SA.f)styTech('Q');f()})(saPress);
+saRelease=(f=>function(){if(P.saH&&P.saCD<=0)styTech(P.saH>=0.45?'R':'Q');f()})(saRelease);
+// 回避：地上のドスンボタン。出だしは無敵、ギリギリなら反撃タイム
+poundPress=(f=>function(){if(state!=='play')return;const g=(P.ground||P.coyote>0)&&P.slideT<=0;if(g){const [x,z]=saDir();P.face=Math.atan2(x,z);P.lock=0}if(g||P.pound===0)styTech('K');f();
+ if(g&&P.slideT>0){ghostFX(CH.col.eye,0.3);if(!(P.dgCD>0)){P.dgT=0.34;P.dgCD=0.75;P.dgOk=true;if(dgThreat())justDodge()}}})(poundPress);
+function dgThreat(){const x=P.pos.x,y=P.pos.y,z=P.pos.z;
+ for(const e of enemies){if(!e.alive||stopped(e.p)||Math.abs(e.p.y-y)>3.2)continue;const d=Math.hypot(e.p.x-x,e.p.z-z);if(d<4.4&&(e.ai==='act'||e.ai==='tel'&&e.at>0.36||e.st==='dive'))return true}
+ for(const b of EB){if(b.fr||b.par!==lvl)continue;const p=b.m.position,dx=x-p.x,dz=z-p.z;if(Math.hypot(dx,dz)<3.6&&Math.abs(p.y-y-0.8)<2&&dx*b.vel.x+dz*b.vel.z>0)return true}
+ for(const r of rocks)if(r.state==='fly'&&r.m.position.distanceTo(P.pos)<4)return true;
+ return false}
+function justDodge(){if(!P.dgOk||P.spT>0)return;P.dgOk=false;JT=2.2;STY.just++;styAdd(75);P.blinkInv=Math.max(P.blinkInv,0.7);P.sp=Math.min(1,P.sp+0.12);A2.cd=Math.min(A2.cd,0.2);P.saCD=Math.min(P.saCD,0.2);
+ sfx('warp');sfx('ready');popText(v(P.pos.x,P.pos.y+2.4,P.pos.z),'ジャスト回避！','#8af4ff',true);ghostFX('#8af4ff',0.7);impact('#8ad8ff',0.6);chroma=Math.max(chroma,1);fovKick=Math.max(fovKick,0.5);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,2.4);waveFX(P.pos,1.8,0.6,0.7);flashL(P.pos,'#8af4ff',6,0.4);sparkFX(P.pos,'#8af4ff',12,14)}
+hurt=(f=>function(x,z,n=1){if(P.dgT>0&&n<2&&state==='play'){if(!TRAPF&&!(boss&&bossOn&&boss.state==='idle'&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<boss.r+1))justDodge();return}
+ const h=P.hearts;f(x,z,n);if(P.hearts<h){STY.dmg+=h-P.hearts;styAdd(-260);STY.rep=0;JT=0}})(hurt);
+// 攻撃の直前に光る合図
+const glGeo=(()=>{const s=new THREE.Shape();for(let i=0;i<8;i++){const a=i/8*6.2832,r=i%2?0.1:i%4?0.55:1.3,x=Math.cos(a)*r,y=Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y)}return new THREE.ShapeGeometry(s)})();
+let glHint=false;function glint(x,y,z,S=1){const m=new THREE.Mesh(glGeo,new THREE.MeshBasicMaterial({color:lin('#fff0c0').multiplyScalar(2.6),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));m.position.set(x,y,z);m.renderOrder=9;sfx('charge');
+ tfx(m,0.34,(o,k)=>{o.lookAt(cam.position);o.rotateZ(k*1.2);o.scale.setScalar(S*Math.sin(Math.PI*Math.min(1,k*0.9+0.1))+0.01);o.material.opacity=1-k*k});
+ if(!glHint){glHint=true;toast('敵が光ったら '+(MOB?'回避ボタン！':'K で回避！'))}}
+// 反撃タイムのあいだ、敵・弾・罠だけ遅くなる
+const jdt=dt=>JT>0?dt*JSLOW:dt;
+stepAI=(f=>function(dt){const q=jdt(dt);if(JT>0)for(const e of enemies)if(e.hinv>0)e.hinv-=dt-q;f(q);
+ for(const e of enemies){if(!e.alive)continue;const w=e.ai==='tel'&&e.at>0.28||e.st==='aim'&&e.t>0.22;if(w&&!e.gl)glint(e.p.x,e.p.y+e.h+0.1,e.p.z,e.big?2:1);e.gl=w}
+ if(boss&&bossOn&&boss.state!==boss.gs){boss.gs=boss.state;if(['jump','quake','throw','rain','laser'].includes(boss.state))glint(boss.p.x,boss.p.y+boss.h+0.4,boss.p.z,2.6)}})(stepAI);
+stepTraps=(f=>function(dt){TRAPF=true;f(jdt(dt));TRAPF=false})(stepTraps);
+stepEB=(f=>function(dt){f(jdt(dt))})(stepEB);stepHard=(f=>function(dt){f(jdt(dt))})(stepHard);
+const rkEl=$('rank'),rkB=rkEl.children[0],rkI=rkEl.children[1].firstElementChild,rkT=rkEl.children[2],jsEl=$('just'),pdEl=$('tPound');
+function stepSty(rdt,dt){const s=STY,play=state==='play';P.dgT=Math.max(0,(P.dgT||0)-dt);P.dgCD=Math.max(0,(P.dgCD||0)-dt);if(play)JT=Math.max(0,JT-rdt);else if(state!=='pick')JT=0;
+ if(play){s.idle+=dt;s.t+=dt;if(s.idle>1.8)s.v=Math.max(0,s.v-(16+s.v*0.06)*dt)}
+ let r=0;while(r<6&&s.v>=RKV[r+1])r++;if(r<s.r&&s.v>RKV[s.r]-12)r=s.r;
+ if(r!==s.r){if(r>s.r){rkEl.classList.remove('up');void rkEl.offsetWidth;rkEl.classList.add('up');if(r>=4){sfx('mode');impact(RK[r][1],0.35)}else sfx('charge')}s.r=r;s.max=Math.max(s.max,r);rkB.textContent=RK[r][0];rkEl.style.setProperty('--rc',RK[r][1])}
+ rkEl.classList.toggle('on',play&&s.v>6);rkI.style.width=clamp((s.v-RKV[r])/(RKV[r+1]-RKV[r]),0,1)*100+'%';
+ const t=s.rep>=3&&s.idle<2?'ちがう技も！':RK[r][2];if(rkT.textContent!==t)rkT.textContent=t;jsEl.classList.toggle('on',JT>0);
+ const n=P.ground||P.coyote>0?'回避':'ドスン';if(MOB&&play&&pdEl.textContent!==n)pdEl.textContent=n}
+beginGame=(f=>function(){styReset();JT=0;f()})(beginGame);respawn=(f=>function(){f();JT=0;P.dgT=P.dgCD=0;STY.v=0})(respawn);
+// 総合評価：戦い方40・回避20・被ダメージ25・時間15
+function styGrade(){const s=STY,p=s.max/6*40+Math.min(20,s.just*2.5)+Math.max(0,25-s.dmg*3)+clamp((time-200)/400,0,1)*15;return p>=85?['S','#ffb03a']:p>=68?['A','#ffe27a']:p>=48?['B','#6affb0']:['C','#7ad0ff']}
 // ================= 特技（Q）：短押し＝時空手裏剣／長押し＝大時空手裏剣 =================
 function saPress(){if(state!=='play'||P.saCD>0||P.pound)return;if(SA.f){P.saCD=SA.cd*UP.cd;cast(SA);return}P.saH=0.001}
 // 狙いを付けて技を出す（アーサーの技と、攻撃2）
@@ -2393,7 +2457,8 @@ else if(P.pound===0){
    if(boss&&Math.hypot(boss.p.x-P.pos.x,boss.p.z-P.pos.z)<boss.r+0.8)bossDmg(1,true);
   }
  }
- // 敵
+ // 敵（反撃タイム中は遅い）
+ const pdt=dt;dt=jdt(dt);if(JT>0&&boss)boss.inv=Math.max(0,boss.inv-(pdt-dt));
  for(const e of enemies){
   if(e.die){e.die+=dt;e.g.scale.set(1+e.die*2,Math.max(0.05,1-e.die*4),1+e.die*2);if(e.die>0.4&&e.g.parent)lvl.remove(e.g);continue}
   if(!e.alive)continue;
@@ -2434,6 +2499,7 @@ else if(P.pound===0){
    if(Math.hypot(dx,dz)<e.r+HW&&P.pos.y<e.p.y+e.h&&P.pos.y+HH>e.p.y)enemyContact(e,dx,dz);
   }
  }
+ dt=pdt;
  // 時空ねじれ（引き寄せ）
  const VR=8,VL=2.2;
  for(const w of vortices){
@@ -2460,6 +2526,7 @@ else if(P.pound===0){
  }
  for(let i=vortices.length-1;i>=0;i--)if(vortices[i].dead)vortices.splice(i,1);
  // ボス
+ dt=jdt(pdt);
  if(boss){
   const b=boss;b.inv=Math.max(0,b.inv-dt);b.flash=Math.max(0,b.flash-dt*4);
   {const rg=b.rage?0.28+0.18*Math.sin(t*6):0;for(const m of b.mats)m.emissive.setRGB(b.flash*0.8+rg,b.flash*0.1+rg*0.15,b.flash*0.1)}
@@ -2546,6 +2613,7 @@ else if(b.state!=='tired')hurt(tp.x-b.p.x,tp.z-b.p.z);
  }
  for(let i=rocks.length-1;i>=0;i--)if(rocks[i].dead)rocks.splice(i,1);
  // 取るもの
+ dt=pdt;
  const cx=P.pos.x,cy=P.pos.y+0.55,cz=P.pos.z;
  for(const c of coins){if(c.taken)continue;c.m.rotation.y=t*3;
   if(play&&Math.hypot(c.m.position.x-cx,c.m.position.y-cy,c.m.position.z-cz)<0.95){c.taken=true;lvl.remove(c.m);gotCoin();burst(c.m.position,8,3,2,0.3)}}
@@ -2615,7 +2683,7 @@ else if(state==='title'){hero.rotation.y=Math.sin(t*0.6)*0.6;hero.rotation.z=0}
  for(const f of flights){f.t+=rdt;f.L.intensity=f.t<f.d?f.I*(1-f.t/f.d):0}
  for(const g of ghosts){if(!g.w)continue;g.t+=rdt;const k=g.t/g.d;if(k>=1){scene.remove(g.w);g.w=null;continue}g.m.uniforms.uA.value=0.9*(1-k);g.w.scale.setScalar(1+k*0.15)}
  for(let i=slashes.length-1;i>=0;i--){const q=slashes[i];q.t+=rdt;const k=q.t/0.28;if(k>=1){scene.remove(q.m);q.m.material.dispose();slashes.splice(i,1);continue}q.m.material.uniforms.uA.value=1-k;q.m.scale.y=1.1*q.w*(1-k*0.7)}
- stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX34(dt);stepHard(dt);stepFX37(dt);if(state==='play')stepAtk2(dt)
+ stepParticles(dt);stepFX(dt,rdt);stepX(dt,state==='play');stepFX25(dt);stepFX26(dt);stepFX34(dt);stepHard(dt);stepFX37(dt);stepSty(rdt,dt);if(state==='play')stepAtk2(dt)
  // カメラ
  shake=Math.max(0,shake-dt*2);
  const arena=bossOn&&boss&&boss.state!=='dead'||P.pos.z<-505;
@@ -2670,8 +2738,8 @@ function showClear(){
  const tb=Math.ceil(time)*10,eg=eggN.filter(Boolean).length,total=score+tb;
  score=total;st.best=Math.max(st.best,total);save();
  card(`<p class="eyebrow">${CH.title} ${CH.name}</p><h2>STAGE CLEAR</h2>
- <div class="res"><span>コイン</span><b>${coinN}</b><span>竜晶</span><b>${eg} / 3</b><span>タイムボーナス</span><b>+${tb}</b></div>
- <div class="total">${total}</div><p>ベスト ${st.best}</p><button class="go" id="go">RETRY</button><button id="chg">キャラを変える</button>`);
+ <div class="res"><span>コイン</span><b>${coinN}</b><span>竜晶</span><b>${eg} / 3</b><span>タイムボーナス</span><b>+${tb}</b><span>最高ランク</span><b>${RK[STY.max][0]}</b><span>ジャスト回避</span><b>${STY.just} 回</b><span>受けたダメージ</span><b>${STY.dmg}</b></div>
+ <div class="total">${total}<em style="--rc:${styGrade()[1]}"><small>総合評価</small>${styGrade()[0]}</em></div><p>ベスト ${st.best}</p><button class="go" id="go">RETRY</button><button id="chg">キャラを変える</button>`);
 }
 function showOver(){
  st.best=Math.max(st.best,score);save();
