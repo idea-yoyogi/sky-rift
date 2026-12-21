@@ -1493,13 +1493,25 @@ var yBlade=null;const yGlow=new THREE.MeshBasicMaterial({color:lin('#ffcf6a').mu
    mk(Sp(0.088,12,10),fo,g,0,-0.27,0.005,0,0,0,1,1.05,0.75);const G=x>0;for(let i=0;i<4;i++){const a=(i-1.5)*0.045;if(G){mk(Sp(0.03,8,6),fo,g,a,-0.315,0.07,0,0,0,0.8,1.1,1.3);const c=Cn(0.015,0.05,5);mk(c,fc,g,a,-0.285,0.115,2.6)}else{mk(limb(0.026,0.022,0.1,7),fo,g,a*1.15,-0.33,0.02,-0.35,0,a*3);const c=Cn(0.019,0.09,5);mk(c,fc,g,a*1.65,-0.47,0.075,Math.PI-0.5,0,a*2)}}
    mk(limb(0.028,0.022,0.08,7),fo,g,-0.075*x,-0.25,0.03,-0.5,0,-0.7*x)});q.userData.f=f;return q});
  const bl=YX.db=new THREE.Group();bl.position.set(0,-0.3,0.035);bl.rotation.order='YXZ';YX.da[0].userData.f.add(bl);{const c=yBlade.clone();c.visible=true;c.position.set(0,0,0.06);c.rotation.set(0,0,0);const bm=hmB('#2c2a36',{roughness:0.2,metalness:0.7,emissive:lin('#14121e'),emissiveIntensity:0.6});c.traverse(o=>{if(o.isMesh&&o.material===st)o.material=bm});bl.add(c)}
+ // 天球の輪：体のまわりを三つの輪と星が回り、足元に時計の文字盤が開く。長い針が変身の残り時間を指す
+ {const X=YX.sk=new THREE.Group(),c=new THREE.Group(),G1=hmG('#ffc83c',1.35),G2=hmG('#fff0b0',1.5),BL=hmG('#8fdcff',1.6),OH=new THREE.OctahedronGeometry(1,0),fx=Math.PI/2;X.visible=false;scene.add(X);c.position.set(0,1,-0.1);X.add(c);
+  const bk=(p,f)=>{const g=bake(p,f);g.traverse(o=>{o.castShadow=false});return g};
+  YX.rg=[[1.62,fx+0.3,0.26,0.75,36,[[1.1,0.15,G1],[4.1,0.09,BL]],0],[1.42,fx+0.5,-0.42,0.6,30,[[5.2,0.12,G2],[2.3,0.075,G1]],0],[1.5,0.05,0,0.7,36,[[0.55,0.13,G1],[5.4,0.1,BL]],-0.55]].map(([R,rx,rz,k,n,st,z])=>{const w=new THREE.Group(),q=new THREE.Group();w.rotation.set(rx,0,rz);w.position.z=z;w.add(q);c.add(w);
+   bk(q,g=>{const e=new THREE.TorusGeometry(R,0.045*k,6,84);e.scale(1,1,2.2);mk(e,gg,g);for(let i=0;i<n;i++){const a=i/n*6.283,m=i%3===0;mk(m?OH:Bx(2,2,2),m?G2:G1,g,Math.sin(a)*R,Math.cos(a)*R,0,0,0,-a,m?0.055:0.01,m?0.05:0.036*k,m?0.09:0.1*k)}for(const [a,s,m] of st){const o=new THREE.Group();o.position.set(Math.sin(a)*R,Math.cos(a)*R,0);g.add(o);mk(Sp(s,18,12),m,o);if(s>0.1)mk(Tr(s*1.65,s*0.14,6,30),gg,o,0,0,0,1.1,0.4)}});return q});
+  const hand=(L,w,m)=>{const p=new THREE.Group();p.position.set(0,0.2,-0.62);c.add(p);bk(p,g=>{const s=new THREE.Shape();s.moveTo(-w*0.3,0);s.lineTo(-w*0.35,L*0.28);s.lineTo(-w,L*0.42);s.lineTo(0,L);s.lineTo(w,L*0.42);s.lineTo(w*0.35,L*0.28);s.lineTo(w*0.3,0);s.closePath();const e=new THREE.ExtrudeGeometry(s,{depth:0.02,bevelEnabled:false}),f=e.clone();mk(e,gg,g,0,0,-0.01);f.scale(0.6,0.86,1.5);mk(f,m,g,0,L*0.07,-0.015)});return p};
+  YX.hn=[hand(1.3,0.1,G1),hand(0.95,0.1,G2)];
+  const f=YX.fd=new THREE.Group();f.rotation.x=-fx;f.position.y=0.03;X.add(f);bk(f,g=>{const R=1.25;mk(Tr(R,0.016,6,72),gg,g);mk(Tr(R*0.8,0.007,5,64),G1,g);mk(Tr(R*0.42,0.006,5,44),G1,g);for(let i=0;i<60;i++){const a=i/60*6.283,m=i%5===0;mk(m?OH:Bx(2,2,2),m?G2:G1,g,Math.sin(a)*R*0.9,Math.cos(a)*R*0.9,0,0,0,-a,m?0.03:0.007,m?0.08:0.026,0.012)}});
+  YX.sa=0;YX.so=0;YX.skU=(o)=>{const dt=clamp(o-YX.so,0,0.05),e=YXG-YX.gt,sw=YX.sw<0.4||YX.sp>0,k=clamp(e/0.55,0,1),b=1-Math.pow(1-k,3),q=Math.min(1,YX.k);YX.so=o;YX.sa+=dt*(0.55+(sw?3.2:0)+Math.max(0,1.2-e)*7);
+   X.position.copy(hero.position);X.rotation.y=hero.rotation.y;X.scale.setScalar(Math.max(0.01,hero.scale.x*0.92*q*(1.9-0.9*b)));
+   YX.rg.forEach((g,i)=>{g.rotation.z=YX.sa*[1,-1.35,0.6][i]});c.rotation.z=0.05*Math.sin(o*1.1);c.rotation.x=0.04*Math.sin(o*0.9);
+   YX.hn[0].rotation.z=clamp(YX.gt/YXG,0,1)*6.283;YX.hn[1].rotation.z=-YX.sa*0.8;f.visible=!!P.ground;f.rotation.z=-YX.sa*0.5}}
  YX.tg=(Q,on)=>{for(const o of [Q.b,Q.h,Q.t,...Q.a,...Q.l,...Q.w])o.visible=on}}
 const yGlowF=lin('#ffcf6a').multiplyScalar(1.6);let yFx=false;
 const fxA=arcM.clone();fxA.fragmentShader=fxA.fragmentShader.replace('vec3(.2,.1,.95)','vec3(.85,.42,.05)').replace('vec3(2.1,1.45,.42)','vec3(2.1,1.45,.42)').replace('vec3(.55,.35,1.5)','vec3(1.5,1.2,.7)').replace('vec3(.006,.005,.022)*b','vec3(.012,.01,.012)*b');fxA.userData.own=1;const yArcM=()=>(YX.fx?fxA:arcM).clone();
 arms.forEach(a=>a.rotation.order='YXZ');
 const yOff=[...wings,tailG];
 crestA.push(o=>{const on=P.ability==='musha'&&state!=='title',k=YX.k,vis=k>0.03;flameM.uniforms.uT.value=o;hero.scale.setScalar(1+0.7*k);
- for(const g of YX.parts){g.visible=vis;g.scale.setScalar(1+(1-Math.min(1,k))*1.8)}{const fx=vis&&!!YX.fx;if(fx!==yFx){yFx=fx;YX.D.visible=fx;if(CH===CHS[0])YX.tg(YR,!fx)}if(fx)for(const g of YX.parts)g.visible=false;YX.fl.visible=vis&&!fx;YX.f2.visible=fx;YX.cr.visible=vis&&!fx;YX.fm.uniforms.uT.value=o;YX.f2.scale.setScalar(Math.max(0.01,k))}YX.fl.scale.setScalar(Math.max(0.01,k));yAura.visible=!vis&&CH===CHS[0];for(const g of yOff)g.visible=!vis;
+ for(const g of YX.parts){g.visible=vis;g.scale.setScalar(1+(1-Math.min(1,k))*1.8)}{const fx=vis&&!!YX.fx;if(fx!==yFx){yFx=fx;YX.D.visible=fx;if(CH===CHS[0])YX.tg(YR,!fx)}if(fx)for(const g of YX.parts)g.visible=false;YX.fl.visible=vis&&!fx;YX.f2.visible=fx;YX.sk.visible=fx;if(fx)YX.skU(o);YX.cr.visible=vis&&!fx;YX.fm.uniforms.uT.value=o;YX.f2.scale.setScalar(Math.max(0.01,k))}YX.fl.scale.setScalar(Math.max(0.01,k));yAura.visible=!vis&&CH===CHS[0];for(const g of yOff)g.visible=!vis;
  if(!vis){arms[0].rotation.y=arms[1].rotation.y=0;return}
  if(yFx){foxPose(o);return}
  // 構え：刀を肩の横に立てる。斬るときは腕を伸ばして振り抜く
