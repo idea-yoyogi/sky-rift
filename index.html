@@ -260,7 +260,7 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  <span><b>アーサー</b>（聖剣の獅子王）：J 次元穿（四方から黒い槍が突き刺さる）／長押し 蒼霊斬（蒼い巨神の上半身をまとって斬る。離さず2秒持ち続けると、12秒間「完全体」の巨神に変身。巨神の間は、空中でジャンプを押し続けると高さを保って飛べる。無敵ではない）。攻撃すると蒼いオーラをまとう。Q 次元牢（立方体に閉じこめて押しつぶす）。H 断界剣（空から巨大な剣を落とす）</span>
  <span><b>ヒスイ</b>（蒼炎の不死鳥）：J 炎爪（踏みこむ三段蹴り）。Q 炎羽（敵を追う七枚の羽）。H 再生の炎（体力を1回復し、まわりの敵を焼く）。空中ジャンプが7回でき、ゆっくり滑空する</span>
  <span><b>ソウガ</b>（蒼雲の龍）：J 焔球（敵を追う火の玉。三発目は大爆発）。Q 龍巻（敵を吸い寄せて進む）。H 天雷（まわりの敵に次々と落雷）。空中ジャンプ5回</span>
- <span><b>シナト</b>（嵐の猫）：J 旋風玉／長押し 風刃手裏剣（ためるほど大玉→惑星→覇獣玉・風刃手裏剣へ。最大まで4秒。離さず5秒まで持ち続けると、12秒間「金炎天衣」に変身。J 金炎の腕／長押し 金の覇獣玉）。さらに3秒持ち続けると「陽輪天衣」に変身（J 黒棍の三連撃と、敵を追う黒曜珠／長押し 陽輪・覇獣玉手裏剣）。どちらも無敵ではない）。Q 風分身（三体が突撃）。H 旋風輪（六枚の風刃が広がる）。足が速く、空中ジャンプ6回</span>
+ <span><b>シナト</b>（嵐の猫）：J 旋風玉／長押し 風刃手裏剣（ためるほど大玉→惑星→覇獣玉・風刃手裏剣へ。最大まで4秒。離さず5秒まで持ち続けると、12秒間「金炎天衣」に変身。J 金炎の腕／長押し 金の覇獣玉）。さらに3秒持ち続けると「陽輪天衣」に変身（J 黒棍の三連撃と、敵を追う黒曜珠／長押し 陽輪・覇獣玉手裏剣）。どちらも無敵ではない）。Q 風分身（三体が突撃）。H 分身コイン集め（分身が近くのコインを拾ってくる）。足が速く、空中ジャンプ6回</span>
  <span><b>次元の跡</b>：時空手裏剣の歪みと、アーサーの断界剣はその場に残り、触れた敵を傷つけ続ける。上限（手裏剣24・大手裏剣10・大剣5）を超えると古いものから消える</span>
  <span><b>ステージ2 雷雲の空中要塞</b>：丸い印に雷が落ちる（敵にも当たる）。光る床は点滅のあと放電する。突風で横に流される。光の柱に入ると空へ舞い上がる。ボスは雷鎧王ヴォルグ</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
@@ -306,7 +306,7 @@ const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時�
  {name:'ソウガ',title:'蒼雲の龍',main:'ryu',sp:'ryuou',spName:'大龍王',spDur:11,spd:7.5,jump:12,puffs:5,glide:2,hp:5,cs:5,col:{eye:'#ff8a5a'},end:'#ff7a3a',drop:()=>ryDrop(),kt:['J 焔球（三発目は大爆発）','Q 龍巻（敵を吸い寄せて進む）'],on:()=>ryOnFX(),
   j:{n:'焔球',cd:0.46,f:ryBall},sa:{n:'龍巻',d:'敵を吸い寄せて進む',cd:3.4,f:ryTwist},a2:{n:'天雷',cd:5.5,f:ryThunder}},
  {name:'シナト',title:'嵐の猫',main:'wind',spName:'天嵐大玉',spDur:3.6,spd:8.8,jump:12.4,puffs:6,hp:4,cs:5,col:{eye:'#5ab4ff'},end:'#ffc83a',drop:()=>snDrop(),kt:['J 旋風玉／長押し 風刃手裏剣（最大で覇獣玉。持ち続けると金炎天衣、さらに陽輪天衣に変身）','Q 風分身（三体が突撃）'],on:()=>snUlt(),
-  sa:{n:'風分身',d:'三体が突撃',cd:2.8,f:snClones},a2:{n:'旋風輪',cd:3,f:snRing}}];
+  sa:{n:'風分身',d:'三体が突撃',cd:2.8,f:snClones},a2:{n:'分身コイン集め',cd:3,f:()=>snFetch()}}];
 let CH=CHS[0],YR=null,AR=null,NR=null,aAura=null,hAura=null,sAura=null,nAura=null;
 function setChar(i){CH=CHS[i];SA=CH.sa;[YR,AR,null,null,NR].forEach((R,k)=>{if(R)for(const g of [R.b,R.h,R.t,...R.a,...R.l,...R.w])g.visible=k===i});aAura.visible=i===1;hAura.visible=i===2;sAura.visible=i===3;nAura.visible=i===4;yAura.visible=i===0;HERO.c.value.copy(lin(CH.col.eye)).multiplyScalar(0.3);HERO.g.value.copy(lin(CH.col.eye)).multiplyScalar(1.6);$('a2N').textContent=CH.a2.n;if(AC)clearHold();setAbility(CH.main)}
 // ================= シーン =================
@@ -2424,30 +2424,23 @@ const snNC=new THREE.MeshBasicMaterial({color:lin('#05081a')});
 const snSpin=(g,dt)=>{g.userData.sp.rotation.y+=dt*24;g.userData.a.rotation.x+=dt*13;g.userData.a.rotation.y+=dt*17};
 {const R=NR=rig(),NC={bl:'#2456b8',dk:'#12254e',wh:'#fff6ea',tq:'#5ac0ff',gd:'#ffc23a'},S=(r,a=14,b=10)=>new THREE.SphereGeometry(r,a,b),C=(r,h,k=5)=>new THREE.ConeGeometry(r,h,k);
  // 風の忍：濃紺の装束と口布、水色の籠手、両手に逆手の短刀、背に二本の鞘。白い襟巻きは後ろへたなびく
- {const K=KT,{L,G,GD,WT,dkI}=K,DK=L('#152c66',0.6),TQ=L('#3fc8d8',0.55,0,0.12),fur=L('#2b62cc',0.55),wS=L('#dcecff',0.2,0.4,0.15);K.base(R,{fur,bel:WT,paw:WT});
-  K.bk(R.h,h=>{K.catH(h);K.S(h,DK,0,-0.13,0.22,0.27,0.125,0.235);K.tor(h,DK,0.385,0.03,0,-0.11,0,K.FX+0.05)});K.bk(R.t,t=>K.cTail(t,fur));
-  K.bk(R.b,b=>{K.top_(b,DK,{v:TQ});K.belt(b,TQ,0.42,0.284,0.03);const t=K.tor(b,WT,0.17,0.07,0,0.8,0.02,K.FX-0.12);t.scale.set(1.1,1,1.1);for(const x of [-1,1]){const s=G(b,0.1*x,0.58,-0.31,0,0,0.7*x);K.cyl(s,dkI,0.03,0.026,0.62);for(const y of [0.3,0.1,-0.28])K.tor(s,GD,0.031,0.01,0,y,0,K.FX)}});
-  R.a.forEach((a,i)=>K.bk(a,g=>{K.sleeve(g,DK,0.1,0.13,0);K.gaunt(g,TQ,DK);K.katana(G(g,0,-0.29,0.01,2.35,0,i?0.35:-0.35),0.6,wS,GD,TQ)}));R.l.forEach(l=>K.bk(l,g=>{K.cyl(g,DK,0.125,0.105,0.17,0,-0.09,0);K.tor(g,TQ,0.105,0.012,0,-0.17,0,K.FX)}))}
- // 猫の顔：耳・口もと・鼻・ひげ（通常と変身で共通）
- const cat=(h,ma,mi,mw,mn,mb)=>{for(const x of [-1,1]){const e=new THREE.Group();e.position.set(0.215*x,0.27,-0.02);e.rotation.set(-0.08,0.25*x,-0.3*x);h.add(e);const a=Cn(0.15,0.34,4);a.rotateY(0.785);a.translate(0,0.13,0);mk(a,ma,e,0,0,0,0,0,0,1,1,0.55);const b=Cn(0.1,0.24,4);b.rotateY(0.785);b.translate(0,0.115,0);mk(b,mi,e,0,0,0.04,0,0,0,1,1,0.5);
-  mk(Sp(0.08,12,10),mw,h,0.06*x,-0.115,0.355,0,0,0,1.05,0.82,0.8);for(let k=0;k<2;k++)noSh(mk(Bx(0.24,0.009,0.009),mb,h,0.25*x,-0.1-k*0.045,0.33,0,0.75*x,(0.1-k*0.22)*x))}
-  mk(Sp(0.036,10,8),mn,h,0,-0.07,0.425,0,0,0,1.25,0.8,0.8)},pk=hmB('#ff9ab0'),paw=(p,m,m2,y,z)=>{mk(Sp(0.075,12,9),m,p,0,y,z,0,0,0,1.05,0.75,1.25);for(const a of [-1,0,1])mk(Sp(0.027,8,6),m2,p,a*0.04,y-0.005,z+0.078)},tail=(p,m,m2,w)=>{const c=new THREE.CatmullRomCurve3([v(0,0,0),v(0.04,0.02,-0.2),v(0.1,0.16,-0.38),v(0.08,0.4,-0.44),v(-0.04,0.56,-0.36)]);mk(new THREE.TubeGeometry(c,24,w,8),m,p);mk(Sp(w*1.25,10,8),m2,p,-0.04,0.57,-0.355,0,0,0,1,1.3,1)};
- const eyes=(h,c,br)=>{for(const x of [-1,1]){const e=new THREE.Group();e.position.set(0.155*x,0.06,0.338);e.rotation.set(0,0.42*x,0);h.add(e);mk(Sp(0.092,14,12),CB.eyeB,e,0,0,0,0,0,0,0.95,1.1,0.4);noSh(mk(Sp(0.072,12,10),hmG(c,1.9),e,0,-0.008,0.014,0,0,0,0.92,1.05,0.4));noSh(mk(Sp(0.044,10,8),CB.eyeB,e,0,0,0.031,0,0,0,0.42,1.4,0.4));noSh(mk(Sp(0.02,8,6),CB.eyeW,e,-0.022,0.034,0.042));mk(Bx(0.2,0.036,0.06),br,e,0.005*x,0.102,0.012,0,0,0.24*x);noSh(mk(Sp(0.05,8,6),CB.blush,h,0.285*x,-0.085,0.235,0,0.7*x,0,1,0.65,0.3))}};
+ const nj=(R,o={})=>{const K=KT,{L,G,GD,WT,dkI}=K,DK=o.dk||L('#152c66',0.6),TQ=o.tq||L('#3fc8d8',0.55,0,0.12),fur=o.fur||L('#2b62cc',0.55),sc=o.sc||WT,wS=o.wS||L('#dcecff',0.2,0.4,0.15);K.base(R,{fur,bel:o.bel||WT,paw:o.bel||WT});
+  K.bk(R.h,h=>{K.catH(h,{f:fur,d:o.d,c:o.c});K.S(h,DK,0,-0.13,0.22,0.27,0.125,0.235);K.tor(h,DK,0.385,0.03,0,-0.11,0,K.FX+0.05)});if(!o.sz)K.bk(R.t,t=>K.cTail(t,fur));
+  K.bk(R.b,b=>{K.top_(b,DK,{v:TQ});K.belt(b,TQ,0.42,0.284,0.03);const t=K.tor(b,sc,0.17,0.07,0,0.8,0.02,K.FX-0.12);t.scale.set(1.1,1,1.1);for(const x of [-1,1]){const s=G(b,0.1*x,0.58,o.sz||-0.31,0,0,0.7*x);K.cyl(s,dkI,0.03,0.026,0.62);for(const y of [0.3,0.1,-0.28])K.tor(s,GD,0.031,0.01,0,y,0,K.FX)}});
+  R.a.forEach((a,i)=>K.bk(a,g=>{K.sleeve(g,DK,0.1,0.13,0);K.gaunt(g,TQ,DK);if(!o.nk)K.katana(G(g,0,-0.29,0.01,2.35,0,i?0.35:-0.35),0.6,wS,GD,TQ)}));R.l.forEach(l=>K.bk(l,g=>{K.cyl(g,DK,0.125,0.105,0.17,0,-0.09,0);K.tor(g,TQ,0.105,0.012,0,-0.17,0,K.FX)}))},
+ // たなびく襟巻き
+ scf=(p,c0,c1)=>{const m=new THREE.Mesh(flameGeo([-1,1].flatMap(x=>[0,1,2].map(j=>({pw:1.6,c0,c1,ph:x*2,amp:0.2,p:t=>v(x*(0.08+0.16*t)+(j-1)*0.055*x,0.84+0.16*t+0.08*Math.sin(t*5)+(j-1)*0.05,-0.14-1.2*t),r:t=>0.05*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.7+0.28)),0.7)+0.006})))),hiF);m.frustumCulled=false;p.add(m)};
+ nj(R);
  // 風の帯と足元の風輪
  const g=nAura=aGrp(),wr=new THREE.Group();g.add(wr);for(const o of [0,Math.PI]){const pt=Array.from({length:22},(_,i)=>{const t=i/21,a=o+t*8;return v(Math.cos(a)*(0.46-t*0.06),0.12+t*1.15,Math.sin(a)*(0.46-t*0.06))});ns(mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt),60,0.011,5),o?snV:snW,wr))}
- const sf=new THREE.Mesh(flameGeo([-1,1].flatMap(x=>[0,1,2].map(j=>({pw:1.6,c0:'#ffffff',c1:'#a8e8ff',ph:x*2,amp:0.2,p:t=>v(x*(0.08+0.16*t)+(j-1)*0.055*x,0.84+0.16*t+0.08*Math.sin(t*5)+(j-1)*0.05,-0.14-1.2*t),r:t=>0.05*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.7+0.28)),0.7)+0.006})))),hiF);sf.frustumCulled=false;g.add(sf);
- // ---- 黄金の炎衣：金に輝く体、黒いすじ、炎になびく長い衣（裏は漆黒） ----
+ scf(g,'#ffffff','#a8e8ff');
+ // ---- 変身の3形態は、どれも通常の「風の忍」の装束のまま。毛並みと差し色、炎だけが変わる ----
+ // 金炎天衣：金に輝く毛並み、炎になびく長い衣（裏は漆黒）
  const F=SN.F=rig(),gl=hmB('#ffd24a',{roughness:0.55,emissive:lin('#f08a10'),emissiveIntensity:0.85}),lt=hmB('#ffe98a',{roughness:0.55,emissive:lin('#f0a020'),emissiveIntensity:0.85}),bk=new THREE.MeshBasicMaterial({color:lin('#0b070c')}),hot=hmG('#ffcf4a',1.5);
- mk(Sp(0.27,16,12),gl,F.b,0,0.5,0,0,0,0,1,1.06,0.94);mk(Sp(0.225,14,12),bk,F.b,0,0.5,0.085,0,0,0,0.98,1.12,0.84);mk(Bx(0.022,0.3,0.02),hot,F.b,0,0.62,0.262,-0.14);
- // 腹の紋：風のうず（オリジナルの三つ羽根）
- for(let i=0;i<3;i++){const a=i*2.094;mk(Tr(0.045,0.011,5,14,3.6),hot,F.b,Math.cos(a)*0.042,0.44+Math.sin(a)*0.042,0.276,0,0,a)}mk(Tr(0.108,0.011,5,28),hot,F.b,0,0.44,0.268);
- mk(Sp(0.37,18,14),gl,F.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,F.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);const or=hmB('#ff8a1a',{emissive:lin('#b04a08')});cat(F.h,gl,or,lt,or,bk);
-eyes(F.h,'#ff6a1a',bk);
+ nj(F,{fur:gl,bel:lt,d:hmB('#b04a08'),tq:hot,sc:lt,c:'#ff7a1a',sz:-0.36});scf(F.b,'#fff0a0','#ff9a1a');
  const fire=(par,Q)=>{const o=new THREE.Mesh(flameGeo(Q),hiF);o.frustumCulled=false;par.add(o);return o},sh=w=>t=>w*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.82+0.18)),0.8)+0.003,K=[];
  for(let i=0;i<9;i++){const a=(i/8-0.5)*2.5,l=0.42+0.16*Math.cos(a*1.6)+(i%2)*0.08;K.push({pw:2,c0:'#ffe27a',c1:'#ff8a14',ph:i*1.7,amp:0.06,p:t=>v(Math.sin(a)*(0.27+l*0.75*t),0.17+Math.cos(a)*(0.12+l*t),-0.04-0.28*t),r:sh(0.085)})}
  for(const x of [-1,1])K.push({pw:2,c0:'#ffe27a',c1:'#ff7a0a',ph:x*4,amp:0.12,p:t=>v(x*(0.32+0.6*t),0.02+0.2*Math.sin(t*3),-0.1-0.15*t),r:sh(0.05)});fire(F.h,K);
- for(const k of [0,1]){const x=k?-1:1;mk(limb(0.085,0.07,0.2,8),gl,F.a[k]);mk(Cn(0.12,0.22,10),gl,F.a[k],0,-0.15,0);mk(Cy(0.118,0.118,0.018,12),bk,F.a[k],0,-0.262,0);mk(Sp(0.068,10,8),lt,F.a[k],0,-0.29,0.01);mk(Bx(0.02,0.24,0.02),bk,F.a[k],0.088*x,-0.12,0);
-  mk(limb(0.1,0.07,0.16,8),gl,F.l[k]);mk(Bx(0.024,0.2,0.02),bk,F.l[k],0,-0.09,0.085);mk(limb(0.045,0.04,0.08,7),gl,F.l[k],0,-0.17,0);mk(Tr(0.048,0.013,5,14),bk,F.l[k],0,-0.2,0,flatX);paw(F.l[k],lt,lt,-0.25,0.03)}
  // 衣：前の開いた一枚布。すそは炎の形にちぎれ、表は金、裏は黒
  const cm=SN.cm=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uV:{value:0}},side:THREE.DoubleSide,vertexShader:'uniform float uT,uV;varying vec2 q;varying vec3 vN;void main(){q=uv;vec3 p=position;float w=uv.y*uv.y;p.x+=sin(uT*5.+uv.y*5.+uv.x*9.)*.07*w;p.z+=-uV*w*.75+cos(uT*4.3+uv.y*4.+uv.x*12.)*.07*w;p.y+=uV*w*.32+sin(uT*6.+uv.x*14.)*.035*w;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
   fragmentShader:'uniform float uT;varying vec2 q;varying vec3 vN;void main(){float a=abs(q.x*2.-1.),t=q.y,n=sin(q.x*31.4+1.57)*.62+sin(q.x*75.+1.)*.3,e=1.-(.74+.26*n+.02*sin(uT*9.+q.x*60.));if(t>1.-e)discard;float rim=smoothstep(.16,0.,1.-e-t)+smoothstep(.95,1.,a);'
@@ -2458,28 +2451,21 @@ eyes(F.h,'#ff6a1a',bk);
  // ---- 陽輪天衣：明るい金の長衣、漆黒の体、背に浮かぶ六つの黒曜珠、両手に黒い棍、橙の大きな炎 ----
  const Y=SN.Y=rig(),yl=hmB('#ffe04a',{roughness:0.5,emissive:lin('#f0a010'),emissiveIntensity:0.9}),yd=hmB('#1c1718',{roughness:0.6,emissive:lin('#3a2208'),emissiveIntensity:0.35}),ym=cm.clone();SN.ym=ym;
  ym.fragmentShader=ym.fragmentShader.replace('vec3(1.25,.82,.2),vec3(1.2,.36,.03)','vec3(1.35,1.02,.26),vec3(1.4,.6,.05)').replace('vec3(.01,.006,.01),max(d,f)','vec3(.02,.012,.01),smoothstep(.03,.024,abs(a-.9))').replace('else c=vec3(.012,.007,.014)','else c=vec3(.95,.4,.04)');
- mk(Sp(0.27,16,12),yd,Y.b,0,0.5,0,0,0,0,1,1.06,0.94);mk(Tr(0.262,0.03,6,28),yl,Y.b,0,0.36,0,flatX);mk(Tr(0.075,0.018,6,24),hot,Y.b,0,0.37,0.262);
- mk(Sp(0.37,18,14),yl,Y.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,Y.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);cat(Y.h,yl,yd,lt,or,bk);
-eyes(Y.h,'#ffb01a',bk);
+ nj(Y,{fur:yl,bel:lt,d:yd,tq:hot,sc:lt,c:'#ffc01a',sz:-0.36,nk:true});scf(Y.b,'#fff6b0','#ffb02a');
  {const Q=[];for(let i=0;i<11;i++){const a=(i/10-0.5)*2.7,l=0.46+0.2*Math.cos(a*1.5)+(i%2)*0.1;Q.push({pw:2.4,c0:'#fff08a',c1:'#ffa21a',ph:i*1.7,amp:0.06,p:t=>v(Math.sin(a)*(0.27+l*0.7*t),0.17+Math.cos(a)*(0.12+l*t),-0.04-0.24*t),r:sh(0.09)})}
   fire(Y.h,Q);
   // 体を包む橙の炎
   const B=[];for(let i=0;i<16;i++){const s=i%2?-1:1,u=(i>>1)/7,a=Math.PI+s*(0.5+1.5*u),H=1.75-0.75*u+0.4*((i>>1)%2);B.push({pw:1.1,c0:'#ffd84a',c1:'#ff4a08',ph:i*2.3,amp:0.2,p:t=>{const w=0.36+0.5*Math.sin(t*2.2);return v(Math.sin(a)*w*1.1+s*0.12*Math.sin(t*6+i),0.06+H*t,Math.cos(a)*w-0.08-0.1*t)},r:t=>0.006+0.085*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.85+0.15)),0.8)})}
   const bf=new THREE.Mesh(flameGeo(B),auF);bf.frustumCulled=false;bf.renderOrder=3;Y.b.add(bf)}
- for(const k of [0,1]){const x=k?-1:1;mk(limb(0.085,0.07,0.2,8),yl,Y.a[k]);mk(Cn(0.115,0.2,10),yl,Y.a[k],0,-0.12,0);mk(Cy(0.07,0.066,0.09,10),yd,Y.a[k],0,-0.23,0);mk(Sp(0.068,10,8),lt,Y.a[k],0,-0.3,0.01);
-  // 肩の紋：三つ羽根の風車
-  for(let i=0;i<3;i++){const a=i*2.094;mk(Tr(0.034,0.011,5,12,3.6),bk,Y.a[k],0.092*x,-0.03+Math.sin(a)*0.034,Math.cos(a)*0.034,0,flatX*x,a)}
+ for(const k of [0,1]){const x=k?-1:1;
   // 黒い棍
-  const s=new THREE.Group();s.position.set(0,-0.3,0.03);s.rotation.set(flatX-0.35,0,0.3*x);Y.a[k].add(s);mk(Cy(0.028,0.028,1.5,8),yd,s);for(const e of [-1,1])mk(Cy(0.034,0.034,0.07,8),hot,s,0,0.7*e,0);
-  mk(limb(0.105,0.075,0.16,8),yd,Y.l[k]);mk(limb(0.05,0.045,0.08,7),yl,Y.l[k],0,-0.17,0);paw(Y.l[k],lt,lt,-0.25,0.03)}
+  const s=new THREE.Group();s.position.set(0,-0.3,0.03);s.rotation.set(flatX-0.35,0,0.3*x);Y.a[k].add(s);mk(Cy(0.028,0.028,1.5,8),yd,s);for(const e of [-1,1])mk(Cy(0.034,0.034,0.07,8),hot,s,0,0.7*e,0)}
  // ---- 緋炎天衣（超必殺技）：淡い金の毛並み、目を走る黒いくま、緋色の短い外套、背に九つの花弁の尾 ----
  const Z=SN.Z=rig(),zl=hmB('#ffd97a',{roughness:0.55,emissive:lin('#c8781a'),emissiveIntensity:0.55}),zw=hmB('#fff3d8',{roughness:0.55,emissive:lin('#c89a5a'),emissiveIntensity:0.4}),zo=hmB('#f0702a',{roughness:0.6,emissive:lin('#a02a08'),emissiveIntensity:0.5}),zd=hmB('#1d1a20',{roughness:0.6}),zh=hmG('#ff6a4a',1.4);
- mk(Sp(0.27,16,12),zo,Z.b,0,0.5,0,0,0,0,1,1.06,0.94);mk(Sp(0.272,16,12),zd,Z.b,0,0.44,0,0,0,0,1.01,0.86,0.96);for(const y of [0.52,0.585])mk(Tr(0.268,0.014,6,28),y<0.55?zh:zd,Z.b,0,y,0,flatX);
- mk(Sp(0.37,18,14),zl,Z.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),zw,Z.h,0,-0.06,0.135,0,0,0,1.14,0.82,0.84);cat(Z.h,zl,zd,zw,zo,bk);eyes(Z.h,'#ff5a2a',bk);
+ nj(Z,{fur:zl,bel:zw,d:zd,tq:zh,sc:zo,c:'#ff5a2a',sz:-0.36});scf(Z.b,'#ffe0c0','#ff4a2a');
  // 目から耳へ走る黒いくま
  for(const x of [-1,1]){mk(Sp(1,10,8),bk,Z.h,0.175*x,0.215,0.285,-0.62,0.42*x,-0.28*x,0.026,0.125,0.014);mk(Sp(1,10,8),bk,Z.h,0.262*x,0.03,0.262,0,0.8*x,0.5*x,0.05,0.02,0.012)}
  {const Q=[];for(let i=0;i<9;i++){const a=(i/8-0.5)*2.1,l=0.36+0.16*Math.cos(a*1.5)+(i%2)*0.1;Q.push({pw:2.2,c0:'#fff6c0',c1:'#ffd23a',ph:i*1.7,amp:0.05,p:t=>v(Math.sin(a)*(0.25+l*0.6*t),0.18+Math.cos(a)*(0.12+l*t),-0.04-0.2*t),r:sh(0.085)})}fire(Z.h,Q)}
- for(const k of [0,1]){mk(limb(0.085,0.07,0.2,8),zo,Z.a[k]);mk(Cy(0.082,0.085,0.022,12),zd,Z.a[k],0,-0.15,0);mk(Cy(0.084,0.087,0.022,12),zd,Z.a[k],0,-0.195,0);mk(Sp(0.068,10,8),zw,Z.a[k],0,-0.27,0.01);mk(limb(0.105,0.08,0.18,8),zd,Z.l[k]);paw(Z.l[k],zw,zw,-0.24,0.03)}
  // 外套：緋色の肩かけ。ふちが白く燃え、左右に三本の爪あと
  const zm=SN.zm=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uV:{value:0}},side:THREE.DoubleSide,vertexShader:cm.vertexShader,fragmentShader:'varying vec2 q;varying vec3 vN;void main(){float a=abs(q.x*2.-1.),t=q.y,e=.1*(.5+.5*cos(q.x*44.));if(t>1.-e)discard;float rim=max(smoothstep(.2,.02,1.-e-t),smoothstep(.93,1.,a)),l=.8+.25*normalize(vN).y;vec3 c=mix(vec3(.95,.07,.035),vec3(1.25,.2,.1),t)*l;float k=0.;for(int i=0;i<3;i++){float x=a-.5-float(i)*.1+.08*t;k=max(k,step(.22,t)*step(t,.74)*smoothstep(.02,.014,abs(x)+.022*abs(t-.48)*2.));}c=mix(c,vec3(.03,.004,.006),k);if(!gl_FrontFacing)c=vec3(.5,.03,.02);gl_FragColor=vec4(mix(c,vec3(2.,1.05,.8),rim*.85),1.);}'});
  for(const o of [new THREE.Mesh(surf((s,t)=>{const a=Math.PI+(s-0.5)*5.3,r=0.2+0.27*Math.sin(Math.min(1,t*1.25)*1.57)+0.05*t;return[Math.sin(a)*r*1.12,0.82-0.44*t*t-0.04*t,Math.cos(a)*r]},60,12),zm),new THREE.Mesh(surf((s,t)=>{const a=Math.PI+(0.5-s)*4.4,r=0.2+0.19*t;return[Math.sin(a)*r,0.76+0.25*t*(0.7+0.3*Math.cos(a-Math.PI)),Math.cos(a)*r]},44,6),zm)]){o.frustumCulled=false;Z.b.add(o)}
@@ -2526,15 +2512,22 @@ function snDome(p,R,n,w,gold){const M=fresM(snC(gold),{a:0.8,flow:4,k:1.7,solo:t
  tfx(g,D,(o,k,dt)=>{const r=R*UP.rng*Math.sin(Math.min(1,k*4)*1.57)*(k>0.75?(1-k)*4:1);o.scale.setScalar(Math.max(0.01,r));a.rotation.y+=dt*20;a.rotation.x+=dt*13;M.uniforms.uA.value=k>0.7?(1-k)*2.6:0.8;for(let i=0;i<5;i++){const q=rnd()*6.28,h=rnd()*3.14,s=r*(0.4+rnd()*0.6);spawn(p.x+Math.cos(q)*Math.sin(h)*s,p.y+Math.cos(h)*s,p.z+Math.sin(q)*Math.sin(h)*s,-Math.sin(q)*14,0,Math.cos(q)*14,0.25,0.5,0.04,snCS(gold))}
   if(m<n&&k>=m/n*0.8+0.05){m++;a2Hit(p.x,p.y-1,p.z,R,R+1,w*(m===n?1.4:1));shake=Math.max(shake,0.15+n*0.08);sfx('slash')}})}
 // 特技：風分身。三体の分身が、旋風玉を叩きこむ
-const snCM1=new THREE.MeshStandardMaterial({color:lin('#4a90ff'),emissive:lin('#1a4ab0'),transparent:true,opacity:0.8,roughness:0.5});
 function snClones(fx,fz,G){sfx('puff');sfx('wind');ghostFX('#6ab4ff',0.4);const used=new Set(),T=[],a0=Math.atan2(fx,fz);for(let i=0;i<3;i++){const e=nearT(P.pos.x,P.pos.y,P.pos.z,20,undefined,undefined,undefined,used);if(!e)break;T.push(e);if(e===boss)break;used.add(e)}
- for(let i=0;i<3;i++){const a=a0+(i-1)*0.7,w=new THREE.Group(),b=snBall(0.42,snGd()),c=cloneSk(body,true);c.traverse(o=>{if(o.isMesh)o.material=snCM1});b.position.set(0,0.95,0.85);w.add(c,b);const f=v(P.pos.x+Math.cos(a0)*(i-1)*1.7,P.pos.y,P.pos.z-Math.sin(a0)*(i-1)*1.7),e=T.length?T[i%T.length]:null,to=v(f.x+Math.sin(a)*8,f.y,f.z+Math.cos(a)*8);w.position.copy(f);w.rotation.y=a;snGust(v(f.x,f.y+0.8,f.z),12,5);let end=false;
+ for(let i=0;i<3;i++){const a=a0+(i-1)*0.7,w=new THREE.Group(),b=snBall(0.42,snGd()),c=cloneSk(body,true);b.position.set(0,0.95,0.85);w.add(c,b);const f=v(P.pos.x+Math.cos(a0)*(i-1)*1.7,P.pos.y,P.pos.z-Math.sin(a0)*(i-1)*1.7),e=T.length?T[i%T.length]:null,to=v(f.x+Math.sin(a)*8,f.y,f.z+Math.cos(a)*8);w.position.copy(f);w.rotation.y=a;snGust(v(f.x,f.y+0.8,f.z),12,5);let end=false;
   tfx(w,0.62+i*0.08,(o,k,dt)=>{if(end)return;snSpin(b,dt);if(e&&(e===boss?boss.state!=='dead':e.alive)){const ep=e.p,d=Math.hypot(ep.x-f.x,ep.z-f.z)||1,q=Math.max(0,d-(e===boss?boss.r:0)-0.7)/d;to.set(f.x+(ep.x-f.x)*q,ep.y,f.z+(ep.z-f.z)*q)}const u=clamp((k-0.25)/0.72,0,1),s=u*u*(3-2*u);o.position.lerpVectors(f,to,s);o.position.y+=Math.sin(s*3.14)*1.7;o.rotation.y=Math.atan2(to.x-f.x,to.z-f.z);spawn(o.position.x,o.position.y+0.8,o.position.z,0,0.5,0,0.3,0.45,0.04,8);
    if(u>=1){end=true;o.visible=false;const p=v(to.x,to.y+1,to.z);snBoom(p,2.2*G,0.95);}})}}
-// 攻撃2：旋風輪。六枚の風刃が、うずを巻いて外へ広がる
-const snWheel=mergeG([[new THREE.SphereGeometry(1,8,6),mtx(0,0,0,0,0.5,0.35,0.24,0.05,0.95)]]);
-function snRing(fx,fz,G){sfx('wind');sfx('slash');sfx('throw');P.blinkInv=Math.max(P.blinkInv,0.5);const x=P.pos.x,y=P.pos.y+1,z=P.pos.z,g=new THREE.Group(),B=Array.from({length:6},()=>{const m=new THREE.Mesh(snWheel,snW),t=new THREE.Mesh(snWheel,snV);t.scale.set(2.6,1.5,1.3);m.add(t);g.add(m);return m});g.position.set(x,y,z);let n=0;waveFX(P.pos,1.4,0.5,0.5);
- tfx(g,0.95,(o,k)=>{const r=(1.2+5.6*Math.sin(k*1.57))*G*UP.rng;B.forEach((m,i)=>{const a=i*1.047+k*9;m.position.set(Math.cos(a)*r,Math.sin(k*9+i)*0.15,Math.sin(a)*r);m.rotation.y=-a;m.scale.setScalar(1.35*Math.min(1,k*8,(1-k)*6)+0.01);if(rnd()<0.7)spawn(x+Math.cos(a)*r,y,z+Math.sin(a)*r,-Math.sin(a)*8,0.5,Math.cos(a)*8,0.3,0.5,0.04,8)});if(k>=n*0.24&&n<4){a2Hit(x,y-1,z,(2.4+n*1.5)*G,2.8,n===3?0.9:0.6);sfx('slash');shake=Math.max(shake,0.2);n++}})}
+// 攻撃2：風分身・集。分身が近くのコインへ走り、拾って持ち帰る
+function snFetch(){const R=18,o0=P.pos,L=coins.filter(c=>!c.taken&&Math.hypot(c.m.position.x-o0.x,c.m.position.z-o0.z)<R&&Math.abs(c.m.position.y-o0.y-0.8)<9);
+ if(!L.length){popText(v(o0.x,o0.y,o0.z),'近くにコインなし',CH.col.eye);A2.cd=0.5;return}
+ sfx('puff');sfx('wind');const N=Math.min(4,L.length),W=Array.from({length:N},(_,i)=>({p:v(o0.x+Math.cos(i*1.57)*0.9,o0.y,o0.z+Math.sin(i*1.57)*0.9),r:[]}));
+ // 近い順に、分身どうしで分け合う
+ for(let j=0;L.length&&j<N*6;j++){const w=W[j%N],q=w.r.length?w.r[w.r.length-1].m.position:w.p;let b=0,bd=1e9;L.forEach((c,i)=>{const d=c.m.position.distanceToSquared(q);if(d<bd){bd=d;b=i}});w.r.push(L.splice(b,1)[0])}
+ for(const w of W){const g=new THREE.Group(),c=cloneSk(body,true),p=g.position.copy(w.p);g.add(c);snGust(v(p.x,p.y+0.8,p.z),8,4);const T=v(0,0,0),D=v(0,0,0),bag=[];let i=0,end=false;
+  tfx(g,4,(o,k,dt)=>{if(end)return;while(i<w.r.length&&w.r[i].taken)i++;const c1=k<0.7?w.r[i]:null,back=!c1;if(back)T.copy(P.pos);else{T.copy(c1.m.position);T.y-=0.8}
+   D.copy(T).sub(p);const d=D.length(),s=Math.min(d,(back?26:21)*dt);if(d>0.01){p.addScaledVector(D,s/d);if(Math.hypot(D.x,D.z)>0.05)o.rotation.y=Math.atan2(D.x,D.z)}c.rotation.x=0.3;
+   bag.forEach((m,n)=>{const a=k*22+n*6.283/bag.length;m.position.set(Math.cos(a)*0.5,1.9,Math.sin(a)*0.5);m.rotation.y=k*30});if(rnd()<0.6)spawn(p.x,p.y+0.6,p.z,0,0.5,0,0.3,0.4,0.04,8);
+   if(c1&&d-s<0.4){c1.taken=true;lvl.remove(c1.m);gotCoin();burst(c1.m.position,5,3,2,0.25);const m=new THREE.Mesh(coinGeo,mat.coin);m.scale.setScalar(0.7);bag.push(m);o.add(m);i++}
+   if(back&&d-s<0.8||k>0.97||state==='title'){end=true;o.visible=false;snGust(v(p.x,p.y+0.8,p.z),8,4);if(bag.length&&state==='play'){burst(v(P.pos.x,P.pos.y+1,P.pos.z),10,4,3,0.3);popText(v(P.pos.x,P.pos.y,P.pos.z),'+'+bag.length,'#ffd24a')}}})}}
 // ---- 変身：1＝金炎天衣（覇獣玉を持ち続ける）、2＝陽輪天衣（さらに持ち続ける） ----
 function snOnFX(m=2){const p=P.pos.clone();SN.m=m;SN.gt=SNG;SN.ot.fill(0);Object.assign(SN,{k:0,n:0,cd:0.4,buf:0,rst:0,ch:0,run:null});sfx('mode');sfx('boom');sfx('wind');impact('#fff0b0',1);popText(p,m===1?'金炎天衣':'陽輪天衣','#ffc83a',true);ringFX(p.x,p.y+0.4,p.z,4);flashL(p,'#ffb02a',13,1);if(m===2)for(let i=0;i<8;i++){const a=i*0.785;boltFX(p.x,p.y+0.4,p.z,p.x+Math.cos(a)*4.5,p.y+1+rnd()*4,p.z+Math.sin(a)*4.5,i%2?'#fff4c0':'#ffa01a',0.4,0.9,0.5)}
  tfx(new THREE.Object3D(),0.8,()=>{for(let i=0;i<8;i++){const a=rnd()*6.28,r=0.6+rnd()*1.4;spawn(P.pos.x+Math.cos(a)*r,P.pos.y,P.pos.z+Math.sin(a)*r,0,7+rnd()*6,0,0.55,0.9,0.05,CS_K)}})}
