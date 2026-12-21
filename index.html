@@ -2300,7 +2300,7 @@ const snSpin=(g,dt)=>{g.userData.sp.rotation.y+=dt*24;g.userData.a.rotation.x+=d
  mk(Sp(0.27,16,12),gl,F.b,0,0.5,0,0,0,0,1,1.06,0.94);mk(Sp(0.225,14,12),bk,F.b,0,0.5,0.085,0,0,0,0.98,1.12,0.84);mk(Bx(0.022,0.3,0.02),hot,F.b,0,0.62,0.262,-0.14);
  // 腹の紋：風のうず（オリジナルの三つ羽根）
  for(let i=0;i<3;i++){const a=i*2.094;mk(Tr(0.045,0.011,5,14,3.6),hot,F.b,Math.cos(a)*0.042,0.44+Math.sin(a)*0.042,0.276,0,0,a)}mk(Tr(0.108,0.011,5,28),hot,F.b,0,0.44,0.268);
- mk(Sp(0.37,18,14),gl,F.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,F.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);const or=hmB('#ff8a1a',{emissive:lin('#b04a08')});cat(F.h,gl,or,lt,or,bk);tail(F.t,gl,bk,0.05);
+ mk(Sp(0.37,18,14),gl,F.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,F.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);const or=hmB('#ff8a1a',{emissive:lin('#b04a08')});cat(F.h,gl,or,lt,or,bk);
 eyes(F.h,'#ff6a1a',bk);
  const fire=(par,Q)=>{const o=new THREE.Mesh(flameGeo(Q),hiF);o.frustumCulled=false;par.add(o);return o},sh=w=>t=>w*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.82+0.18)),0.8)+0.003,K=[];
  for(let i=0;i<9;i++){const a=(i/8-0.5)*2.5,l=0.42+0.16*Math.cos(a*1.6)+(i%2)*0.08;K.push({pw:2,c0:'#ffe27a',c1:'#ff8a14',ph:i*1.7,amp:0.06,p:t=>v(Math.sin(a)*(0.27+l*0.75*t),0.17+Math.cos(a)*(0.12+l*t),-0.04-0.28*t),r:sh(0.085)})}
@@ -2318,10 +2318,10 @@ eyes(F.h,'#ff6a1a',bk);
  const Y=SN.Y=rig(),yl=hmB('#ffe04a',{roughness:0.5,emissive:lin('#f0a010'),emissiveIntensity:0.9}),yd=hmB('#1c1718',{roughness:0.6,emissive:lin('#3a2208'),emissiveIntensity:0.35}),ym=cm.clone();SN.ym=ym;
  ym.fragmentShader=ym.fragmentShader.replace('vec3(1.25,.82,.2),vec3(1.2,.36,.03)','vec3(1.35,1.02,.26),vec3(1.4,.6,.05)').replace('vec3(.01,.006,.01),max(d,f)','vec3(.02,.012,.01),smoothstep(.03,.024,abs(a-.9))').replace('else c=vec3(.012,.007,.014)','else c=vec3(.95,.4,.04)');
  mk(Sp(0.27,16,12),yd,Y.b,0,0.5,0,0,0,0,1,1.06,0.94);mk(Tr(0.262,0.03,6,28),yl,Y.b,0,0.36,0,flatX);mk(Tr(0.075,0.018,6,24),hot,Y.b,0,0.37,0.262);
- mk(Sp(0.37,18,14),yl,Y.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,Y.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);cat(Y.h,yl,yd,lt,or,bk);tail(Y.t,yl,yd,0.05);
+ mk(Sp(0.37,18,14),yl,Y.h,0,0.02,0,0,0,0,1.03,0.97,1);mk(Sp(0.29,14,12),lt,Y.h,0,-0.05,0.135,0,0,0,1.14,0.86,0.84);cat(Y.h,yl,yd,lt,or,bk);
 eyes(Y.h,'#ffb01a',bk);
  {const Q=[];for(let i=0;i<11;i++){const a=(i/10-0.5)*2.7,l=0.46+0.2*Math.cos(a*1.5)+(i%2)*0.1;Q.push({pw:2.4,c0:'#fff08a',c1:'#ffa21a',ph:i*1.7,amp:0.06,p:t=>v(Math.sin(a)*(0.27+l*0.7*t),0.17+Math.cos(a)*(0.12+l*t),-0.04-0.24*t),r:sh(0.09)})}
-  for(const x of [-1,1])Q.push({pw:2.4,c0:'#fff08a',c1:'#ffa21a',ph:x*3,amp:0.2,p:t=>v(x*(0.12+0.35*t),0.22+0.5*Math.sin(t*2.6),-0.3-0.75*t),r:sh(0.055)});fire(Y.h,Q);
+  fire(Y.h,Q);
   // 体を包む橙の炎
   const B=[];for(let i=0;i<16;i++){const s=i%2?-1:1,u=(i>>1)/7,a=Math.PI+s*(0.5+1.5*u),H=1.75-0.75*u+0.4*((i>>1)%2);B.push({pw:1.1,c0:'#ffd84a',c1:'#ff4a08',ph:i*2.3,amp:0.2,p:t=>{const w=0.36+0.5*Math.sin(t*2.2);return v(Math.sin(a)*w*1.1+s*0.12*Math.sin(t*6+i),0.06+H*t,Math.cos(a)*w-0.08-0.1*t)},r:t=>0.006+0.085*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.85+0.15)),0.8)})}
   const bf=new THREE.Mesh(flameGeo(B),auF);bf.frustumCulled=false;bf.renderOrder=3;Y.b.add(bf)}
