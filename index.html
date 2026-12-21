@@ -1456,33 +1456,37 @@ var yBlade=null;const yGlow=new THREE.MeshBasicMaterial({color:lin('#ffcf6a').mu
  const wisp=(x,y,z,L,o,r,ph)=>F.push({c0:'#3a1fb8',c1:'#d9c4ff',ph,amp:0.2,p:t=>v(x+Math.sign(x)*(o*Math.sin(t*2.4)+0.1*Math.sin(t*7+ph)),y+L*t,z-0.22*t+0.08*Math.sin(t*6+ph)),r:t=>r*Math.pow(1-t,0.7)*(0.55+0.6*Math.sin(Math.min(1,t*2.2)*1.9))});
  for(const x of [-1,1]){wisp(0.42*x,0.9,-0.06,1.05,0.24,0.16,x);wisp(0.34*x,0.94,-0.18,0.75,0.05,0.12,x*2+4);wisp(0.5*x,0.7,-0.05,0.62,0.34,0.11,x*3+1);wisp(0.36*x,0.34,-0.12,0.6,0.36,0.12,x*4+2)}
  const fl=new THREE.Mesh(flameGeo(F),flameM);fl.frustumCulled=false;fl.visible=false;body.add(fl);YX.fl=fl;
- // ---- 焔鎧竜（特技の長押し）：四つ足で前のめりに構える竜。橙に燃える体、紫の鎧、七つの炎尾、口にくわえた大太刀 ----
+ // ---- 焔鎧竜（特技の長押し）：後ろ足で立ち、前のめりに構える竜。橙に燃える体、紫の鎧、七つの炎尾、手に握った大太刀 ----
  const K=[];for(let i=0;i<7;i++){const s=i%2?-1:1,j=(i+1)>>1,b=[0,0.75,1.2,1.68][j],L=[1.1,1.7,1.75,1.5][j];K.push({pw:1.3,c0:'#ff9a2a',c1:'#ff5206',ph:i*1.9,amp:0.2,p:t=>{const a=s*b*(1.25-0.5*t),q=L*t;return j?v(Math.sin(a)*q*1.05,0.6+Math.cos(a)*q*0.72,-0.42-1.15*Math.sin(t*1.5)):v(0.22*Math.sin(t*4),0.6-0.15*t+0.2*t*t,-0.42-1.15*t)},r:t=>0.012+0.145*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.94+0.06)),0.8)*(1+0.1*Math.sin(t*34))})}
  const wk=(x,y,z,L,o,q,ph)=>K.push({pw:1.5,c0:'#4a1a9a',c1:'#d8b8ff',ph,amp:0.2,p:t=>v(x+Math.sign(x)*(o*Math.sin(t*2.6)+0.14*Math.sin(t*8+ph)),y+L*t,z-0.2*t+0.12*Math.sin(t*7+ph)),r:t=>q*Math.pow(1-t,0.7)*(0.6+0.6*Math.sin(Math.min(1,t*2.2)*1.9))});
- for(const x of [-1,1]){wk(0.3*x,0.78,0.3,0.85,0.34,0.12,x);wk(0.26*x,0.8,0.02,0.7,0.22,0.1,x*2+4);wk(0.32*x,0.4,0.34,0.5,0.4,0.08,x*3+1);wk(0.3*x,0.42,-0.36,0.55,0.4,0.09,x*4+2)}
+ for(const x of [-1,1]){wk(0.36*x,1.02,0.18,0.85,0.34,0.12,x);wk(0.26*x,0.95,-0.08,0.7,0.22,0.1,x*2+4);wk(0.42*x,0.72,0.14,0.5,0.4,0.08,x*3+1);wk(0.3*x,0.42,-0.36,0.55,0.4,0.09,x*4+2)}
  const fm=YX.fm=flameM.clone();fm.fragmentShader=fm.fragmentShader.replace('uA*(.46+.5*f)*smoothstep(1.,.86,vQ.x)','uA*(.9+.1*f)*smoothstep(1.,.93,vQ.x)');const f2=YX.f2=new THREE.Mesh(flameGeo(K),fm);f2.frustumCulled=false;f2.visible=false;body.add(f2);
  const D=YX.D=new THREE.Group(),fo=hmB('#ff8a2c',{roughness:0.55,emissive:lin('#d84a04'),emissiveIntensity:0.6}),fc=hmB('#ffd9a0',{roughness:0.6,emissive:lin('#c86a1a'),emissiveIntensity:0.45}),fd=hmB('#3a1c4e',{roughness:0.6}),fe=hmG('#ffe06a',2);body.add(D);D.visible=false;
  const bake=(par,f)=>{const t=new THREE.Group(),g=new THREE.Group();f(t);t.updateMatrixWorld(true);const B=new Map();t.traverse(o=>{if(!o.isMesh)return;const q=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld);if(!q.attributes.normal)q.computeVertexNormals();if(!B.has(o.material))B.set(o.material,[[],[]]);const b=B.get(o.material);for(const x of q.attributes.position.array)b[0].push(x);for(const x of q.attributes.normal.array)b[1].push(x)});for(const [m,b] of B){const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(b[0],3));q.setAttribute('normal',new THREE.Float32BufferAttribute(b[1],3));const o=new THREE.Mesh(q,m);o.castShadow=true;g.add(o)}par.add(g);return g};
  // 胴：腰が高く、胸を低く落とした前傾。背に重なる鎧板
- bake(D,g=>{mk(Sp(0.3,16,12),fo,g,0,0.56,0.26,0,0,0,1,0.95,1.1);mk(Sp(0.27,16,12),fo,g,0,0.62,-0.22,0,0,0,1,0.95,1.15);mk(Sp(0.22,14,10),fc,g,0,0.46,0.3,0,0,0,1,0.85,1.35);
+ const T=YX.dt=new THREE.Group();T.position.set(0,0.62,-0.22);D.add(T);const T0=new THREE.Group();T0.position.set(0,-0.62,0.22);T.add(T0);
+ bake(T0,g=>{mk(Sp(0.3,16,12),fo,g,0,0.56,0.26,0,0,0,1,0.95,1.1);mk(Sp(0.27,16,12),fo,g,0,0.62,-0.22,0,0,0,1,0.95,1.15);mk(Sp(0.22,14,10),fc,g,0,0.46,0.3,0,0,0,1,0.85,1.35);
   const n=limb(0.16,0.2,0.34,12);n.rotateX(-0.9);mk(n,fo,g,0,0.84,0.62);
   for(let i=0;i<5;i++){const t=i/4,q=new THREE.CylinderGeometry(0.335-0.02*Math.abs(i-1.5),0.36-0.02*Math.abs(i-1.5),0.2,14,1,true,-1.45,2.9);q.rotateX(-Math.PI/2);mk(q,i%2?blk:lac,g,0,0.56+0.07*t,0.42-t*0.78,0.12);const e=mk(Tr(0.352-0.02*Math.abs(i-1.5),0.011,4,20,2.9),gd,g,0,0.565+0.07*t,0.33-t*0.78,0,0,0.12);
    const c=Cn(0.055,0.2,4);mk(c,yGlow,g,0,0.97+0.05*t-0.03*Math.abs(i-1.5),0.38-t*0.76,-0.7)}
   for(const x of [-1,1])for(let k=0;k<3;k++){const q=mk(Bx(0.035,0.26,0.17),k%2?blk:lac,g,0.31*x,0.52,-0.02-k*0.17,0,0,0.42*x);mk(Bx(0.042,0.02,0.175),gd,g,0.36*x,0.405,-0.02-k*0.17,0,0,0.42*x)}});
  // 頭：長い鼻先、後ろへ流れる二本の大角、兜の面
- const H=YX.dh=new THREE.Group();H.position.set(0,0.95,0.8);H.scale.setScalar(1.32);D.add(H);
+ const H=YX.dh=new THREE.Group();H.position.set(0,0.95,0.8);H.scale.setScalar(1.32);T0.add(H);
  bake(H,g=>{mk(Sp(0.27,16,12),fo,g,0,0,0,0,0,0,1.05,0.92,1.05);const s=new THREE.CylinderGeometry(0.105,0.2,0.4,12);s.rotateX(Math.PI/2);mk(s,fo,g,0,-0.04,0.28,0.1,0,0,1.15,0.75,0.85);mk(Sp(0.108,12,8),fo,g,0,-0.055,0.45,0,0,0,1.2,0.76,0.9);const jw=new THREE.CylinderGeometry(0.075,0.15,0.36,10);jw.rotateX(Math.PI/2);mk(jw,fc,g,0,-0.165,0.23,0.2,0,0,1.2,0.5,0.88);
   for(const x of [-1,1]){mk(Sp(0.022,8,6),fd,g,0.05*x,0,0.525);for(let k=0;k<3;k++)mk(Cn(0.017,0.06,5),fc,g,(0.1-k*0.008)*x,-0.13,0.43-k*0.08,Math.PI);horn2(g,0.15*x,0.18,-0.08,-1.15,0,-0.3*x,0.085,0.8,-0.75,fo,fc,yGlow);
    for(let k=0;k<3;k++){const c=Cn(0.05,0.24-k*0.04,4);c.translate(0,0.1,0);mk(c,k%2?fc:fo,g,0.24*x,-0.02-k*0.08,-0.06,-1.25,0,-0.75*x-0.1*k*x)}
    mk(Bx(0.13,0.02,0.2),lac,g,0.2*x,0.155,0.12,0.15,0.35*x,-0.35*x);mk(Bx(0.018,0.026,0.21),gd,g,0.262*x,0.14,0.13,0.15,0.35*x,-0.35*x)}
   mk(new THREE.SphereGeometry(0.292,16,8,0,Math.PI*2,0,1.02),lac,g,0,0.01,-0.03,-0.12);for(const x of [-0.5,0,0.5])mk(Tr(0.296,0.009,4,14,Math.PI*0.62),gd,g,0,0.01,-0.03,0,Math.PI/2+x,0.55);mk(new THREE.OctahedronGeometry(0.055,0),yGlow,g,0,0.2,0.21,0,0,0,1,1.4,0.6)});
  cEyes(H,fe,{x:0.14,y:0.055,z:0.225,s:1.4,brow:fd,tilt:0.3});
- // 四つ足：肩当てと脛当て、大きな爪
- YX.dl=[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,f])=>{const q=new THREE.Group();q.position.set(0.25*x,f>0?0.5:0.56,f>0?0.36:-0.3);D.add(q);bake(q,g=>{const L=f>0?0.36:0.42;mk(Sp(f>0?0.13:0.165,12,10),fo,g,0.02*x,-0.04,0,0,0,0,0.85,1.15,1);mk(Cy(0.08,0.065,L,10),fo,g,0.02*x,-L*0.55,0);mk(Cy(0.095,0.082,0.16,8),lac,g,0.02*x,-L*0.72,0);for(const y of [0.08,-0.08])mk(Cy(0.098,0.09,0.018,8),gd,g,0.02*x,-L*0.72+y,0);
-   mk(Sp(0.105,12,8),fo,g,0.02*x,-L-0.03,0.05,0,0,0,1.05,0.62,1.35);for(const a of [-1,0,1]){const c=Cn(0.024,0.1,5);c.rotateX(Math.PI/2);mk(c,fc,g,0.02*x+a*0.055,-L-0.055,0.2)}
-   if(f>0)for(let k=0;k<3;k++){mk(Bx(0.035,0.12,0.29+k*0.02),k%2?blk:lac,g,(0.1+k*0.04)*x,0.1-k*0.1,0,0,0,x*0.42);mk(Bx(0.042,0.016,0.295+k*0.02),gd,g,(0.123+k*0.04)*x,0.045-k*0.1,0,0,0,x*0.42)}});return q});
- // 口にくわえた大太刀
- const bl=YX.db=new THREE.Group();bl.position.set(0,-0.13,0.37);H.add(bl);{const c=yBlade.clone();c.visible=true;c.position.set(0,0,0.1);c.rotation.set(0,0,0);bl.add(c)}
+ // 後ろ足：太いももと脛当て、大きな爪
+ YX.dl=[1,-1].map(x=>{const q=new THREE.Group();q.position.set(0.23*x,0.58,-0.14);D.add(q);bake(q,g=>{mk(Sp(0.18,14,10),fo,g,0.02*x,-0.06,0.03,-0.4,0,0,0.85,1.25,1);mk(limb(0.09,0.07,0.3,10),fo,g,0.02*x,-0.2,0.02);mk(Cy(0.1,0.085,0.17,8),lac,g,0.02*x,-0.35,0.02);for(const y of [0.085,-0.085])mk(Cy(0.104,0.096,0.018,8),gd,g,0.02*x,-0.35+y,0.02);
+   mk(Sp(0.12,12,8),fo,g,0.02*x,-0.5,0.08,0,0,0,1.05,0.6,1.45);for(const a of [-1,0,1]){const c=Cn(0.027,0.12,5);c.rotateX(Math.PI/2);mk(c,fc,g,0.02*x+a*0.062,-0.53,0.26)}});return q});
+ // 腕と手：大袖・籠手、五本の指。右手（画面では刀の側）で大太刀を握る
+ YX.da=[1,-1].map(x=>{const q=new THREE.Group();q.position.set(0.29*x,0.62,0.4);q.rotation.order='YXZ';T0.add(q);bake(q,g=>{mk(Sp(0.115,12,10),fo,g);mk(limb(0.085,0.072,0.24,10),fo,g,0.02*x,-0.02,0);for(let k=0;k<4;k++){mk(Bx(0.035,0.12,0.29+k*0.025),k%2?blk:lac,g,(0.1+k*0.042)*x,0.1-k*0.095,0,0,0,x*0.42);mk(Bx(0.042,0.016,0.295+k*0.025),gd,g,(0.124+k*0.042)*x,0.045-k*0.095,0,0,0,x*0.42)}});
+  const f=new THREE.Group();f.position.set(0.02*x,-0.27,0);q.add(f);bake(f,g=>{mk(Sp(0.075,10,8),fo,g);mk(limb(0.075,0.062,0.2,10),fo,g);mk(Cy(0.09,0.078,0.16,8),lac,g,0,-0.12,0);for(const y of [0.08,-0.08])mk(Cy(0.094,0.087,0.018,8),gd,g,0,-0.12+y,0);
+   mk(Sp(0.088,12,10),fo,g,0,-0.27,0.005,0,0,0,1,1.05,0.75);const G=x>0;for(let i=0;i<4;i++){const a=(i-1.5)*0.045;if(G){mk(Sp(0.03,8,6),fo,g,a,-0.315,0.07,0,0,0,0.8,1.1,1.3);const c=Cn(0.015,0.05,5);mk(c,fc,g,a,-0.285,0.115,2.6)}else{mk(limb(0.026,0.022,0.1,7),fo,g,a*1.15,-0.33,0.02,-0.35,0,a*3);const c=Cn(0.019,0.09,5);mk(c,fc,g,a*1.65,-0.47,0.075,Math.PI-0.5,0,a*2)}}
+   mk(limb(0.028,0.022,0.08,7),fo,g,-0.075*x,-0.25,0.03,-0.5,0,-0.7*x)});q.userData.f=f;return q});
+ const bl=YX.db=new THREE.Group();bl.position.set(0,-0.3,0.035);bl.rotation.order='YXZ';YX.da[0].userData.f.add(bl);{const c=yBlade.clone();c.visible=true;c.position.set(0,0,0.06);c.rotation.set(0,0,0);bl.add(c)}
  YX.tg=(Q,on)=>{for(const o of [Q.b,Q.h,Q.t,...Q.a,...Q.l,...Q.w])o.visible=on}}
 const yGlowF=lin('#b88aff').multiplyScalar(1.5);let yFx=false;
 const fxA=arcM.clone();fxA.fragmentShader=fxA.fragmentShader.replace('vec3(.2,.1,.95)','vec3(.5,.12,1.1)').replace('vec3(2.1,1.45,.42)','vec3(2.1,.75,.12)').replace('vec3(.55,.35,1.5)','vec3(1.6,.5,.1)').replace('vec3(.006,.005,.022)*b','vec3(.05,.012,.12)*b');fxA.userData.own=1;const yArcM=()=>(YX.fx?fxA:arcM).clone();
@@ -1499,11 +1503,15 @@ crestA.push(o=>{const on=P.ability==='musha'&&state!=='title',k=YX.k,vis=k>0.03;
  else{bx=1.4;by=0;if(s===2){A.set(-3.5+e*2.9,0,0);B.set(-3.4+e*2.8,0,0)}else{const w=(s?-1:1)*(1.9-e*3.8);A.set(-1.5,w,0);B.set(-1.3,w*0.7,0)}}
  yBlade.rotation.set(bx,by,0);yGlow.color.copy(YX.fx?yGlowF:yGlow0).multiplyScalar(1+ch*1.2+(s>=0?0.6:0)+0.15*Math.sin(o*5))});
 // 変身
-// 焔鎧竜の動き：四つ足で駆け、首を振って大太刀を薙ぐ。三撃目は立ち上がって叩きつける
-function foxPose(o){const run=Math.min(1,Math.hypot(P.vel.x,P.vel.z)/7.5),q=Math.min(1,YX.sw/YX.d),e=1-Math.pow(1-q,3),s=YX.sw<YX.d+0.12?YX.m:-1,ch=YX.ch,D=YX.D,H=YX.dh,B=YX.db;
- D.scale.setScalar(0.92*(1+(1-Math.min(1,YX.k))*0.6));YX.dl.forEach((l,i)=>{const f=i<2;l.rotation.x=P.ground?Math.sin(o*15+(f?0:2.4)+(i%2)*0.7)*0.85*run+(f?-0.12:0.1)*(1-run):(f?-0.9:0.95)});
- D.position.y=P.ground?Math.abs(Math.sin(o*15))*0.07*run:0;D.rotation.set(P.ground?0.06+Math.sin(o*15)*0.07*run+Math.sin(o*2)*0.012-ch*0.12:clamp(-P.vel.y*0.035,-0.35,0.35),0,0);H.rotation.set(-0.06+Math.sin(o*2.2)*0.03-ch*0.3,0,0);B.rotation.set(-0.12-ch*0.2,-1.95-ch*0.5,0);
- if(s===2){D.rotation.x=-0.85+e*1.05;D.position.y+=0.35*(1-e);H.rotation.x=-0.5+e*0.7;B.rotation.set(-1.7+e*1.9,0,0)}else if(s>=0){const w=(s?-1:1)*(1-e*2);D.rotation.y=w*0.55;H.rotation.y=w*0.7;B.rotation.set(0,w*1.1,0)}
+// 焔鎧竜の動き：後ろ足で駆け、大太刀を薙ぐ。三撃目は振りかぶって叩きつける
+function foxPose(o){const run=Math.min(1,Math.hypot(P.vel.x,P.vel.z)/7.5),q=Math.min(1,YX.sw/YX.d),e=1-Math.pow(1-q,3),s=YX.sw<YX.d+0.12?YX.m:-1,ch=YX.ch,D=YX.D,T=YX.dt,H=YX.dh,B=YX.db,[A,L]=YX.da,af=A.userData.f,lf=L.userData.f,sw=Math.sin(o*13),br=Math.sin(o*2.2);
+ D.scale.setScalar(0.92*(1+(1-Math.min(1,YX.k))*0.6));YX.dl.forEach((l,i)=>{l.rotation.x=P.ground?(i?-1:1)*sw*0.85*run+(i?0.22:-0.22)*(1-run):(i?0.75:-0.35)});
+ D.position.y=P.ground?Math.abs(sw)*0.07*run:0;D.rotation.set(P.ground?0:clamp(-P.vel.y*0.03,-0.3,0.3),0,0);T.rotation.set(-0.5+0.24*run+br*0.02-ch*0.15,0,0);H.rotation.set(0.42-0.2*run+ch*0.05-br*0.02,0,0);
+ // 構え：刀は低く横へ、左手は爪を開いて前へ
+ A.rotation.set(-0.15-run*0.1+ch*0.4+br*0.03,0.35+ch*0.5,0.3);af.rotation.set(-0.75,0,0);B.rotation.set(1.05-ch*0.3,0.75+ch*0.9,0);
+ L.rotation.set(-0.45-run*sw*0.35+br*0.04,-0.15,-0.4);lf.rotation.set(-0.95-br*0.05,0,0);
+ if(s===2){T.rotation.x=-1.05+e*1.15;H.rotation.x=0.8-e*0.75;D.position.y+=0.25*(1-e);A.rotation.set(-3+e*2.3,-0.15,0);L.rotation.set(-2.9+e*2.2,0.2,0);af.rotation.x=lf.rotation.x=-0.25;B.rotation.set(0.7+e*0.4,0,0)}
+ else if(s>=0){const w=(s?-1:1)*(1-e*2);D.rotation.y=w*0.5;H.rotation.y=-w*0.3;A.rotation.set(-1.15,w*1.15,0);af.rotation.x=-0.2;B.rotation.set(1.3,w*0.35,0);L.rotation.set(0.3,-0.3,-0.7)}
  yGlow.color.copy(yGlowF).multiplyScalar(1+ch*1.2+(s>=0?0.6:0)+0.15*Math.sin(o*5))}
 // 特技を長押しし続けると、12秒間「焔鎧竜」に変身（無敵ではない）。時間が切れると元に戻る
 function foxOn(){P.saH=0;P.saCD=SA.cd*UP.cd;setAbility('musha');mushaOn('焔鎧竜','#ff9a4a');YX.fx=1;YX.gt=YXG;setAbility('musha');sfx('boom');const p=P.pos;shake=Math.max(shake,0.6);fovKick=Math.max(fovKick,0.6);ghostFX('#ff7a1a',0.5);flashL(p,'#ff7a1a',12,0.9);sparkFX(p,'#ff9a3a',18,18);for(let i=0;i<7;i++){const a=i*0.9;boltFX(p.x,p.y+0.4,p.z,p.x+Math.cos(a)*4.5,p.y+1+rnd()*4,p.z+Math.sin(a)*4.5,i%2?'#c89aff':'#ff9a3a',0.4,0.9,0.5)}}
