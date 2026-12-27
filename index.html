@@ -2145,7 +2145,7 @@ const UG={g:new THREE.Group()};
   join(w,A);join(hn,B)}
 }
 // 翼の動き：地上ではゆったり、空中では大きく羽ばたく。fold＝たたむ量
-let ugAir=0,ugFk=0,ugYaw=0,ugBk=0;function ugWing(o,fold){ugAir+=((P.ground?0:1)-ugAir)*0.12;const fq=8-3*ugFk,am=1+0.45*ugFk,f=Math.sin(o*1.7)*0.07*(1-ugAir)+Math.sin(o*fq)*0.36*am*ugAir,g=Math.sin(o*1.7-0.7)*0.09*(1-ugAir)+Math.sin(o*fq-0.9)*0.42*am*ugAir,k=TI.sw<0.3?0.22*(1-TI.sw/0.3):0;for(const q of UG.wg){q.w.rotation.set(0,(0.34+fold*0.5+k)*q.s,(f-fold*0.35+k)*q.s);q.hn.rotation.set(0,(0.15+fold*0.4)*q.s,(g-fold*0.75)*q.s)}}
+let ugAir=0,ugFk=0,ugYaw=0,ugBk=0;function ugWing(o,fold){ugAir+=((P.ground?0:1)-ugAir)*0.12;const fq=8-5.2*ugFk,am=1-0.3*ugFk,f=Math.sin(o*1.7)*0.07*(1-ugAir)+Math.sin(o*fq)*0.36*am*ugAir,g=Math.sin(o*1.7-0.7)*0.09*(1-ugAir)+Math.sin(o*fq-0.9)*0.42*am*ugAir,k=TI.sw<0.3?0.22*(1-TI.sw/0.3):0;for(const q of UG.wg){q.w.rotation.set(0,(0.34+fold*0.5+k)*q.s,(f-fold*0.35+k)*q.s);q.hn.rotation.set(0,(0.15+fold*0.4)*q.s,(g-fold*0.75)*q.s)}}
 // 構え：[右腕x,y,z, 右ひじ, 刀, 左腕x,y,z, 左ひじ, 体のひねり, 前かがみ]
 const UGI=[-0.55,0.15,0.35,-1.05,-0.2,-0.25,0,-0.35,-0.6,0,0.05],UGW=[[-2.5,0.5,0.4,-0.6,0.5,-0.7,0,-0.4,-0.9,0.55,-0.15],[-0.9,-1.1,0,-0.1,1.35,0.4,0,-0.5,-0.4,-0.7,0.2],[-3.2,-0.1,0,-0.6,0.5,-3.1,0.2,0,-0.7,0,-0.3]],UGE=[[-0.8,-0.9,0,-0.1,1.35,0.4,0,-0.5,-0.4,-0.6,0.2],[-1.4,1.4,0,-0.1,1.45,0,0,-0.6,-0.7,0.6,0.1],[-0.95,-0.35,0,-0.05,1.4,-0.95,0.4,0,-0.1,0,0.42]];
 function ugPose(q){UG.R.a.rotation.set(q[0],q[1],q[2]);UG.R.f.rotation.x=q[3];UG.sw.rotation.x=q[4];UG.L.a.rotation.set(q[5],q[6],q[7]);UG.L.f.rotation.x=q[8];UG.top.rotation.set(q[10],q[9],0);UG.hd.rotation.set(-q[10]*0.6,-q[9]*0.7,0)}
@@ -2167,9 +2167,9 @@ crestA.push(o=>{const on=titanOn(),g=UG.g,pt=!on&&TI.o>=0.6,vis=!pt||AU.b>0.02;g
  const y=on?P.pos.y:TI.y,u=on?TI.t/0.75:1;TI.y=y;hero.position.y+=TI.k*(1.75+0.08*Math.sin(o*2.4));
  // 飛ぶ姿勢：前へ傾き、曲がる向きへ体を倒す
  const fl=on&&!P.ground&&P.jumpHeld,sp=Math.min(1,Math.hypot(P.vel.x,P.vel.z)/9),dy=Math.atan2(Math.sin(hero.rotation.y-ugYaw),Math.cos(hero.rotation.y-ugYaw));ugYaw=hero.rotation.y;ugFk+=((fl?1:0)-ugFk)*0.08;ugBk+=(clamp(-dy*14,-0.45,0.45)*ugFk-ugBk)*0.1;
- const pi=ugFk*(0.12+0.42*sp),hh=1.75;g.rotation.order='YXZ';g.rotation.x=pi;g.rotation.z=ugBk;hero.position.x+=Math.sin(hero.rotation.y)*Math.sin(pi)*hh;hero.position.z+=Math.cos(hero.rotation.y)*Math.sin(pi)*hh;hero.position.y-=(1-Math.cos(pi))*hh;
+ const pi=ugFk*(0.12+0.42*sp),hh=1.75;g.rotation.order='YXZ';g.rotation.x=pi;g.rotation.z=ugBk;const gb=Math.sin(pi)*hh,gu=(1-Math.cos(pi))*hh;
  if(ugFk>0.5&&rnd()<0.8)for(const s of [-1,1]){const c=Math.cos(hero.rotation.y),n=Math.sin(hero.rotation.y);spawn(P.pos.x+c*s*2.6-n*0.6,P.pos.y+2.6,P.pos.z-n*s*2.6-c*0.6,-n*4,0,-c*4,0.35,0.45,0.03,5)}
- g.position.set(P.pos.x,y,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
+ g.position.set(P.pos.x-Math.sin(hero.rotation.y)*gb,y+gu,P.pos.z-Math.cos(hero.rotation.y)*gb);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
  UG.fl.scale.setScalar(Math.max(0.01,0.7*TI.k*clamp((TI.t-0.5)/0.3,0,1)));ugWing(o,0);for(const e of UG.gl)e.visible=on&&TI.t>0.6;
  const run=P.ground?Math.min(1.2,Math.hypot(P.vel.x,P.vel.z)/7.5):0,s=Math.sin(o*9)*0.5*run;UG.lg[0].rotation.x=P.ground?s:0.35+0.5*ugFk;UG.lg[1].rotation.x=P.ground?-s:-0.25+0.75*ugFk;UG.top.position.y=2+Math.abs(Math.cos(o*9))*0.07*run+Math.sin(o*2)*0.025;ugPose(TI.q)});
 function titanOnFX(nm=CH.spName){const p=P.pos.clone();Object.assign(TI,{gt:0,t:0,o:9,m:-1,sw:9,n:0,cd:0.6,buf:0,rst:0,ch:0,q:UGI.slice()});sfx('mode');sfx('phase');sfx('boss');impact('#05060c',1);popText(p,nm,'#6ad8ff',true);
@@ -2526,7 +2526,7 @@ const stM={SL:KT.L('#f4f8ff',0.2,0.45,0.18),SL2:KT.L('#c8d6f0',0.22,0.55,0.1),BL
  const TQ=[];for(let i=0;i<6;i++){const a=i/6*6.283;TQ.push({pw:1.2,c0:'#ffffff',c1:'#5a6aff',ph:i,amp:0.05,p:t=>v(Math.sin(a)*0.2*(1-t*0.5),0.6+Math.cos(a)*0.2*(1-t*0.5)+0.2*t,-0.25-1.6*t),r:t=>0.004+0.06*Math.pow(Math.sin(Math.PI*Math.min(1,t*0.95+0.05)),0.8)})}const tr=new THREE.Mesh(flameGeo(TQ),hiF);tr.frustumCulled=false;g.add(tr);
  crestA.push(o=>{if(CH!==CHS[5])return;const sp=Math.min(1.3,Math.hypot(P.vel.x,P.vel.z)/8),k=ST.k;ring.rotation.z=-o*0.5;ring.scale.setScalar(1+0.35*k+0.03*Math.sin(o*3));cs.children.forEach(c=>c.visible=true);cs.position.y=Math.sin(o*1.3)*0.04;ft.rotation.z=o*0.6;ft.scale.setScalar(1+0.4*k);
   ST.tr+=((P.ground?sp*0.7:Math.max(0.6,sp))+k*0.5-ST.tr)*0.1;tr.scale.set(1+0.3*k,1,0.15+ST.tr*1.1);tr.visible=ST.tr>0.08;au.scale.setScalar(1+0.6*k);
-  for(const w of SR.w)w.scale.setScalar(0.6+0.75*k);if(!P.pound&&!(P.slideT>0)){body.rotation.x+=ST.lean;headG.rotation.x-=ST.lean*0.7;arms[0].rotation.x-=ST.lean*1.4;arms[1].rotation.x-=ST.lean*1.4}if(k>0.02){hero.scale.setScalar(1+0.5*k);hero.position.y+=k*(0.3+0.06*Math.sin(o*2.2))}})}
+  for(const w of SR.w)w.scale.setScalar(0.6+0.75*k);{const air=!P.ground,fly=air&&P.jumpHeld,wf=P.flapA>0&&!fly?Math.sin(o*12)*0.45:fly?0.25+Math.sin(o*3)*0.32:air?0.4+Math.sin(o*4.5)*0.22:Math.sin(o*2)*0.08;wings.forEach(w=>{w.rotation.y=-0.3-wf*0.6;w.rotation.z=wf*0.5})}if(!P.pound&&!(P.slideT>0)){body.rotation.x+=ST.lean;body.position.z-=Math.sin(ST.lean)*0.55;body.position.y+=(1-Math.cos(ST.lean))*0.55;headG.rotation.x-=ST.lean*0.7;arms[0].rotation.x-=ST.lean*1.4;arms[1].rotation.x-=ST.lean*1.4}if(k>0.02){hero.scale.setScalar(1+0.5*k);hero.position.y+=k*(0.3+0.06*Math.sin(o*2.2))}})}
 // こうげき：星くずの息吹（長押しで大息吹）。変身中は流星群と星神の大光線
 const stBeamM=new THREE.MeshBasicMaterial({color:lin('#7aa8ff').multiplyScalar(1.25),transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}),stCoreM=new THREE.MeshBasicMaterial({color:lin('#c4dcff').multiplyScalar(1.25),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),stCyl=new THREE.CylinderGeometry(1,1,1,14,1,true).rotateX(Math.PI/2).translate(0,0,0.5);
 const stStarG=new THREE.ExtrudeGeometry((()=>{const s=new THREE.Shape(),q=stP4(0.32,0.09);s.moveTo(...q[0]);for(const p of q.slice(1))s.lineTo(...p);s.closePath();return s})(),{depth:0.06,bevelEnabled:false});stStarG.center();
@@ -3061,7 +3061,7 @@ else {P.hearts=h.kind==='heart'?MAXH:Math.min(MAXH,P.hearts+2);sfx('heart')}addS
 else if(state==='title'){hero.rotation.y=Math.sin(t*0.6)*0.6;hero.rotation.z=0}
  const spd=Math.hypot(P.vel.x,P.vel.z)/7.5,onG=!!P.ground,run=onG?spd:0;
  legs[0].rotation.x=Math.sin(t*16)*0.9*run;legs[1].rotation.x=-Math.sin(t*16)*0.9*run;
- body.position.y=onG?Math.abs(Math.sin(t*16))*0.08*run:0;
+ body.position.z=0;body.position.y=onG?Math.abs(Math.sin(t*16))*0.08*run:0;
  P.sq+=(0-P.sq)*Math.min(1,dt*10);
  const sq=P.sq>0?1-P.sq*0.25:1-P.sq*0.15;
  body.scale.set((P.sq>0?1+P.sq*0.2:1+P.sq*0.1),(P.sq>0?sq:2-sq),(P.sq>0?1+P.sq*0.2:1+P.sq*0.1));
