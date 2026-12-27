@@ -261,7 +261,7 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  <span><b>ヒスイ</b>（蒼炎の不死鳥）：J 炎爪（踏みこむ三段蹴り）。Q 炎羽（敵を追う七枚の羽）。H 再生の炎（体力を1回復し、まわりの敵を焼く）。空中ジャンプが7回でき、ゆっくり滑空する</span>
  <span><b>ソウガ</b>（蒼雲の龍）：J 焔球（敵を追う火の玉。三発目は大爆発）。Q 龍巻（敵を吸い寄せて進む）。H 天雷（まわりの敵に次々と落雷）。空中ジャンプ5回</span>
  <span><b>シナト</b>（嵐の猫）：J 旋風玉／長押し 風刃手裏剣（ためるほど大玉→惑星→覇獣玉・風刃手裏剣へ。最大まで4秒。離さず5秒まで持ち続けると、12秒間「金炎天衣」に変身。J 金炎の腕／長押し 金の覇獣玉）。さらに3秒持ち続けると「陽輪天衣」に変身（J 黒棍の三連撃と、敵を追う黒曜珠／長押し 陽輪・覇獣玉手裏剣）。どちらも無敵ではない）。Q 風分身（三体が突撃）。H 分身コイン集め（分身が近くのコインを拾ってくる）。足が速く、空中ジャンプ6回</span>
- <span><b>星龍</b>（流星の白銀竜）：J 星くずの息吹／長押し 大息吹（ためると口もとに星くずが集まる）。Q 星翼の舞（九つの星のかけらが敵を追う）／長押しで12秒「星環竜」に変身（J 流星駆け＝光をまとって突進／長押し 七星光陣＝七つの星が落ちる、Q 天球の闇＝敵を引き寄せてはじける闇の球、H 天墜＝空から大きな星）。H 星の守り（光の膜で3.5秒守り、触れた敵を焼く）。E 星神竜に変身（J 流星群／長押し 星神の大光線。空中でジャンプを押し続けると飛ぶ）</span>
+ <span><b>星龍</b>（流星の白銀竜）：J 星光弾（敵を追う三つの光）／長押し 星降り（頭上の八つの星が敵へ降りそそぐ）。Q 星翼の舞（九つの星のかけらが敵を追う）／長押しで12秒「星環竜」に変身（J 流星駆け＝光をまとって突進／長押し 七星光陣＝七つの星が落ちる、Q 天球の闇＝敵を引き寄せてはじける闇の球、H 天墜＝空から大きな星）。H 星の守り（光の膜で3.5秒守り、触れた敵を焼く）。E 星神竜に変身（J 流星群／長押し 星神の大光線。空中でジャンプを押し続けると飛ぶ）</span>
  <span><b>次元の跡</b>：時空手裏剣の歪みと、アーサーの断界剣はその場に残り、触れた敵を傷つけ続ける。上限（手裏剣24・大手裏剣10・大剣5）を超えると古いものから消える</span>
  <span><b>ステージ2 雷雲の空中要塞</b>：丸い印に雷が落ちる（敵にも当たる）。光る床は点滅のあと放電する。突風で横に流される。光の柱に入ると空へ舞い上がる。ボスは雷鎧王ヴォルグ</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
@@ -296,7 +296,7 @@ const st={best:0,best2:0,stg:0,mute:false};let STG=0;
 try{Object.assign(st,JSON.parse(localStorage.getItem('skyrift')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){}};
 let MAXH=4;const PUFFS=4;
-const ABH={seikan:'J 流星駆け／長押し 七星光陣。Q 天球の闇、H 天墜',star:'J 星くずの息吹／長押し 大息吹',seishin:'J 流星群／長押し 星神の大光線（空中でジャンプ長押しで飛ぶ）',fox:'J 大太刀の三連斬り／長押し 十文字金閃',warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 飛ぶ斬撃の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',hien:'J 緋閃（瞬時に間合いへ）／長押し 九連・緋旋玉',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
+const ABH={seikan:'J 流星駆け／長押し 七星光陣。Q 天球の闇、H 天墜',star:'J 星光弾／長押し 星降り',seishin:'J 流星群／長押し 星神の大光線（空中でジャンプ長押しで飛ぶ）',fox:'J 大太刀の三連斬り／長押し 十文字金閃',warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 飛ぶ斬撃の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',hien:'J 緋閃（瞬時に間合いへ）／長押し 九連・緋旋玉',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
 // 攻撃は「こうげき・特技・攻撃2」の3つ。必殺技で変身する
 const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時空武神',spDur:11,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>isFox()?foxDrop():timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣（持ち続けると焔鎧竜に変身）'],on:()=>mushaOn(),
   sa:{n:'時空手裏剣',d:'長押しで大時空手裏剣',cd:2.6},a2:{n:'刻止め',cd:8,f:dimStop}},
@@ -308,8 +308,8 @@ const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時�
   j:{n:'焔球',cd:0.46,f:ryBall},sa:{n:'龍巻',d:'敵を吸い寄せて進む',cd:3.4,f:ryTwist},a2:{n:'天雷',cd:5.5,f:ryThunder}},
  {name:'シナト',title:'嵐の猫',main:'wind',spName:'天嵐大玉',spDur:3.6,spd:8.8,jump:12.4,puffs:6,hp:4,cs:5,col:{eye:'#5ab4ff'},end:'#ffc83a',drop:()=>snDrop(),kt:['J 旋風玉／長押し 風刃手裏剣（最大で覇獣玉。持ち続けると金炎天衣、さらに陽輪天衣に変身）','Q 風分身（三体が突撃）'],on:()=>snUlt(),
   sa:{n:'風分身',d:'三体が突撃',cd:2.8,f:snClones},a2:{n:'分身コイン集め',cd:3,f:()=>snFetch()}},
- {name:'星龍',title:'流星の白銀竜',main:'star',sp:'seishin',spName:'星神竜',spDur:12,spd:8.4,jump:12.4,puffs:6,glide:1.6,hp:5,cs:5,col:{eye:'#9ab8ff'},end:'#bfe0ff',drop:()=>stDrop(),kt:['J 星くずの息吹／長押し 大息吹','Q 星翼の舞（九つの星が敵を追う）／長押し 星環竜に変身'],on:()=>stOnFX(),
-  j:{n:'星くずの息吹',cd:0.4,f:()=>stBeam(0)},sa:{n:'星翼の舞',d:'九つの星が敵を追う',cd:2.6,f:stShards},a2:{n:'星の守り',cd:9,f:stGuard}}];
+ {name:'星龍',title:'流星の白銀竜',main:'star',sp:'seishin',spName:'星神竜',spDur:12,spd:8.4,jump:12.4,puffs:6,glide:1.6,hp:5,cs:5,col:{eye:'#9ab8ff'},end:'#bfe0ff',drop:()=>stDrop(),kt:['J 星光弾／長押し 星降り','Q 星翼の舞（九つの星が敵を追う）／長押し 星環竜に変身'],on:()=>stOnFX(),
+  j:{n:'星光弾',cd:0.4,f:stLight},sa:{n:'星翼の舞',d:'九つの星が敵を追う',cd:2.6,f:stShards},a2:{n:'星の守り',cd:9,f:stGuard}}];
 let CH=CHS[0],YR=null,AR=null,NR=null,aAura=null,hAura=null,sAura=null,nAura=null,SR=null,stAura=null;
 function setChar(i){CH=CHS[i];SA=CH.sa;[YR,AR,null,null,NR,SR].forEach((R,k)=>{if(R)for(const g of [R.b,R.h,R.t,...R.a,...R.l,...R.w])g.visible=k===i});aAura.visible=i===1;hAura.visible=i===2;sAura.visible=i===3;nAura.visible=i===4;stAura.visible=i===5;yAura.visible=i===0;HERO.c.value.copy(lin(CH.col.eye)).multiplyScalar(0.3);HERO.g.value.copy(lin(CH.col.eye)).multiplyScalar(1.6);$('a2N').textContent=CH.a2.n;if(AC)clearHold();setAbility(CH.main)}
 // ================= シーン =================
@@ -1123,7 +1123,7 @@ function atkPress(){
 }
 function atkRelease(){
  if(P.atk&&state==='play'){
-  {if(P.ability==='musha'){if(P.atkT>=0.5)(isFox()?foxCross:mushaWave)();else mushaTap()}else if(P.ability==='titan'){if(P.atkT>=0.5)(TI.sk?auSeikenJin:P.spT>0?auSeiza:titanSmash)();else (TI.sk?auSeikenTap:titanTap)()}else if(P.ability==='phoenix'){if(P.atkT>=0.5)hiBird();else hiTap()}else if(P.ability==='ryuou'){if(P.atkT>=0.5)ryBreath();else ryTap()}else if(P.ability==='kinen'){if(P.atkT>=0.5)snBeast();else snArm()}else if(P.ability==='youten'){if(P.atkT>=0.5)snWBeast(true);else yoTap()}else if(P.ability==='hien'){if(P.atkT>=0.5)hiNine();else hiFlash()}else if(P.ability==='wind')snRelease();else if(P.ability==='star'){if(P.atkT>=0.5)stBeam(1)}else if(P.ability==='seishin'){if(P.atkT>=0.5)stBeam(2);else stMeteor()}else if(P.ability==='seikan'){if(P.atkT>=0.5)stSeven();else stDash()}else if(CH.j){if(P.ability==='king'&&P.atkT>=0.6)auSlash()}else if(P.atkT<0.3)castVortex();else if(P.atkT>=0.6)yomiRaikou();if(P.phaseT>0){P.phaseCD=1.2;P.phaseT=0}}
+  {if(P.ability==='musha'){if(P.atkT>=0.5)(isFox()?foxCross:mushaWave)();else mushaTap()}else if(P.ability==='titan'){if(P.atkT>=0.5)(TI.sk?auSeikenJin:P.spT>0?auSeiza:titanSmash)();else (TI.sk?auSeikenTap:titanTap)()}else if(P.ability==='phoenix'){if(P.atkT>=0.5)hiBird();else hiTap()}else if(P.ability==='ryuou'){if(P.atkT>=0.5)ryBreath();else ryTap()}else if(P.ability==='kinen'){if(P.atkT>=0.5)snBeast();else snArm()}else if(P.ability==='youten'){if(P.atkT>=0.5)snWBeast(true);else yoTap()}else if(P.ability==='hien'){if(P.atkT>=0.5)hiNine();else hiFlash()}else if(P.ability==='wind')snRelease();else if(P.ability==='star'){if(P.atkT>=0.5)stRain()}else if(P.ability==='seishin'){if(P.atkT>=0.5)stBeam(2);else stMeteor()}else if(P.ability==='seikan'){if(P.atkT>=0.5)stSeven();else stDash()}else if(CH.j){if(P.ability==='king'&&P.atkT>=0.6)auSlash()}else if(P.atkT<0.3)castVortex();else if(P.atkT>=0.6)yomiRaikou();if(P.phaseT>0){P.phaseCD=1.2;P.phaseT=0}}
  }
  P.atk=false;P.atkT=0;
 }
@@ -2567,6 +2567,18 @@ function stBeam(lv,nm){const [fx,fz]=aimFace(lv?22:16,0.3),G=lv===2?1:0,L=[11,17
 function stMeteor(){const [fx,fz]=aimFace(24,0.2),T=a2Spot(fx,fz,24,5,6);popText(P.pos,'流星群','#bfe0ff',true);sfx('throw');for(let i=0;i<5;i++){const q=T[i%T.length],p=v(q.x+(i?(rnd()-0.5)*3:0),q.y,q.z+(i?(rnd()-0.5)*3:0)),s=new THREE.Mesh(stStarG,stCoreM);s.scale.setScalar(1.6);let hit=false;
  tfx(s,0.55+i*0.08,(o,k)=>{const u=Math.min(1,k*(0.55+i*0.08)/0.4);o.position.set(p.x-6*(1-u),p.y+0.6+12*(1-u),p.z-4*(1-u));o.rotation.z+=0.4;if(rnd()<0.9)spawn(o.position.x,o.position.y,o.position.z,2,4,1,0.5,0.6,0.06,CS_ST);
   if(u>=1&&!hit){hit=true;o.visible=false;a2Hit(p.x,p.y,p.z,2.8,3.2,0.9);sfx('boom');impact('#8ab8ff',0.35);shake=Math.max(shake,0.4);ringFX(p.x,p.y+0.2,p.z,2.2);waveFX(p,1.4,0.5,0.5);sparkFX(v(p.x,p.y+0.6,p.z),'#bfe0ff',14,16);flashL(p,'#8ab8ff',7,0.3)}})}}
+// 天体魔法の通常攻撃：星光弾（三つの光が敵を追う）／長押し 星降り（頭上に八つの星を浮かべ、敵へ降らせる）
+function stBolt(p,vel,e,G,amt,d){const g=new THREE.Mesh(shGeo,stOrbM);g.position.copy(p);g.scale.setScalar(0.01);let end=false,t=0;
+ tfx(g,1.3+d,(o,k,dt)=>{if(end)return;t+=dt;if(t<d){o.scale.setScalar(G*Math.min(1,t/d*1.5));p.y+=dt*0.6;o.position.copy(p);if(rnd()<0.4)spawn(p.x,p.y,p.z,0,0.6,0,0.3,0.4,0.04,CS_ST);return}
+  if(d&&!o.go){o.go=1;if(e&&(e===boss?boss.state!=='dead':e.alive)){tPos(e,_t25);vel.set(_t25.x-p.x,_t25.y-p.y,_t25.z-p.z).setLength(24)}}
+  if(e&&(e===boss?boss.state!=='dead':e.alive)){tPos(e,_t25);turnTo(vel,_t25.x,_t25.y,_t25.z,p.x,p.y,p.z,d?22:12,dt)}p.addScaledVector(vel,dt);o.position.copy(p);o.scale.setScalar(G*(0.9+0.15*Math.sin(t*30)));spawn(p.x,p.y,p.z,-vel.x*0.05,0.3,-vel.z*0.05,0.3,0.4,0.04,CS_ST);
+  const fl=floorY(p.x,p.z,p.y+0.8),near=enemies.some(q=>q.alive&&Math.hypot(q.p.x-p.x,q.p.z-p.z)<0.7+q.r&&p.y>q.p.y-0.7&&p.y<q.p.y+q.h+0.7)||nBoss(p,0.5)&&p.y<boss.p.y+boss.h+1;
+  if(near||p.y<fl+0.15||k>0.96){end=true;o.visible=false;a2Hit(p.x,p.y-0.8,p.z,1.1+G*2,2.2,amt);sparkFX(p,'#8af0e0',6,12);ringFX(p.x,p.y+0.1,p.z,0.6+G*2);if(near){sfx('hit');shake=Math.max(shake,0.12+G*0.3)}}})}
+function stTargets(n,fx,fz,R){const used=new Set(),T=[];for(let i=0;i<n;i++){const e=nearT(P.pos.x,P.pos.y,P.pos.z,R,fx,fz,0,used);if(!e)break;T.push(e);if(e===boss)break;used.add(e)}return T}
+function stLight(){const [fx,fz]=aimFace(18,0.3),a0=Math.atan2(fx,fz),T=stTargets(3,fx,fz,20);P.face=a0;hero.rotation.y=a0;P.atkLinger=Math.max(P.atkLinger,0.25);sfx('zap');sfx('throw');
+ for(let i=0;i<3;i++){const a=a0+(i-1)*0.22,s=0.9+hero.scale.x*0.2;stBolt(v(P.pos.x+Math.sin(a)*0.6,P.pos.y+1.1*hero.scale.x,P.pos.z+Math.cos(a)*0.6),v(Math.sin(a)*26,0.5,Math.cos(a)*26),T.length?T[i%T.length]:null,0.2*s,0.4,0)}}
+function stRain(){const [fx,fz]=aimFace(22,0.2),a0=Math.atan2(fx,fz),T=stTargets(8,fx,fz,22);P.face=a0;hero.rotation.y=a0;P.atkLinger=Math.max(P.atkLinger,0.6);popText(P.pos,'星降り','#7ae8d8',true);sfx('mode');sfx('charge');impact('#05060c',0.4);ringFX(P.pos.x,P.pos.y+0.2,P.pos.z,2.4);
+ for(let i=0;i<8;i++){const a=i*0.785,p=v(P.pos.x+Math.cos(a)*1.7,P.pos.y+2.6+(i%2)*0.4,P.pos.z+Math.sin(a)*1.7),q=T.length?T[i%T.length]:null,d=0.35+i*0.05;stBolt(p,q?v(0,8,0):v(fx*20,-6,fz*20),q,0.32,0.8,d)}}
 // 特技：星翼の舞。九つの星のかけらが敵を追う
 function stShards(fx,fz,G){sfx('throw');sfx('zap');const a0=Math.atan2(fx,fz),used=new Set(),T=[];for(let i=0;i<9;i++){const e=nearT(P.pos.x,P.pos.y,P.pos.z,24,fx,fz,0,used);if(!e)break;T.push(e);if(e===boss)break;used.add(e)}
  for(let i=0;i<9;i++){const a=a0+(i-4)*0.32,g=new THREE.Mesh(stStarG,i%3?stCoreM:stBeamM),p=v(P.pos.x+Math.sin(a)*1.1,P.pos.y+1.3+(i%2)*0.4,P.pos.z+Math.cos(a)*1.1),vel=v(Math.sin(a)*17,3,Math.cos(a)*17),e=T.length?T[i%T.length]:null;g.position.copy(p);let end=false,t=0;
