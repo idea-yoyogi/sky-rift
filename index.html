@@ -2159,17 +2159,17 @@ const aoM=mkBM('#4ac8ff');
  
  }
 // ================= アーサー必殺「蒼き巨神」：巨神の胸に浮かび、巨大な刀をふるう =================
-var TI={gt:0,t:0,o:9,y:0,k:0,m:-1,sw:9,d:1,n:0,cd:0,buf:0,rst:0,ch:0,q:UGI.slice()};const TS0=0.92;
+var TI={gt:0,t:0,o:9,y:0,k:0,m:-1,sw:9,d:1,n:0,cd:0,buf:0,rst:0,ch:0,u:0,cs:0,rg:0,q:UGI.slice()};const TS0=0.92;
 UG.g.visible=false;UG.g.scale.setScalar(TS0);scene.add(UG.g);ugU.uA.value=0.66;
 const titanOn=()=>P.ability==='titan';
 crestA.push(o=>{const on=titanOn(),g=UG.g,pt=!on&&TI.o>=0.6,vis=!pt||AU.b>0.02;g.visible=vis;if(!vis)return;
  g.scale.setScalar(pt?0.62+0.1*AU.b+0.16*AU.g2:TS0);UG.lg[0].visible=UG.lg[1].visible=!pt;UG.fl.visible=!pt||AU.g2>0.03;ugU.uA.value=pt?0.6*AU.b:0.66;
  if(pt){UG.fl.scale.setScalar(Math.max(0.01,0.55*AU.g2));ugWing(o,1-AU.g2);g.position.set(P.pos.x,hero.position.y-0.72,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=1e4;ugU.uD.value=-1e4;for(const e of UG.gl)e.visible=AU.b>0.5;UG.top.position.y=2+Math.sin(o*3)*0.03;ugPose(TI.q);return}
- const y=on?P.pos.y:TI.y,u=on?TI.t/0.75:1;TI.y=y;hero.position.y+=TI.k*(1.75+0.08*Math.sin(o*2.4));
- g.position.set(P.pos.x,y,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
+ const y=on?P.pos.y:TI.y,u=on?TI.t/0.75:1;TI.y=y;hero.position.y+=TI.k*(1.75+0.08*Math.sin(o*2.4))+TI.u*0.5;
+ g.position.set(P.pos.x,y+TI.u*0.5,P.pos.z);g.rotation.y=hero.rotation.y;ugU.uT.value=o;ugU.uR.value=u<1?y-1+u*TS0*6.8:1e4;ugU.uD.value=on?-1e4:y-1.5+TI.o/0.6*TS0*7.5;
  UG.fl.scale.setScalar(Math.max(0.01,0.7*TI.k*clamp((TI.t-0.5)/0.3,0,1)));ugWing(o,0);for(const e of UG.gl)e.visible=on&&TI.t>0.6;
  const run=P.ground?Math.min(1.2,Math.hypot(P.vel.x,P.vel.z)/7.5):0,s=Math.sin(o*9)*0.5*run;UG.lg[0].rotation.x=P.ground?s:0.35;UG.lg[1].rotation.x=P.ground?-s:-0.25;UG.top.position.y=2+Math.abs(Math.cos(o*9))*0.07*run+Math.sin(o*2)*0.025;ugPose(TI.q)});
-function titanOnFX(nm=CH.spName){const p=P.pos.clone();Object.assign(TI,{sk:0,gt:0,t:0,o:9,m:-1,sw:9,n:0,cd:0.6,buf:0,rst:0,ch:0,q:UGI.slice()});sfx('mode');sfx('phase');sfx('boss');impact('#05060c',1);popText(p,nm,'#6ad8ff',true);
+function titanOnFX(nm=CH.spName){const p=P.pos.clone();Object.assign(TI,{sk:0,gt:0,t:0,o:9,m:-1,sw:9,n:0,cd:0.6,buf:0,rst:0,ch:0,u:0,cs:0,q:UGI.slice()});sfx('mode');sfx('phase');sfx('boss');impact('#05060c',1);popText(p,nm,'#6ad8ff',true);
  ringFX(p.x,p.y+0.4,p.z,4);flashL(p,'#4ac8ff',12,0.9);for(let i=0;i<8;i++){const a=i*0.785;boltFX(p.x,p.y+0.3,p.z,p.x+Math.cos(a)*4,p.y+1+rnd()*4,p.z+Math.sin(a)*4,i%2?'#ffffff':'#4ac8ff',0.4,0.9,0.5)}
  tfx(new THREE.Object3D(),0.8,()=>{for(let i=0;i<5;i++){const a=rnd()*6.28;spawn(P.pos.x+Math.cos(a)*2,P.pos.y+rnd()*2,P.pos.z+Math.sin(a)*2,-Math.cos(a)*2,7+rnd()*6,-Math.sin(a)*2,0.5,0.7,0.05,i%3?5:CS_MONO)}})}
 // 巨神の斬撃：袈裟斬り → 横薙ぎ → 両手の斬り下ろし（長押しは、光の剣が走る 蒼天斬）
@@ -2215,7 +2215,7 @@ const AUS=3.2,auHB=new THREE.MeshBasicMaterial({color:lin('#3a8cff').multiplySca
  const sg=new THREE.ExtrudeGeometry((()=>{const s=new THREE.Shape(),q=Array.from({length:8},(_,i)=>{const a=Math.PI/2+i*Math.PI/4,k=i%2?0.07:0.2;return[Math.cos(a)*k,Math.sin(a)*k]});s.moveTo(...q[0]);for(const p of q.slice(1))s.lineTo(...p);s.closePath();return s})(),{depth:0.04,bevelEnabled:false});
  for(let i=0;i<8;i++){const a=i/8*6.283,m=new THREE.Mesh(sg,auGG);m.position.set(Math.cos(a)*1.35,Math.sin(a)*1.35,0);g.add(m)}}
 ugU.uS={value:0};
-crestA.push(o=>{const sk=titanOn()&&TI.sk>0,st=titanOn()&&P.spT>0,ok=UG.g.visible&&TI.k>0.9;UG.hs.visible=ok&&sk;UG.st.visible=ok&&st;if(UG.st.visible)UG.st.rotation.z=o*0.3;if(UG.hs.visible){auHB.opacity=0.75+0.1*Math.sin(o*3)}
+crestA.push(o=>{const sk=titanOn()&&TI.sk>0,st=titanOn()&&P.spT>0,ok=UG.g.visible&&TI.k>0.9;UG.hs.visible=ok&&(sk||TI.u>0.66);UG.hs.scale.setScalar(sk?1:Math.max(0.01,(TI.u-0.66)/0.34));UG.st.visible=ok&&st;if(UG.st.visible)UG.st.rotation.z=o*0.3;if(UG.hs.visible){auHB.opacity=0.75+0.1*Math.sin(o*3)}
  ugU.uS.value+=((st?1:0)-ugU.uS.value)*0.06;if(UG.hs.visible&&rnd()<0.6){const p=_sv.setFromMatrixPosition(UG.hs.matrixWorld);spawn(p.x+(rnd()-0.5)*1.5,p.y+rnd()*3,p.z+(rnd()-0.5)*1.5,0,2,0,0.4,0.5,0.04,5)}if(UG.st.visible&&rnd()<0.5)spawn(P.pos.x+(rnd()-0.5)*4,P.pos.y+rnd()*6,P.pos.z+(rnd()-0.5)*4,0,0.8,0,0.6,0.5,0.04,CS_K)});
 function auSeiken(){TI.sk=1;TI.gt=AUG;P.atk=false;P.atkT=0;setAbility('titan');const p=P.pos.clone();popText(p,'聖剣解放','#6ad8ff',true);sfx('mode');sfx('boss');sfx('boom');impact('#05060c',1);shake=Math.max(shake,0.8);radial=Math.max(radial,0.7);hitStop=Math.max(hitStop,0.08);ringFX(p.x,p.y+0.4,p.z,5);waveFX(p,2.4,0.6,0.7);flashL(p,'#4ac8ff',13,0.8);
  for(let i=0;i<10;i++){const a=i*0.628;boltFX(p.x,p.y+6,p.z,p.x+Math.cos(a)*5,p.y,p.z+Math.sin(a)*5,'#4ac8ff',0.45,0.8,0.5)}}
@@ -2236,9 +2236,17 @@ function auSeikenJin(){if(state!=='play')return;if((P.ymCD||0)>0){auSeikenTap();
 function auSeiza(){titanSmash();const T=[],used=new Set();for(let i=0;i<8;i++){const e=nearT(P.pos.x,P.pos.y,P.pos.z,22,0,1,-2,used);if(!e)break;T.push(e);if(e===boss)break;used.add(e)}if(!T.length)return;popText(v(P.pos.x,P.pos.y+2,P.pos.z),'星座の裁き','#ffcc55',true);
  let i=0,l=v(P.pos.x,P.pos.y+6,P.pos.z);tfx(new THREE.Object3D(),0.2+T.length*0.12,(o,k)=>{while(i<T.length&&k*(0.2+T.length*0.12)>=0.2+i*0.12){const e=T[i++];if(e!==boss&&!e.alive)continue;tPos(e,_t25);const p=_t25.clone();boltFX(l.x,l.y,l.z,p.x,p.y,p.z,'#ffcc55',0.35,0.15,0.6);a2Hit(p.x,p.y-0.8,p.z,1.8,3,1.5);sfx('zap');sparkFX(p,'#ffcc55',12,14);ringFX(p.x,p.y,p.z,1.4);flashL(p,'#ffb040',6,0.3);l=p}})}
 function stepTitan(dt){auStorm(dt);if(titanOn()&&P.spT<=0){if(state==='play'&&!(P.atk&&!TI.sk&&P.atkT>1.2))TI.gt-=dt;if(!TI.sk&&state==='play'&&P.atk&&P.atkT>=AUS)auSeiken();else if(TI.gt<=0)auFullEnd()}stepAura(dt);const on=titanOn();if(on){TI.t+=dt;TI.o=0}else TI.o+=dt;TI.k+=((on?1:0)-TI.k)*Math.min(1,dt*6);if(!on&&TI.k<0.02)TI.k=0;TI.sw+=dt;TI.cd=Math.max(0,TI.cd-dt);TI.rst-=dt;if(TI.rst<=0)TI.n=0;
- const T=TI.m>=0&&TI.sw<TI.d+0.18?UGE[TI.m]:TI.ch>0.05?UGW[2]:UGI,r=Math.min(1,dt*(T===UGI?7:T===UGW[2]?12:20));for(let i=0;i<11;i++)TI.q[i]+=(T[i]-TI.q[i])*r;
- if(!on){TI.ch=AU.hold?1:0;return}if(TI.buf>0){TI.buf-=dt;if(TI.cd<=0)(TI.sk?auSeikenTap:titanTap)()}TI.ch=state==='play'&&P.atk?Math.min(1,Math.max(0,P.atkT-0.2)/0.35):Math.max(0,TI.ch-dt*8);
+ TI.u=on&&!TI.sk&&P.spT<=0&&state==='play'&&P.atk?clamp((P.atkT-0.55)/(AUS-0.55),0,1):Math.max(0,TI.u-dt*4);
+ const T=TI.m>=0&&TI.sw<TI.d+0.18?UGE[TI.m]:TI.ch>0.05?(TI.u>0?auCP(TI.u):UGW[2]):UGI,r=Math.min(1,dt*(T===UGI?7:T===UGW[2]?12:20));for(let i=0;i<11;i++)TI.q[i]+=(T[i]-TI.q[i])*r;
+ if(!on){TI.ch=AU.hold?1:0;return}auChargeFX(dt);if(TI.buf>0){TI.buf-=dt;if(TI.cd<=0)(TI.sk?auSeikenTap:titanTap)()}TI.ch=state==='play'&&P.atk?Math.min(1,Math.max(0,P.atkT-0.2)/0.35):Math.max(0,TI.ch-dt*8);
  if(state==='play'){if(rnd()<0.7)spawn(P.pos.x+(rnd()-0.5)*3,P.pos.y+rnd()*4,P.pos.z+(rnd()-0.5)*3,0,2+rnd()*2,0,0.5,0.35,0.03,5);if(TI.ch>0.2){const a=rnd()*6.28;boltFX(P.pos.x,P.pos.y+5,P.pos.z,P.pos.x+Math.cos(a)*2.5,P.pos.y+5+Math.sin(a)*2.5,P.pos.z,rnd()<0.5?'#ffffff':'#4ac8ff',0.08,0.6,0.4)}}}
+// 聖剣解放までのため：3段階で姿勢と演出が変わる（1 低く構える 2 剣を掲げ金の火花 3 天へ突き上げ、金の雷が剣に集まり聖剣が形になる）
+const AUC1=[-1.3,0.2,0.2,-0.5,0.9,-1.2,-0.2,0,-0.6,0,0.25],AUC2=[-2.3,0.05,0.1,-0.4,0.7,-2.2,0,0,-0.5,0,0],AUC3=[-3.4,-0.05,0,-0.15,0.3,-3.3,0.15,0,-0.25,0,-0.45],AUCB=AUC1.slice();
+function auCP(u){const a=u<0.5?AUC1:AUC2,b=u<0.5?AUC2:AUC3,k=u<0.5?u*2:(u-0.5)*2,s=k*k*(3-2*k),tr=u>0.75?Math.sin(TI.t*45)*0.035*(u-0.75)*4:0;for(let i=0;i<11;i++)AUCB[i]=a[i]+(b[i]-a[i])*s+(i===0||i===5?tr:0);return AUCB}
+function auChargeFX(dt){const u=TI.u,o=P.pos;if(u<=0){TI.cs=0;return}const s=u<0.33?1:u<0.66?2:3;if(s>TI.cs){TI.cs=s;sfx('charge');ringFX(o.x,o.y+0.15,o.z,1.5+s*1.2);if(s===3)sfx('mode')}
+ if((TI.rg-=dt)<=0){TI.rg=0.5-0.12*s;ringFX(o.x,o.y+0.1,o.z,1.2+u*3)}
+ if(s>=2&&rnd()<0.4+u*0.5){const a=rnd()*6.28,r=1+rnd()*2.5;spawn(o.x+Math.cos(a)*r,o.y+0.3+rnd()*2,o.z+Math.sin(a)*r,-Math.cos(a)*1.5,3+rnd()*3,-Math.sin(a)*1.5,0.5,0.6,0.05,CS_K)}
+ if(s===3&&rnd()<0.22){const p=_sv.setFromMatrixPosition(UG.sw.matrixWorld);boltFX(p.x+(rnd()-0.5)*4,p.y+12,p.z+(rnd()-0.5)*4,p.x,p.y+4.5,p.z,rnd()<0.5?'#ffd36a':'#7ad0ff',0.1,0.45,0.3)}}
 // 青い雷を1本落とす（見た目と小さな攻撃）
 const auV=new THREE.Vector3();function auBolt(x,y,z,dm=0.45){boltFX(x+(rnd()-0.5)*2,y+13,z+(rnd()-0.5)*2,x,y,z,rnd()<0.5?'#2a8cff':'#4ab8ff',0.26,1.1,0.5,0.12);boltFX(x,y+9,z,x,y,z,'#7ad0ff',0.18,0.6,0.2,0.05);ringFX(x,y+0.2,z,1.1);flashL(v(x,y+1,z),'#2a8cff',5,0.2);sparkFX(v(x,y+0.4,z),'#6ac8ff',6,10);if(rnd()<0.5)sfx('spear');if(dm)a2Hit(x,y,z,1.8,3,dm)}
 // ため攻撃：ためている間、まわりに青い雷が落ちる（敵に当たる）
