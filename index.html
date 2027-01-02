@@ -1307,7 +1307,7 @@ function cutIn(){const el=$('cutin');el.style.setProperty('--c',CH.col.eye);$('c
 function stepFX(dt,rdt){
  for(const s of SPK){if(!s.m.visible)continue;s.t+=dt;if(s.t>=s.d){s.m.visible=false;continue}const k=1-s.t/s.d;s.m.position.addScaledVector(s.v,dt);s.v.multiplyScalar(1-dt*3.5);s.v.y-=dt*14;
   _sv.copy(s.m.position).add(s.v);s.m.lookAt(_sv);s.m.scale.set(k,k,0.25+s.v.length()*0.045*k);s.m.material.opacity=k}
- for(let i=TFX.length-1;i>=0;i--){const f=TFX[i];f.t+=dt;const k=f.t/f.d;if(k>=1||f.par!==lvl){f.par.remove(f.o);TFX.splice(i,1);continue}f.fn(f.o,k,dt)}
+ for(let i=TFX.length-1;i>=0;i--){const f=TFX[i];f.t+=f.o.userData.sl?dt*ykSlow(f.o.position):dt;const k=f.t/f.d;if(k>=1||f.par!==lvl){f.par.remove(f.o);TFX.splice(i,1);continue}f.fn(f.o,k,dt)}
  const view=$('view'),W=view.clientWidth,Hh=view.clientHeight;
  for(let i=POPS.length-1;i>=0;i--){const o=POPS[i];o.t+=rdt;if(o.t>0.95){o.el.remove();POPS.splice(i,1);continue}_sv.copy(o.p);_sv.y+=o.t*1.3;_sv.project(cam);
   if(_sv.z>1){o.el.style.opacity=0;continue}const s=o.t<0.1?0.5+o.t*9:1.4-Math.min(0.4,(o.t-0.1)*1.3);
@@ -1819,10 +1819,10 @@ enemy=(f=>function(kind,x,top,z,axis,amp,spd){const e=f(kind,x,top,z,axis,amp,sp
 hitHP=(f=>function(e,n){if(e.alive&&!(e.hinv>0)&&!e.upd){if(e.ai==='rec'){n+=1;popText(v(e.p.x,e.p.y+0.8,e.p.z),'COUNTER!','#ffe27a')}else if(e.ai==='tel'&&n>=2){e.ai='rec';e.at=0}}f(e,n)})(hitHP);
 const AIK={beetle:'dash',spiky:'dash',hinoko:'leap',tsurara:'ice',tsumuji:'spin',bat:'swoop',yugami:'blink'};
 function gndAt(x,z,y){for(const s of solids)if(s.active&&s.kind==='ground'&&x>s.min.x+0.4&&x<s.max.x-0.4&&z>s.min.z+0.4&&z<s.max.z-0.4&&Math.abs(s.max.y-y)<0.15)return true;return false}
-function warnRing(x,y,z,r,d,c='#ff4a2a'){const m=new THREE.Mesh(new THREE.RingGeometry(r*0.82,r,28),new THREE.MeshBasicMaterial({color:lin(c).multiplyScalar(2),transparent:true,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y+0.12,z);tfx(m,d,(o,k)=>o.material.opacity=0.45+0.5*Math.abs(Math.sin(k*18)))}
-function stepAI(dt){let busy=0;for(const e of enemies)if(e.alive&&(e.ai==='tel'||e.ai==='act'))busy++;
- for(const e of enemies){if(!e.alive||e.upd||e.hp===undefined)continue;
-  e.hinv=Math.max(0,e.hinv-dt);e.hflash=Math.max(0,e.hflash-dt*5);if(e.hflash>0)e.g.scale.setScalar(1+e.hflash*0.3);if(stopped(e.p))continue;
+function warnRing(x,y,z,r,d,c='#ff4a2a'){const m=new THREE.Mesh(new THREE.RingGeometry(r*0.82,r,28),new THREE.MeshBasicMaterial({color:lin(c).multiplyScalar(2),transparent:true,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y+0.12,z);m.userData.sl=1;tfx(m,d,(o,k)=>o.material.opacity=0.45+0.5*Math.abs(Math.sin(k*18)))}
+function stepAI(_ad){let busy=0;for(const e of enemies)if(e.alive&&(e.ai==='tel'||e.ai==='act'))busy++;
+ for(const e of enemies){if(!e.alive||e.upd||e.hp===undefined)continue;const dt=_ad*ykSlow(e.p);
+  e.hinv=Math.max(0,e.hinv-_ad);e.hflash=Math.max(0,e.hflash-_ad*5);if(e.hflash>0)e.g.scale.setScalar(1+e.hflash*0.3);if(stopped(e.p))continue;
   const p=e.p,dx=P.pos.x-p.x,dz=P.pos.z-p.z,d=Math.hypot(dx,dz)||1;if(d>30&&!e.ai)continue;
   if(e.kind==='mamoribi'){e.aiC-=dt;if(e.aiC<=0){e.aiC=2.6;const q=enemies.find(q=>q.alive&&!q.big&&q!==e&&q.hp<q.max&&Math.hypot(q.p.x-p.x,q.p.z-p.z)<9);if(q){q.hp++;popText(q.p,'+1','#7aff9a');boltFX(p.x,p.y+0.6,p.z,q.p.x,q.p.y+0.6,q.p.z,'#7aff9a',0.3,0.2,0.2)}}continue}
   const k=AIK[e.kind];if(!k)continue;
@@ -1860,7 +1860,7 @@ function bossTire(b){b.state='tired';b.t=0;b.thrown=0;bossCore(b).visible=true;p
 function bossCalm(b){if(b.core)b.core.visible=false;if(b.las){lvl.remove(b.las);b.las=null}b.g.rotation.x=0;b.g.scale.set(1,1,1)}
 function bossRage(b){bossCalm(b);b.nr=false;b.rage=true;b.did=false;b.jc=0;b.t=0;b.thrown=0;b.state='rage'}
 function bossLand(b){if(b.nr){bossRage(b);return}b.jc=(b.jc||0)+1;if(b.ph>=2)bossRing(b);if(b.jc<b.ph){b.state='jump';b.t=0.1}else {b.jc=0;bossTire(b)}}
-function bossRing(b){const x=b.p.x,z=b.p.z,y=b.top,ring=new THREE.Mesh(new THREE.TorusGeometry(1,0.22,6,64),new THREE.MeshBasicMaterial({color:lin('#ff6a2a').multiplyScalar(2.4),transparent:true,depthWrite:false}));ring.rotation.x=Math.PI/2;ring.position.set(x,y+0.25,z);
+function bossRing(b){const x=b.p.x,z=b.p.z,y=b.top,ring=new THREE.Mesh(new THREE.TorusGeometry(1,0.22,6,64),new THREE.MeshBasicMaterial({color:lin('#ff6a2a').multiplyScalar(2.4),transparent:true,depthWrite:false}));ring.userData.sl=1;ring.rotation.x=Math.PI/2;ring.position.set(x,y+0.25,z);
  let hit=false;tfx(ring,1.5,(o,k)=>{const R=1+k*17;o.scale.set(R,R,1+k*2);o.material.opacity=1-k*0.6;if(!hit&&state==='play'&&Math.abs(Math.hypot(P.pos.x-x,P.pos.z-z)-R)<0.7&&P.pos.y<y+0.9){hit=true;hurt(P.pos.x-x,P.pos.z-z)}})}
 function bossPick(b){b.thrown=0;b.did=false;const np=b.hp<=b.max/3?3:b.hp<=b.max*2/3?2:1;if(np>b.ph){b.ph=np;bossRage(b);return}
  const few=enemies.filter(e=>e.alive&&e.p.z<-505).length<2;let L=b.ph===1?['throw','jump','quake','jump']:b.ph===2?['jump','quake','rain','laser','throw']:['jump','laser','rain','laser','quake'];if(few&&rnd()<0.15)L=['summon'];
@@ -1987,7 +1987,7 @@ function deck(x,top,z,w,d){const g=new THREE.Group(),r=Math.min(w,d),hh=clamp(r*
 const COILS=[],coilR=glowM('#6ad8ff',2.2);function tower(x,top,z,h=6){const g=new THREE.Group(),bg=mergeG([[Cy(0.28,0.6,h,8),mtx(0,h/2)],[Cy(0.8,0.95,0.5,8),mtx(0,0.25)]]);bg.computeVertexNormals();const c=new THREE.Mesh(bg,deckB);c.castShadow=true;g.add(c);
  g.add(new THREE.Mesh(mergeG([0.55,0.7,0.85].map((k,i)=>[new THREE.TorusGeometry(0.75-i*0.12,0.08,5,18),mtx(0,h*k,0,Math.PI/2)]).concat([[Sp(0.42,10,8),mtx(0,h+0.3)]])),coilR));g.position.set(x,top,z);lvl.add(g);COILS.push(v(x,top+h+0.3,z))}
 // 敵側の時間で進む演出（反撃タイム中は遅くなる）
-function etfx(o,d,fn){let t=0,end=false;return tfx(o,d/JSLOW+0.5,(q,k,dt)=>{if(end)return;t+=jdt(dt);if(t>=d){end=true;fn(q,1,dt);q.visible=false;return}fn(q,t/d,dt)})}
+function etfx(o,d,fn){let t=0,end=false;return tfx(o,d/(JSLOW*YDK)+0.5,(q,k,dt)=>{if(end)return;t+=jdt(dt)*ykSlow(o.position);if(t>=d){end=true;fn(q,1,dt);q.visible=false;return}fn(q,t/d,dt)})}
 const strG=new THREE.RingGeometry(0.86,1,32),strD=new THREE.CircleGeometry(1,32);
 function strike(x,y,z,R=1.7,D=1,trap){const g=new THREE.Group(),c=lin('#8ad8ff').multiplyScalar(2),a=new THREE.Mesh(strG,new THREE.MeshBasicMaterial({color:c,transparent:true,side:THREE.DoubleSide,depthWrite:false})),b=new THREE.Mesh(strD,new THREE.MeshBasicMaterial({color:lin('#4a8aff').multiplyScalar(1.4),transparent:true,opacity:0.35,side:THREE.DoubleSide,depthWrite:false}));
  a.rotation.x=b.rotation.x=-Math.PI/2;a.scale.setScalar(R);b.position.y=0.02;g.add(a,b);g.position.set(x,y+0.14,z);
@@ -2253,7 +2253,7 @@ const hgB=mergeG([[new THREE.ConeGeometry(0.5,0.78,10),mtx(0,0.4,0,Math.PI)],[ne
 
 function dimStop(fx,fz,G){ykClock(fx,fz,G)}
 // 特技の長押し：時間領域（待ち時間 YD.cd は特技の短押しと別）。足元に黒と金の床時計（ローマ数字の輪→歯車→リボン→波の輪→外枠→大きな針）が広がり、中の敵・ボス・敵の弾を遅くする
-const ykH=()=>CH===CHS[0]&&(P.ability==='warp'||isFox()),YD={t:0,r:12,x:0,y:0,z:0,g:null,u:null,T:0,cd:0,bk:0},YDT=9,YDB=2.3,YDK=0.3;
+const ykH=()=>CH===CHS[0]&&(P.ability==='warp'||isFox()),YD={t:0,r:12,x:0,y:0,z:0,g:null,u:null,T:0,cd:0,bk:0},YDT=9,YDB=2.3,YDK=0.2;
 function ykSlow(p){return YD.t>0&&Math.hypot(p.x-YD.x,p.z-YD.z)<YD.r&&Math.abs(p.y-YD.y)<10?YDK:1}
 function ydBuild(){const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},eoc=t=>1-Math.pow(1-cl(t),3),eox=t=>t>=1?1:1-Math.pow(2,-10*cl(t)),lp=(a,b,t)=>a+(b-a)*t;
  const M=(c,m,r,e=0)=>new THREE.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,emissive:lin(c),emissiveIntensity:e}),gP=M('#d4af37',0.8,0.26,0.16),gC=M('#e6d298',0.8,0.22,0.14),gB=M('#c29a34',0.75,0.36,0.12),bz=M('#6e5423',0.7,0.42,0.08),oM=M('#141418',0.3,0.65),oS=M('#0c0c10',0.55,0.34);
@@ -2300,7 +2300,7 @@ function ydBuild(){const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl
  const brk=()=>{for(const s of SH){const a=s.src?(FR.some(f=>f.me===s.src)?s.src.rotation.z:s.src.rotation.y):0,spin=s.src&&FR.some(f=>f.me===s.src);s.o.position.copy(s.h);if(spin)s.o.position.applyAxisAngle(UPV,a);s.o.rotation.set(0,a,0);s.o.scale.setScalar(1);const p=s.o.position,l=Math.hypot(p.x,p.z)||1,f=3+rnd()*9,H=hs.includes(s);s.d=l/48*0.65+rnd()*0.12;if(l<2)s.d=0;s.v.set(p.x/l*f+(rnd()-0.5)*8,H?46:16+rnd()*34,p.z/l*f+(rnd()-0.5)*8);s.w.set((rnd()-0.5)*9,(rnd()-0.5)*4,(rnd()-0.5)*9)}for(const o of whole)o.visible=false;BR.visible=true;for(const s of SH)if(GS.some(g=>g.me===s.src))s.v.y*=0.5};
  const fall=(t,dt)=>{for(const o of whole)o.visible=false;for(const s of SH){const u=t-s.d;if(u<0){s.o.rotation.z=(rnd()-0.5)*0.05;continue}s.v.y-=85*dt;s.o.position.addScaledVector(s.v,dt);s.o.rotation.x+=s.w.x*dt;s.o.rotation.y+=s.w.y*dt;s.o.rotation.z+=s.w.z*dt;s.o.scale.setScalar(Math.max(0.01,u<0.8?1:1-(u-0.8)/0.75))}};
  return{G,upd,brk,fall,BR}}
-function ydOpen(){if(!YD.g){const b=ydBuild();YD.g=b.G;YD.u=b.upd;YD.b=b}YD.bk=0;YD.b.BR.visible=false;const R=12*UP.rng,S=R/48,y=floorY(P.pos.x,P.pos.z,P.pos.y+1);Object.assign(YD,{t:YDT,r:R,x:P.pos.x,y,z:P.pos.z,T:0});YD.g.position.set(P.pos.x,y+0.02,P.pos.z);YD.g.scale.setScalar(S);YD.g.rotation.y=Math.atan2(cam.position.x-P.pos.x,cam.position.z-P.pos.z);YD.g.visible=true;YD.u(0,0);
+function ydOpen(){if(!YD.g){const b=ydBuild();YD.g=b.G;YD.u=b.upd;YD.b=b}YD.bk=0;YD.b.BR.visible=false;const R=12*UP.rng,S=R/48,fy=floorY(P.pos.x,P.pos.z,P.pos.y+1),y=fy<P.pos.y-6?P.pos.y-0.1:fy;Object.assign(YD,{t:YDT,r:R,x:P.pos.x,y,z:P.pos.z,T:0});YD.g.position.set(P.pos.x,y+0.02,P.pos.z);YD.g.scale.setScalar(S);YD.g.rotation.y=Math.atan2(cam.position.x-P.pos.x,cam.position.z-P.pos.z);YD.g.visible=true;YD.u(0,0);
  sfx('phase');sfx('warp');sfx('thud');impact('#05060c',0.5);popText(P.pos,'時間領域','#f0d27a',true);shake=Math.max(shake,0.25)}
 // 終わり際の1.2秒は針と歯車が暴走して震え、0秒で時計が砕けて崩れ落ちる（遅くする効果は砕けるまで）
 function ydStep(dt){if(!YD.g||!YD.g.visible)return;if(state!=='play'&&state!=='dying')return;const S=YD.r/48;
@@ -3392,8 +3392,8 @@ else if(P.pound===0){
   }
  }
  // 敵（反撃タイム中は遅い）
- const pdt=dt;dt=jdt(dt);if(JT>0&&boss)boss.inv=Math.max(0,boss.inv-(pdt-dt));const _zd=dt;
- for(const e of enemies){const dt=_zd*ykSlow(e.p);
+ const pdt=dt;dt=jdt(dt);if(JT>0&&boss)boss.inv=Math.max(0,boss.inv-(pdt-dt));const _zd=dt,_tz=t;
+ for(const e of enemies){const _sl=ykSlow(e.p),dt=_zd*_sl;e.lag=(e.lag||0)+_zd-dt;const t=_tz-e.lag;if(_sl<1&&e.alive){if(e.upd)e.hinv=Math.max(0,e.hinv-(_zd-dt));if(rnd()<0.14)spawn(e.p.x+(rnd()-0.5)*1.8,e.p.y+rnd()*(e.h+0.4),e.p.z+(rnd()-0.5)*1.8,0,-0.15,0,0.9,0.22,0.05,rnd()<0.6?2:CS_MONO)}
   if(e.die){e.die+=dt;e.g.scale.set(1+e.die*2,Math.max(0.05,1-e.die*4),1+e.die*2);if(e.die>0.4&&e.g.parent)lvl.remove(e.g);continue}
   if(!e.alive)continue;
   if(stopped(e.p)){if(e.upd)e.hinv=Math.max(0,e.hinv-dt);e.g.position.x=e.p.x;e.g.position.z=e.p.z;if(rnd()<0.12)spawn(e.p.x+(rnd()-0.5)*1.8,e.p.y+rnd()*1.6,e.p.z+(rnd()-0.5)*1.8,0,0,0,0.7,0.2,0.05,CS_MONO);continue}
@@ -3460,9 +3460,9 @@ else if(P.pound===0){
  }
  for(let i=vortices.length-1;i>=0;i--)if(vortices[i].dead)vortices.splice(i,1);
  // ボス
- dt=jdt(pdt);const _bd=dt;
- if(boss){const dt=_bd*ykSlow(boss.p);
-  const b=boss;b.inv=Math.max(0,b.inv-dt);b.flash=Math.max(0,b.flash-dt*4);
+ dt=jdt(pdt);const _bd=dt,_tb=t;
+ if(boss){const dt=_bd*ykSlow(boss.p);boss.lag=(boss.lag||0)+_bd-dt;const t=_tb-boss.lag;
+  const b=boss;b.inv=Math.max(0,b.inv-_bd);b.flash=Math.max(0,b.flash-dt*4);
   {const rg=b.rage?0.28+0.18*Math.sin(t*6):0;for(const m of b.mats)m.emissive.setRGB(b.flash*0.8+rg,b.flash*0.1+rg*0.15,b.flash*0.1)}
   if(b.state==='wait'){
    b.g.position.y=b.top+Math.sin(t*1.5)*0.05;
@@ -3511,7 +3511,7 @@ else {
     b.g.position.copy(b.p);const n=Math.floor((b.t-0.35)/0.8);
     b.arms.forEach(a=>a.rotation.x=-2+Math.max(0,Math.sin((b.t-0.35)/0.8*Math.PI*2))*2);
     if(b.t>0.35&&n<3&&n>=(b.thrown||0)){b.thrown=n+1;sfx('thud');shake=0.9;const x=b.p.x,z=b.p.z,y=b.top;
-     const ring=new THREE.Mesh(new THREE.TorusGeometry(1,0.22,6,64),new THREE.MeshBasicMaterial({color:lin('#ff6a2a').multiplyScalar(2.4),transparent:true,depthWrite:false}));ring.rotation.x=Math.PI/2;ring.position.set(x,y+0.25,z);
+     const ring=new THREE.Mesh(new THREE.TorusGeometry(1,0.22,6,64),new THREE.MeshBasicMaterial({color:lin('#ff6a2a').multiplyScalar(2.4),transparent:true,depthWrite:false}));ring.userData.sl=1;ring.rotation.x=Math.PI/2;ring.position.set(x,y+0.25,z);
      let hit=false;tfx(ring,1.7,(o,k)=>{const R=1+k*19;o.scale.set(R,R,1+k*2);o.material.opacity=1-k*0.6;if(rnd()<0.6){const a=rnd()*6.28;spawn(x+Math.cos(a)*R,y+0.3,z+Math.sin(a)*R,0,3,0,0.3,0.6,0.4,1)}
       if(!hit&&state==='play'&&Math.abs(Math.hypot(P.pos.x-x,P.pos.z-z)-R)<0.7&&P.pos.y<y+0.9){hit=true;hurt(P.pos.x-x,P.pos.z-z)}})}
     if(b.t>2.9)bossTire(b)
@@ -3519,7 +3519,7 @@ else {
     b.g.position.copy(b.p);b.arms.forEach(a=>a.rotation.x=-2.8);
     if(b.t>0.3&&b.thrown<10&&b.t>0.3+b.thrown*0.2){b.thrown++;const tx=b.thrown%3===1?tp.x+P.vel.x*0.6:b.p.x+(rnd()-0.5)*26,tz=b.thrown%3===1?tp.z+P.vel.z*0.6:b.p.z+(rnd()-0.5)*26,x=clamp(tx,-16,16),z=clamp(tz,-538,-506),y=b.top;
      const g=new THREE.Group(),wr=new THREE.Mesh(new THREE.RingGeometry(1,1.5,28),new THREE.MeshBasicMaterial({color:lin('#ff4a2a').multiplyScalar(2),transparent:true,side:THREE.DoubleSide,depthWrite:false}));wr.rotation.x=-Math.PI/2;wr.position.y=0.06;g.add(wr);
-     const rk=new THREE.Mesh(new THREE.IcosahedronGeometry(0.9,0),mat.boulder);rk.castShadow=true;g.add(rk);g.position.set(x,y,z);let hit=false;
+     const rk=new THREE.Mesh(new THREE.IcosahedronGeometry(0.9,0),mat.boulder);rk.castShadow=true;g.add(rk);g.userData.sl=1;g.position.set(x,y,z);let hit=false;
      tfx(g,1.4,(o,k)=>{const f=clamp((k-0.3)/0.5,0,1);rk.position.y=18*(1-f*f)+0.9;rk.rotation.x+=0.2;wr.material.opacity=k<0.8?0.4+0.5*Math.abs(Math.sin(k*25)):0;rk.visible=k<0.85;
       if(f>=1&&!hit){hit=true;sfx('thud');shake=Math.max(shake,0.5);burst(v(x,y+0.6,z),18,6,3,0.5,10);if(state==='play'&&Math.hypot(P.pos.x-x,P.pos.z-z)<1.7&&P.pos.y<y+2)hurt(P.pos.x-x+0.01,P.pos.z-z)}})}
     if(b.t>2.9)bossTire(b)
@@ -3535,7 +3535,7 @@ else if(b.state!=='tired')hurt(tp.x-b.p.x,tp.z-b.p.z);
   }
  }
  // 岩
- for(const r of rocks){
+ const _rd=dt;for(const r of rocks){const dt=_rd*ykSlow(r.m.position);
   r.t+=dt;
   if(r.state==='fly'){
    r.vel.y-=25*dt;r.m.position.addScaledVector(r.vel,dt);r.m.rotation.x+=dt*6;
