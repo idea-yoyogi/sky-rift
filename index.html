@@ -266,7 +266,7 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  <span><b>ステージ2 雷雲の空中要塞</b>：丸い印に雷が落ちる（敵にも当たる）。光る床は点滅のあと放電する。突風で横に流される。光の柱に入ると空へ舞い上がる。ボスは雷鎧王ヴォルグ</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
- <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは時空武神（J 大太刀の三連斬り／長押し 天断）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトは超巨大な嵐の玉を投げつける「天嵐大玉」。ボタンを長押しすると、超必殺技「緋炎天衣」に15秒間変身（無敵。J 緋閃／長押し 九連・緋旋玉）。変身の残り時間は、キャラの絵のまわりの輪と数字で表示</span>
+ <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは天刻時計（黒と金の天文時計を呼び、時を止めて周りの敵をまとめて裁く）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトは超巨大な嵐の玉を投げつける「天嵐大玉」。ボタンを長押しすると、超必殺技「緋炎天衣」に15秒間変身（無敵。J 緋閃／長押し 九連・緋旋玉）。変身の残り時間は、キャラの絵のまわりの輪と数字で表示</span>
  <span><b>回避／ドスン</b>：K・Shift。地上なら回避（出だしは無敵）、空中なら急降下。敵が光った直後にギリギリで回避すると「ジャスト回避」になり、約2秒間、敵だけが遅くなって攻撃力が上がる</span>
  <span><b>戦い方ランク</b>：ちがう技をつなぐほどD→SSSへ上がり、スコアと必殺技ゲージが増える。同じ技ばかりだと上がりにくく、ダメージを受けると下がる</span>
  <span><b>竜晶</b>：コースに3つ隠れている。光る竜珠を取ると必殺技ゲージが満タンになる</span>
@@ -298,7 +298,7 @@ const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){
 let MAXH=4;const PUFFS=4;
 const ABH={seisho:'J 星光弾／長押し 七環の裁き。Q 星翼の舞、H 星の守り',seikan:'J 流星駆け／長押し 七星光陣。Q 天球の闇、H 天墜',star:'J 星光弾／長押し 七環の裁き（さらに長押しで星晶竜）',seishin:'J 流星群／長押し 星神の大光線（空中でジャンプ長押しで飛ぶ）',fox:'J 大太刀の三連斬り／長押し 十文字金閃',warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 飛ぶ斬撃の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',hien:'J 緋閃（瞬時に間合いへ）／長押し 九連・緋旋玉',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
 // 攻撃は「こうげき・特技・攻撃2」の3つ。必殺技で変身する
-const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時空武神',spDur:11,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>isFox()?foxDrop():timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣（持ち続けると焔鎧竜に変身）'],on:()=>mushaOn(),
+const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',spName:'天刻時計',spDur:6,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>isFox()?foxDrop():timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣（持ち続けると焔鎧竜に変身）'],on:()=>ykClock(),
   sa:{n:'時空手裏剣',d:'長押しで大時空手裏剣',cd:2.6},a2:{n:'刻止め',cd:8,f:dimStop}},
  {name:'アーサー',title:'聖剣の獅子王',main:'king',sp:'titan',spName:'蒼星の王',spDur:11,spd:7.6,jump:11.8,hp:5,cs:5,col:{eye:'#6ac8ff'},end:'#4ac8ff',drop:()=>lionDrop(),kt:['J 次元穿／長押し 蒼霊斬（ためる間、まわりに青い雷。持ち続けると完全体に変身）','Q 蒼雷集め（雷がコインを集める）'],on:()=>titanOnFX(),
   j:{n:'次元穿',cd:0.9,f:dimLance},sa:{n:'蒼雷集め',d:'雷がコインを集める',cd:3,f:()=>auCoins()},a2:{n:'断界剣',cd:5,f:dimSword}},
@@ -1024,13 +1024,62 @@ function onKill(p){
  hitStop=Math.max(hitStop,0.055);shake=Math.max(shake,0.28);ringFX(p.x,p.y+0.6,p.z);waveFX(p,0.7,0.2,0.35);flashL(p,CH.col.eye,3.5,0.25);burst(v(p.x,p.y+0.6,p.z),12,10,2,0.22);
  if(combo>=2){const el=$('combo');$('comboN').textContent=combo;el.classList.add('on');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 }
+// ヨミの必殺技：天刻時計。黒と金の天文時計が、ローマ数字の輪→歯車→金のリボン→時空の歪み→大時計の門→針の装着の順に組み上がり、針がはまった瞬間に周りの敵を裁く（地面の衝撃波と白い光は出さない）
+let YK=null;
+function ykBuild(){const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},eoc=t=>1-Math.pow(1-cl(t),3),eox=t=>t>=1?1:1-Math.pow(2,-10*cl(t)),lp=(a,b,t)=>a+(b-a)*t;
+ const M=(c,m,r,e=0)=>new THREE.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,emissive:lin(c),emissiveIntensity:e}),gP=M('#d4af37',0.8,0.28,0.16),gB=M('#c29b38',0.75,0.38,0.12),gC=M('#e6d298',0.8,0.25,0.14),oM=M('#141418',0.35,0.6),oS=M('#0c0c10',0.55,0.38);
+ const tex=(pr,se,ir,bk,fs)=>{const S=1024,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),cx=S/2,oR=S*0.48,iR=S*ir,tR=(oR+iR)/2;x.fillStyle=bk;x.beginPath();x.arc(cx,cx,oR,0,6.2832);x.arc(cx,cx,iR,0,6.2832,true);x.fill();
+  [oR,oR*0.975,iR*1.03,iR].forEach((r,i)=>{x.beginPath();x.arc(cx,cx,r,0,6.2832);x.strokeStyle=i%3?se:pr;x.lineWidth=S*(i%3?0.0035:0.007);x.stroke()});
+  for(let i=0;i<60;i++){const a=i/60*6.2832-1.5708,hr=i%5==0,r1=oR*(hr?0.915:0.95),r2=oR*0.975;x.beginPath();x.moveTo(cx+Math.cos(a)*r1,cx+Math.sin(a)*r1);x.lineTo(cx+Math.cos(a)*r2,cx+Math.sin(a)*r2);x.strokeStyle=hr?pr:se;x.lineWidth=S*(hr?0.006:0.003);x.stroke()}
+  const N=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];x.fillStyle=pr;x.font='700 '+Math.floor(S*fs)+'px Georgia,"Times New Roman",serif';x.textAlign='center';x.textBaseline='middle';for(let i=0;i<12;i++){const a=i/12*6.2832-1.5708;x.save();x.translate(cx+Math.cos(a)*tR,cx+Math.sin(a)*tR);x.rotate(a+1.5708);x.fillText(N[i],0,0);x.restore()}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+ const T1=tex('#e6c975','#967625',0.34,'rgba(11,11,14,0.86)',0.058),T2=tex('#c9a441','#7a5f1d',0.38,'rgba(15,15,19,0.72)',0.05);
+ const gear=(oR,iR,n,th,sp,m)=>{const s=new THREE.Shape(),st=6.2832/n,bR=oR-oR*0.11;for(let i=0;i<n;i++){const a0=i*st,P=[[a0,bR],[a0+st*0.18,bR],[a0+st*0.32,oR],[a0+st*0.62,oR],[a0+st*0.76,bR]];P.forEach(([a,r],j)=>{const X=Math.cos(a)*r,Y=Math.sin(a)*r;if(i==0&&j==0)s.moveTo(X,Y);else s.lineTo(X,Y)})}s.closePath();
+  const hI=iR*1.15,hO=bR*0.82;if(sp>0&&hO>hI+0.25){const sa=6.2832/sp;for(let k=0;k<sp;k++){const a0=k*sa+sa*0.14,a1=(k+1)*sa-sa*0.14,ho=new THREE.Path();for(let j=0;j<=8;j++){const a=a0+(a1-a0)*j/8;j?ho.lineTo(Math.cos(a)*hO,Math.sin(a)*hO):ho.moveTo(Math.cos(a)*hO,Math.sin(a)*hO)}for(let j=8;j>=0;j--){const a=a0+(a1-a0)*j/8;ho.lineTo(Math.cos(a)*hI,Math.sin(a)*hI)}ho.closePath();s.holes.push(ho)}}
+  const ch=new THREE.Path();ch.absarc(0,0,iR*0.52,0,6.2832,true);s.holes.push(ch);const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelThickness:th*0.14,bevelSize:Math.min(0.06,oR*0.015),bevelSegments:1,curveSegments:6});g.center();return new THREE.Mesh(g,m)};
+ const root=new THREE.Group();root.visible=false;scene.add(root);const W=new THREE.Group();root.add(W);
+ // 1 ローマ数字の輪
+ const RG=[[[0,0.5,0],[-1.5708,0,0],22,0.03,0.02],[[-11.5,8.5,-6],[0.18,0.45,0],9.8,0.11,0.07],[[12,9.2,-7.5],[-0.14,-0.5,0.08],10.6,-0.09,0.11],[[-16,13.5,-13],[0.1,0.35,0],12,-0.07,0.15],[[16,13,-13],[0.1,-0.35,0],11.4,0.08,0.19]].map(([p,r,s,sp,d],i)=>{const m=new THREE.MeshStandardMaterial({map:i%2?T2:T1,transparent:true,opacity:0,side:2,metalness:0.6,roughness:0.4,depthWrite:false});const me=new THREE.Mesh(new THREE.PlaneGeometry(s,s),m);me.position.set(...p);me.rotation.set(...r);W.add(me);return{me,m,r,sp,d,fl:i==0}});
+ // 2 歯車
+ const GS=[[-8,6.2,-5.5,3.1,0.9,18,6,gP,0.32,[0.08,0.28,0]],[8.4,7,-6.2,3.6,1,22,6,oM,-0.25,[0.05,-0.32,0]],[-4.2,10.6,-8.5,2.3,0.65,14,5,gC,-0.45,[0.1,0.14,0]],[4.6,11.4,-8.8,2.6,0.75,16,5,gB,0.38,[-0.08,-0.18,0]],[-11.5,4.2,-2.5,2,0.6,12,4,oS,0.5,[0.18,0.52,0]],[11.8,4.8,-2.8,2.2,0.65,14,4,gB,-0.42,[0.18,-0.52,0]]].map((q,i)=>{const me=gear(q[3],q[4],q[5],0.36,q[6],q[7]);me.rotation.set(...q[9]);W.add(me);return{me,q,d:0.2+i*0.035}});
+ // 3 金と黒のリボン
+ const RB=[[13.5,5.5,3.1,2.1,3,0,0.11,gP],[15.8,8.2,3.9,1.7,2,1.8,0.1,oM],[11.4,3.8,2.2,1.5,4,3.1,0.085,gB],[18,11,4.3,2.2,3,4.4,0.095,gC]].map(([rd,ht,aY,aR,fq,ph,tb,m],i)=>{const P=[];for(let j=0;j<=120;j++){const a=j/120*6.2832,r=rd+Math.sin(a*fq+ph)*aR;P.push(new THREE.Vector3(Math.cos(a)*r,ht+Math.cos(a*(fq-0.5)+ph)*aY,Math.sin(a)*r-2))}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,true),160,tb*1.5,6,true),me=new THREE.Mesh(g,m);W.add(me);return{me,g,n:g.index.count,d:0.34+i*0.045}});
+ // 4 時空の歪み
+ const DG=new THREE.Group();DG.position.set(0,11.8,-14.2);W.add(DG);const RP=Array.from({length:6},(_,i)=>{const me=new THREE.Mesh(new THREE.TorusGeometry(2.6+i*0.95,i%2?0.06:0.09,8,72),i%2?gB:oS);DG.add(me);return{me,ph:i*0.85,sp:(i%2?-1:1)*(0.28+i*0.05)}});
+ const core=new THREE.Mesh(new THREE.CircleGeometry(2.2,48),new THREE.MeshStandardMaterial({color:lin('#040405'),metalness:0.9,roughness:0.15,side:2}));DG.add(core);
+ // 5 大時計の門
+ const PG=new THREE.Group();PG.position.set(0,11.8,-14.5);W.add(PG);PG.add(new THREE.Mesh(new THREE.TorusGeometry(11.6,0.56,12,96),gP),new THREE.Mesh(new THREE.TorusGeometry(10.7,0.68,10,96),oM),new THREE.Mesh(new THREE.TorusGeometry(9.8,0.22,8,96),gB));
+ const dial=(t,s,z)=>{const me=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshStandardMaterial({map:t,transparent:true,side:2,metalness:0.6,roughness:0.4}));me.position.z=z;PG.add(me);return me},dO=dial(T1,21.4,0.22),dI=dial(T2,14.5,0.44);
+ const pg1=gear(9.2,2.8,32,0.45,8,gB),pg2=gear(6.4,1.9,24,0.42,6,oM),pg3=gear(4.1,1.3,16,0.32,5,gC);pg1.position.z=-0.32;pg2.position.z=0.08;pg3.position.z=0.55;PG.add(pg1,pg2,pg3);
+ for(const s of [-1,1]){const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.28,16,10),oS);pl.position.set(s*12.2,-2,-0.5);PG.add(pl)}
+ // 6 時計の針
+ const hand=(L,ws,m,im)=>{const g=new THREE.Group(),s=new THREE.Shape(),w=0.42*ws;s.moveTo(0,-L*0.18);s.quadraticCurveTo(w*1.4,-L*0.06,w*0.85,0);s.quadraticCurveTo(w*1.5,L*0.18,w*0.62,L*0.42);s.lineTo(w*0.42,L*0.72);s.lineTo(w*1.25,L*0.82);s.lineTo(w*0.28,L*0.9);s.lineTo(0,L);s.lineTo(-w*0.28,L*0.9);s.lineTo(-w*1.25,L*0.82);s.lineTo(-w*0.42,L*0.72);s.lineTo(-w*0.62,L*0.42);s.quadraticCurveTo(-w*1.5,L*0.18,-w*0.85,0);s.quadraticCurveTo(-w*1.4,-L*0.06,0,-L*0.18);
+  const a=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.22,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.04,bevelSegments:1}),m);a.position.z=-0.11;const b=new THREE.Mesh(new THREE.BoxGeometry(w*0.28,L*0.62,0.28),im);b.position.set(0,L*0.36,0.04);g.add(a,b);return g};
+ const HA=new THREE.Group();HA.position.set(0,11.8,-13.1);W.add(HA);const hP=new THREE.Group(),mP=new THREE.Group();hP.add(hand(6.2,1.15,gB,oM));mP.add(hand(9.4,0.85,gP,oS));mP.position.z=0.36;HA.add(hP,mP);
+ const cap=new THREE.Group();cap.position.z=0.65;const c1=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.16,10,40),gP),c2=new THREE.Mesh(new THREE.CylinderGeometry(0.82,0.92,0.42,28),oM),c3=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.42,0.62,20),gC);c2.rotation.x=c3.rotation.x=1.5708;c3.position.z=0.14;cap.add(c1,c2,c3);HA.add(cap);
+ const upd=(p,t)=>{for(const r of RG){const a=eoc(ss(r.d,r.d+0.16,p));r.m.opacity=a*(r.fl?0.92:0.96);r.me.scale.setScalar(0.7+0.3*a);r.me.visible=a>0.01;if(r.fl)r.me.rotation.z=t*r.sp;else r.me.rotation.set(r.r[0],r.r[1],r.r[2]+t*r.sp)}
+  for(const g of GS){const a=eox(ss(g.d,g.d+0.18,p));g.me.visible=a>0.01;g.me.position.set(g.q[0],lp(-7,g.q[1],a),g.q[2]);g.me.scale.setScalar(0.35+0.65*a);g.me.rotation.z=t*g.q[8]*2}
+  for(const r of RB){const a=eoc(ss(r.d,r.d+0.22,p));r.g.setDrawRange(0,Math.floor(r.n*a/3)*3);r.me.visible=a>0.005}
+  const dp=eoc(ss(0.46,0.64,p));core.visible=dp>0.01;core.scale.setScalar(Math.max(0.01,dp));RP.forEach((r,i)=>{const a=eoc(ss(0.46+i*0.025,0.62+i*0.025,p));r.me.visible=a>0.01;r.me.scale.setScalar(Math.max(0.01,a*(1+Math.sin(t*1.8+r.ph)*0.04)));r.me.rotation.set(Math.sin(t*0.7+r.ph)*0.22,Math.cos(t*0.6+r.ph)*0.22,t*r.sp)});
+  const pp=eox(ss(0.54,0.76,p));PG.visible=pp>0.01;PG.scale.setScalar(0.25+0.75*pp);PG.position.y=lp(2,11.8,pp);pg1.rotation.z=t*0.3;pg2.rotation.z=-t*0.45;pg3.rotation.z=t*0.7;dO.rotation.z=-t*0.08;dI.rotation.z=t*0.14;
+  const ap=eox(ss(0.74,0.84,p));HA.visible=p>0.735;HA.position.z=-13.1+lp(12,0,ap);HA.scale.setScalar(lp(0.65,1,ap));cap.position.z=lp(4.5,0.65,eoc(ss(0.8,0.85,p)));const sp=ss(0.84,1,p),se=sp*sp*(3-2*sp);mP.rotation.z=-(se*6.2832*2+Math.max(0,p-0.84)*3);hP.rotation.z=-(0.628+se*1.5708*2)};
+ return{root,upd}}
+function ykClock(){if(!YK)YK=ykBuild();const D=5.2,S=0.36,d=v(0,0,0);cam.getWorldDirection(d);d.y=0;if(d.lengthSq()<1e-4)d.set(Math.sin(P.face),0,Math.cos(P.face));d.normalize();
+ const c=v(P.pos.x+d.x*5,0,P.pos.z+d.z*5);c.y=floorY(c.x,c.z,P.pos.y+2);const Y=YK.root;Y.position.copy(c);Y.rotation.y=Math.atan2(-d.x,-d.z);Y.scale.setScalar(S);Y.visible=true;YK.upd(0,0);
+ const hc=v(c.x+d.x*14.5*S,c.y+11.8*S,c.z+d.z*14.5*S);P.blinkInv=Math.max(P.blinkInv,D+0.6);Object.assign(TS,{t:D*0.84+0.4,r:17,x:c.x,y:c.y,z:c.z});sfx('phase');sfx('warp');impact('#05060c',0.8);chroma=Math.max(chroma,0.6);
+ let hit=0,tk=0;tfx(new THREE.Object3D(),D+0.7,(o,k,dt)=>{const t=k*(D+0.7),p=Math.min(1,t/D);YK.upd(p,t);if(t-tk>=0.45&&p<0.84){tk+=0.45;sfx('charge')}
+  if(p>0.2&&p<0.7&&rnd()<0.5){const a=rnd()*6.28,r=4+rnd()*4;spawn(c.x+Math.cos(a)*r,c.y+rnd()*4,c.z+Math.sin(a)*r,0,0.8,0,0.9,0.18,0.04,CS_MONO||9)}
+  if(!hit&&p>=0.84){hit=1;TS.t=0;sfx('boom');sfx('thud');sfx('zap');shake=Math.max(shake,0.6);hitStop=Math.max(hitStop,0.1);a2Hit(c.x,c.y,c.z,15,10,6);if(boss&&boss.state!=='dead'&&nBoss(c,15))a2Hit(boss.p.x,boss.p.y,boss.p.z,3,10,6);
+   sparkFX(hc,'#f0d27a',28,22);for(let i=0;i<12;i++){const a=i/12*6.2832;boltFX(hc.x,hc.y,hc.z,hc.x+Math.cos(a)*6*Math.abs(d.z)+0,hc.y+Math.sin(a)*6,hc.z+Math.cos(a)*6*Math.abs(d.x),i%2?'#f0d27a':'#8a6a2a',0.25,0.7,0.4)}}
+  if(t>D){const e=1-(t-D)/0.7;Y.scale.setScalar(S*Math.max(0.01,e));Y.rotation.y+=dt*(1-e)*2}
+  if(k>=0.999||state!=='play'){Y.visible=false}})}
 function activateSpecial(){
  if(state!=='play'||P.spT>0||P.sp<1)return;
  P.sp=0;P.spT=CH.spDur;if(CH.sp)setAbility(CH.sp);
- sfx('mode');sfx('boom');hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);toast(CH.spName+'！');
- ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9);
+ sfx('mode');sfx('boom');toast(CH.spName+'！');if(CH===CHS[0]){hitStop=0.2;shake=0.4}else{hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);
+ ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9)}
  CH.on();
- for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
+ if(CH!==CHS[0])for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z)<5)killEnemy(e);
 }
 function endSpecial(){P.spT=0;if(!CH.sp)return;ghostFX(CH.end,0.6);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,2);if(CH.sp)setAbility(CH.main);sfx('soulOff')}
