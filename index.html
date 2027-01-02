@@ -1661,16 +1661,16 @@ var yBlade=null;const yGlow=new THREE.MeshBasicMaterial({color:lin('#ffcf6a').mu
   const dM=t=>new THREE.MeshStandardMaterial({map:t,transparent:true,side:2,metalness:0.6,roughness:0.4,emissive:lin('#5a4010'),emissiveMap:t,emissiveIntensity:2.4,depthWrite:false});
   const MM=[gP,gC,gP,dM(T2),gC,gB],AD={transparent:true,blending:THREE.AdditiveBlending,depthWrite:false};
   YX.pc=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(GG[i%6],i%6===5&&i%4===1?oM:MM[i%6]);m.castShadow=false;c.add(m);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:lin('#ffd070'),opacity:0.7,...AD}));s.scale.setScalar(0.55);c.add(s);
-   const A=i/26*6.2832,rr=i%6===5?1.05:i%2?0.82:0.62;YX.pc.push({m,s,a:i*2.4,r:1.0+(i%3)*0.35,y:0.2+((i*0.37)%1)*2.2,sx:Math.sin(A)*rr,sy:1.2+Math.cos(A)*rr,sr:-A,v:new THREE.Vector3(),rt:new THREE.Euler()})}
+   const A=i/26*6.2832,rr=i%6===5?1.05:i%2?0.82:0.62;const h=k=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};YX.pc.push({m,s,a:i*2.4,r:1.15+h(1)*1.2,y:0.25+h(2)*2.1,w:(0.25+h(3)*0.7)*(h(4)<0.5?-1:1),inc:(h(5)-0.5)*0.9,bf:0.6+h(6)*1.2,ba:0.12+h(7)*0.25,rs:[(h(8)-0.5)*3,(h(9)-0.5)*3,(h(10)-0.5)*3],sx:Math.sin(A)*rr,sy:1.2+Math.cos(A)*rr,sr:-A,v:new THREE.Vector3(),rt:new THREE.Euler()})}
   const D=YX.dd=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),dM(T1));D.position.set(0,1.2,-0.6);c.add(D);
   const R=YX.dr=new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.2),new THREE.MeshBasicMaterial({map:RT,opacity:0.45,side:2,...AD}));R.position.set(0,1.2,-0.65);c.add(R);
   const SL=YX.dl2=[];for(let k=0;k<10;k++){const s=new THREE.Mesh(new THREE.PlaneGeometry(0.05,1.2),new THREE.MeshBasicMaterial({color:lin('#ffd070'),opacity:0.3,side:2,...AD})),a=k/10*6.2832;s.position.set(Math.cos(a)*1.6,1.2,Math.sin(a)*1.6);s.rotation.set(0,-a,0.9);c.add(s);SL.push(s)}
   const MN=60,mg=new THREE.BufferGeometry(),MA=new Float32Array(MN*3),MS=[];for(let i=0;i<MN;i++)MS.push([Math.random()*6.28,0.8+Math.random()*1.0,0.1+Math.random()*2.2,Math.random()]);mg.setAttribute('position',new THREE.BufferAttribute(MA,3));const MO=new THREE.Points(mg,new THREE.PointsMaterial({map:GT,size:0.16,color:lin('#ffd86a'),...AD}));MO.frustumCulled=false;c.add(MO);
-  YX.sa=0;YX.so=0;YX.asm=1;YX.skU=(o)=>{const dt=clamp(o-YX.so,0,0.05),e=YXG-YX.gt,sw=YX.sw<0.4||YX.sp>0||(YK&&YK.on),k=cl(e/0.7),b=1-Math.pow(1-k,3),q=Math.min(1,YX.k);YX.so=o;YX.sa+=dt*(0.3+(sw?1.6:0));
+  YX.sa=0;YX.so=0;YX.asm=1;YX.skU=(o)=>{const dt=clamp(o-YX.so,0,0.05),e=YXG-YX.gt,sw=YX.sw<0.35||YX.sp>0||(YK&&YK.on),k=cl(e/0.7),b=1-Math.pow(1-k,3),q=Math.min(1,YX.k);YX.so=o;YX.sa+=dt*(0.3+(sw?1.6:0));
    X.position.copy(hero.position);X.rotation.y=hero.rotation.y;X.scale.setScalar(Math.max(0.01,hero.scale.x*0.78*q));
-   const tg=e<1.3||sw?1:0;YX.asm+=(tg-YX.asm)*Math.min(1,dt*(tg?9:2.5));const w=YX.asm*YX.asm*(3-2*YX.asm),fly=1+2.2*(1-b),T=YX.sa;
-   for(let i=0;i<26;i++){const p=YX.pc[i],a=p.a+T,fx=Math.cos(a)*p.r*fly,fz=Math.sin(a)*p.r*fly,fy=p.y+Math.sin(o+i)*0.1;p.m.position.set(fx+(p.sx-fx)*w,fy+(p.sy-fy)*w,fz+(-0.5-fz)*w);
-    const rx=o*0.5+i,ry=o*0.3+i*2,rz=o*0.4;p.m.rotation.set(rx*(1-w),ry*(1-w),rz*(1-w)+(p.sr+(i%6===2?0:T*(i%2?2:-2)))*w);p.m.scale.setScalar(0.3+0.7*b);p.s.position.copy(p.m.position);p.s.material.opacity=(0.45+0.4*w)*b}
+   const tg=e<1.3||sw?1:0;YX.asm+=(tg-YX.asm)*Math.min(1,dt*(tg?10:4.5));const w=YX.asm*YX.asm*(3-2*YX.asm),T=YX.sa,pop=tg?0:w*(1-w)*3.2;
+   for(let i=0;i<26;i++){const p=YX.pc[i],a=p.a+o*p.w,rr=p.r*(1+2.2*(1-b)+pop)*(1+0.12*Math.sin(o*0.7+i)),fx=Math.cos(a)*rr,fz=Math.sin(a)*rr,fy=p.y+Math.sin(a)*rr*p.inc+Math.sin(o*p.bf+i)*p.ba;p.m.position.set(fx+(p.sx-fx)*w,fy+(p.sy-fy)*w,fz+(-0.5-fz)*w);
+    const rx=o*p.rs[0]+i,ry=o*p.rs[1]+i*2,rz=o*p.rs[2];p.m.rotation.set(rx*(1-w),ry*(1-w),rz*(1-w)+(p.sr+(i%6===2?0:T*(i%2?2:-2)))*w);p.m.scale.setScalar(0.3+0.7*b);p.s.position.copy(p.m.position);p.s.material.opacity=(0.45+0.4*w)*b}
    D.rotation.z=T*0.5;D.material.opacity=(0.22+0.78*w)*b;D.scale.setScalar(0.7+0.3*w+0.4*(1-b));R.rotation.z=-T*0.3;R.material.opacity=(0.18+0.42*w)*b;R.scale.setScalar(0.8+0.35*w);
    for(const s of SL)s.material.opacity=0.3*(1-w)*b;
    for(let i=0;i<MN;i++){const m=MS[i],a=m[0]+o*0.5;MA[i*3]=Math.cos(a)*m[1];MA[i*3+1]=m[2]+((o*0.4+m[3]*3)%1)*0.6;MA[i*3+2]=Math.sin(a)*m[1]}mg.attributes.position.needsUpdate=true}}
