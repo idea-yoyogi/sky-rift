@@ -266,7 +266,7 @@ button.go{position:relative;color:#3a0c04;text-shadow:0 1px 0 #fff6;background:l
  <span><b>ステージ2 雷雲の空中要塞</b>：丸い印に雷が落ちる（敵にも当たる）。光る床は点滅のあと放電する。突風で横に流される。光の柱に入ると空へ舞い上がる。ボスは雷鎧王ヴォルグ</span>
  <span><b>成長</b>：コイン25枚ごとにレベルアップ、3枚の強化カードから1つ選ぶ。宝箱はレア強化</span>
  <span><b>バトルエリア</b>：赤い結界の中は敵を全滅させるまで出られない。中ボスも出現</span>
- <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは天刻時計（黒と金の天文時計を呼び、時を止めて周りの敵をまとめて裁く）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトは超巨大な嵐の玉を投げつける「天嵐大玉」。ボタンを長押しすると、超必殺技「緋炎天衣」に15秒間変身（無敵。J 緋閃／長押し 九連・緋旋玉）。変身の残り時間は、キャラの絵のまわりの輪と数字で表示</span>
+ <span><b>必殺技</b>：E・L。敵を倒してゲージをためると11秒間変身（無敵）。ヨミは時空武神（J 大太刀の三連斬り／長押し 天断）、アーサーは蒼き巨神（J 巨神の三連斬り。斬撃が前へ飛ぶ／長押し 蒼天斬）、ヒスイは大不死鳥（J 炎の翼の三連撃／長押し 蒼炎鳳）、ソウガは大龍王（J 龍尾の三連撃／長押し 滅焔の息吹。ひとりでに雷が落ちる）、シナトは超巨大な嵐の玉を投げつける「天嵐大玉」。ボタンを長押しすると、超必殺技「緋炎天衣」に15秒間変身（無敵。J 緋閃／長押し 九連・緋旋玉）。変身の残り時間は、キャラの絵のまわりの輪と数字で表示</span>
  <span><b>回避／ドスン</b>：K・Shift。地上なら回避（出だしは無敵）、空中なら急降下。敵が光った直後にギリギリで回避すると「ジャスト回避」になり、約2秒間、敵だけが遅くなって攻撃力が上がる</span>
  <span><b>戦い方ランク</b>：ちがう技をつなぐほどD→SSSへ上がり、スコアと必殺技ゲージが増える。同じ技ばかりだと上がりにくく、ダメージを受けると下がる</span>
  <span><b>竜晶</b>：コースに3つ隠れている。光る竜珠を取ると必殺技ゲージが満タンになる</span>
@@ -298,7 +298,7 @@ const save=()=>{try{localStorage.setItem('skyrift',JSON.stringify(st))}catch(e){
 let MAXH=4;const PUFFS=4;
 const ABH={seisho:'J 星光弾／長押し 七環の裁き。Q 星翼の舞、H 星の守り',seikan:'J 流星駆け／長押し 七星光陣。Q 天球の闇、H 天墜',star:'J 星光弾／長押し 七環の裁き（さらに長押しで星晶竜）',seishin:'J 流星群／長押し 星神の大光線（空中でジャンプ長押しで飛ぶ）',fox:'J 大太刀の三連斬り／長押し 十文字金閃',warp:'J 時空ねじれ／長押し 蒼雷穿',musha:'J 大太刀の三連斬り／長押し 天断',king:'J 次元穿／長押し 蒼霊斬（持ち続けると完全体）',titan:'J 飛ぶ斬撃の三連斬り／長押し 蒼天斬',bird:'J 炎爪',phoenix:'J 炎の翼の三連撃／長押し 蒼炎鳳',ryu:'J 焔球',ryuou:'J 龍尾の三連撃／長押し 滅焔の息吹',wind:'J 旋風玉／長押し 風刃手裏剣（持ち続けると二段変身）',kinen:'J 金炎の腕／長押し 覇獣玉（持ち続けると陽輪天衣）',hien:'J 緋閃（瞬時に間合いへ）／長押し 九連・緋旋玉',youten:'J 黒棍の三連撃と黒曜珠／長押し 陽輪・覇獣玉手裏剣'};
 // 攻撃は「こうげき・特技・攻撃2」の3つ。必殺技で変身する
-const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',spName:'天刻時計',spDur:6,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>isFox()?foxDrop():timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣（持ち続けると焔鎧竜に変身）'],on:()=>ykClock(),
+const CHS=[{name:'ヨミ',title:'時空竜',main:'warp',sp:'musha',spName:'時空武神',spDur:11,spd:7.8,jump:11.8,hp:5,cs:9,col:{eye:'#e8cf8a'},end:'#ffb040',drop:()=>isFox()?foxDrop():timeDrop(),kt:['J 時空ねじれ／長押し 蒼雷穿','Q 時空手裏剣／長押し 大時空手裏剣（持ち続けると焔鎧竜に変身）'],on:()=>mushaOn(),
   sa:{n:'時空手裏剣',d:'長押しで大時空手裏剣',cd:2.6},a2:{n:'刻止め',cd:8,f:dimStop}},
  {name:'アーサー',title:'聖剣の獅子王',main:'king',sp:'titan',spName:'蒼星の王',spDur:11,spd:7.6,jump:11.8,hp:5,cs:5,col:{eye:'#6ac8ff'},end:'#4ac8ff',drop:()=>lionDrop(),kt:['J 次元穿／長押し 蒼霊斬（ためる間、まわりに青い雷。持ち続けると完全体に変身）','Q 蒼雷集め（雷がコインを集める）'],on:()=>titanOnFX(),
   j:{n:'次元穿',cd:0.9,f:dimLance},sa:{n:'蒼雷集め',d:'雷がコインを集める',cd:3,f:()=>auCoins()},a2:{n:'断界剣',cd:5,f:dimSword}},
@@ -1024,7 +1024,7 @@ function onKill(p){
  hitStop=Math.max(hitStop,0.055);shake=Math.max(shake,0.28);ringFX(p.x,p.y+0.6,p.z);waveFX(p,0.7,0.2,0.35);flashL(p,CH.col.eye,3.5,0.25);burst(v(p.x,p.y+0.6,p.z),12,10,2,0.22);
  if(combo>=2){const el=$('combo');$('comboN').textContent=combo;el.classList.add('on');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 }
-// ヨミの必殺技：天刻時計。黒と金の天文時計が、ローマ数字の輪→歯車→金のリボン→時空の歪み→大時計の門→針の装着の順に組み上がり、針がはまった瞬間に周りの敵を裁く（地面の衝撃波と白い光は出さない）
+// ヨミの刻止め（攻撃2）：天刻時計。黒と金の天文時計が、ローマ数字の輪→歯車→金のリボン→時空の歪み→大時計の門→針の装着の順に組み上がり、針がはまった瞬間に周りの敵を裁き、最後はパーツが四方にはじけ飛ぶ（地面の衝撃波と白い光は出さない）
 let YK=null;
 function ykBuild(){const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},eoc=t=>1-Math.pow(1-cl(t),3),eox=t=>t>=1?1:1-Math.pow(2,-10*cl(t)),lp=(a,b,t)=>a+(b-a)*t;
  const M=(c,m,r,e=0)=>new THREE.MeshStandardMaterial({color:lin(c),metalness:m,roughness:r,emissive:lin(c),emissiveIntensity:e}),gP=M('#d4af37',0.8,0.28,0.16),gB=M('#c29b38',0.75,0.38,0.12),gC=M('#e6d298',0.8,0.25,0.14),oM=M('#141418',0.35,0.6),oS=M('#0c0c10',0.55,0.38);
@@ -1063,23 +1063,28 @@ function ykBuild(){const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl
   const dp=eoc(ss(0.46,0.64,p));core.visible=dp>0.01;core.scale.setScalar(Math.max(0.01,dp));RP.forEach((r,i)=>{const a=eoc(ss(0.46+i*0.025,0.62+i*0.025,p));r.me.visible=a>0.01;r.me.scale.setScalar(Math.max(0.01,a*(1+Math.sin(t*1.8+r.ph)*0.04)));r.me.rotation.set(Math.sin(t*0.7+r.ph)*0.22,Math.cos(t*0.6+r.ph)*0.22,t*r.sp)});
   const pp=eox(ss(0.54,0.76,p));PG.visible=pp>0.01;PG.scale.setScalar(0.25+0.75*pp);PG.position.y=lp(2,11.8,pp);pg1.rotation.z=t*0.3;pg2.rotation.z=-t*0.45;pg3.rotation.z=t*0.7;dO.rotation.z=-t*0.08;dI.rotation.z=t*0.14;
   const ap=eox(ss(0.74,0.84,p));HA.visible=p>0.735;HA.position.z=-13.1+lp(12,0,ap);HA.scale.setScalar(lp(0.65,1,ap));cap.position.z=lp(4.5,0.65,eoc(ss(0.8,0.85,p)));const sp=ss(0.84,1,p),se=sp*sp*(3-2*sp);mP.rotation.z=-(se*6.2832*2+Math.max(0,p-0.84)*3);hP.rotation.z=-(0.628+se*1.5708*2)};
- return{root,upd}}
-function ykClock(){if(!YK)YK=ykBuild();const D=5.2,S=0.36,d=v(0,0,0);cam.getWorldDirection(d);d.y=0;if(d.lengthSq()<1e-4)d.set(Math.sin(P.face),0,Math.cos(P.face));d.normalize();
- const c=v(P.pos.x+d.x*5,0,P.pos.z+d.z*5);c.y=floorY(c.x,c.z,P.pos.y+2);const Y=YK.root;Y.position.copy(c);Y.rotation.y=Math.atan2(-d.x,-d.z);Y.scale.setScalar(S);Y.visible=true;YK.upd(0,0);
- const hc=v(c.x+d.x*14.5*S,c.y+11.8*S,c.z+d.z*14.5*S);P.blinkInv=Math.max(P.blinkInv,D+0.6);Object.assign(TS,{t:D*0.84+0.4,r:17,x:c.x,y:c.y,z:c.z});sfx('phase');sfx('warp');impact('#05060c',0.8);chroma=Math.max(chroma,0.6);
- let hit=0,tk=0;tfx(new THREE.Object3D(),D+0.7,(o,k,dt)=>{const t=k*(D+0.7),p=Math.min(1,t/D);YK.upd(p,t);if(t-tk>=0.45&&p<0.84){tk+=0.45;sfx('charge')}
-  if(p>0.2&&p<0.7&&rnd()<0.5){const a=rnd()*6.28,r=4+rnd()*4;spawn(c.x+Math.cos(a)*r,c.y+rnd()*4,c.z+Math.sin(a)*r,0,0.8,0,0.9,0.18,0.04,CS_MONO||9)}
-  if(!hit&&p>=0.84){hit=1;TS.t=0;sfx('boom');sfx('thud');sfx('zap');shake=Math.max(shake,0.6);hitStop=Math.max(hitStop,0.1);a2Hit(c.x,c.y,c.z,15,10,6);if(boss&&boss.state!=='dead'&&nBoss(c,15))a2Hit(boss.p.x,boss.p.y,boss.p.z,3,10,6);
-   sparkFX(hc,'#f0d27a',28,22);for(let i=0;i<12;i++){const a=i/12*6.2832;boltFX(hc.x,hc.y,hc.z,hc.x+Math.cos(a)*6*Math.abs(d.z)+0,hc.y+Math.sin(a)*6,hc.z+Math.cos(a)*6*Math.abs(d.x),i%2?'#f0d27a':'#8a6a2a',0.25,0.7,0.4)}}
-  if(t>D){const e=1-(t-D)/0.7;Y.scale.setScalar(S*Math.max(0.01,e));Y.rotation.y+=dt*(1-e)*2}
-  if(k>=0.999||state!=='play'){Y.visible=false}})}
+ const parts=[...RG.map(r=>r.me),...GS.map(g=>g.me),...RB.map(r=>r.me),...RP.map(r=>r.me),core,...PG.children,hP,mP,cap];for(const o of parts)o.userData.b=[o.position.clone(),o.rotation.clone(),o.scale.clone()];
+ return{root,upd,parts,PG,DG,HA}}
+function ykClock(fx,fz,G=1){if(!YK)YK=ykBuild();if(YK.on)YK.stop();const D=4.2,S=0.36*Math.min(1.25,G),d=v(0,0,0);cam.getWorldDirection(d);d.y=0;if(d.lengthSq()<1e-4)d.set(Math.sin(P.face),0,Math.cos(P.face));d.normalize();
+ for(const o of YK.parts){const [p,r,s]=o.userData.b;o.position.copy(p);o.rotation.copy(r);o.scale.copy(s)}
+ const c=v(P.pos.x+d.x*5,0,P.pos.z+d.z*5);c.y=floorY(c.x,c.z,P.pos.y+2);const Y=YK.root,RR=11*G*UP.rng;Y.position.copy(c);Y.rotation.y=Math.atan2(-d.x,-d.z);Y.scale.setScalar(S);Y.visible=true;YK.upd(0,0);
+ const hc=v(c.x+d.x*14.5*S,c.y+11.8*S,c.z+d.z*14.5*S);Object.assign(TS,{t:D+0.2,r:RR+4,x:c.x,y:c.y,z:c.z});sfx('phase');sfx('warp');impact('#05060c',0.7);chroma=Math.max(chroma,0.6);
+ let hit=0,tk=0,bu=null,dead=false;YK.on=true;YK.stop=()=>{dead=true;Y.visible=false;YK.on=false};
+ tfx(new THREE.Object3D(),D+1.3,(o,k,dt)=>{if(dead)return;const t=k*(D+1.3),p=Math.min(1,t/D);if(!bu)YK.upd(p,t);if(t-tk>=0.45&&p<0.84){tk+=0.45;sfx('charge')}
+  if(p>0.2&&p<0.7&&rnd()<0.5){const a=rnd()*6.28,r=4+rnd()*4;spawn(c.x+Math.cos(a)*r,c.y+rnd()*4,c.z+Math.sin(a)*r,0,0.8,0,0.9,0.18,0.04,CS_MONO)}
+  if(!hit&&p>=0.84){hit=1;sfx('boom');sfx('thud');sfx('zap');shake=Math.max(shake,0.5);hitStop=Math.max(hitStop,0.08);a2Hit(c.x,c.y,c.z,RR/UP.rng,10,2);if(nBoss(c,RR))a2Hit(boss.p.x,boss.p.y,boss.p.z,3,10,2);sparkFX(hc,'#f0d27a',24,20)}
+  // 最後：パーツが四方にはじけ飛ぶ
+  if(!bu&&t>=D){TS.t=0;bu=YK.parts.map(q=>{let x=q.position.x,y=q.position.y-6,z=q.position.z+6;if(q.parent===YK.PG||q.parent===YK.DG||q.parent===YK.HA){const a=rnd()*6.283;x=Math.cos(a);y=Math.sin(a);z=0.4+rnd()*0.8}const l=Math.hypot(x,y,z)||1,sp=22+rnd()*22;return[q,v(x/l*sp+(rnd()-0.5)*8,y/l*sp+6+rnd()*8,z/l*sp+(rnd()-0.5)*8),v((rnd()-0.5)*9,(rnd()-0.5)*9,(rnd()-0.5)*9),q.scale.x]});
+   sfx('break');sfx('boom');shake=Math.max(shake,0.45);sparkFX(hc,'#f0d27a',30,26);for(let i=0;i<30;i++){const a=rnd()*6.28,e=rnd()*1.2;spawn(hc.x,hc.y,hc.z,Math.cos(a)*Math.cos(e)*14,Math.sin(e)*10,Math.sin(a)*Math.cos(e)*14,0.8,0.35,0.05,i%3?CS_MONO:2,-6)}}
+  if(bu){const u=(t-D)/1.3;for(const [q,vl,w,s0] of bu){vl.y-=30*dt;q.position.addScaledVector(vl,dt);q.rotation.x+=w.x*dt;q.rotation.y+=w.y*dt;q.rotation.z+=w.z*dt;q.scale.setScalar(s0*Math.max(0.01,u<0.55?1:1-(u-0.55)/0.45))}}
+  if(k>=0.999||state!=='play')YK.stop()})}
 function activateSpecial(){
  if(state!=='play'||P.spT>0||P.sp<1)return;
  P.sp=0;P.spT=CH.spDur;if(CH.sp)setAbility(CH.sp);
- sfx('mode');sfx('boom');toast(CH.spName+'！');if(CH===CHS[0]){hitStop=0.2;shake=0.4}else{hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);
- ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9)}
+ sfx('mode');sfx('boom');hitStop=0.5;fovKick=1;shake=0.9;wflash(0.9);toast(CH.spName+'！');
+ ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,3);waveFX(P.pos,2.4,0.7,0.9);radial=1.2;chroma=1.2;flashL(P.pos,CH.col.eye,9,0.9);
  CH.on();
- if(CH!==CHS[0])for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
+ for(let i=0;i<60;i++){const a2=i/60*Math.PI*2;spawn(P.pos.x,P.pos.y+0.4,P.pos.z,Math.cos(a2)*12,2+rnd()*4,Math.sin(a2)*12,0.7,0.8,1.6,CH.cs)}
  for(const e of enemies)if(e.alive&&Math.hypot(e.p.x-P.pos.x,e.p.z-P.pos.z)<5)killEnemy(e);
 }
 function endSpecial(){P.spT=0;if(!CH.sp)return;ghostFX(CH.end,0.6);ringFX(P.pos.x,P.pos.y+0.8,P.pos.z,2);if(CH.sp)setAbility(CH.main);sfx('soulOff')}
@@ -2138,16 +2143,7 @@ const hgB=mergeG([[new THREE.ConeGeometry(0.5,0.78,10),mtx(0,0.4,0,Math.PI)],[ne
 // 3秒ごとに、くるりと上下が入れ替わる
 
 
-function dimStop(fx,fz,G){const R=9.5*G*UP.rng,D=2.6,p=v(P.pos.x+fx*3,P.pos.y,P.pos.z+fz*3),g=new THREE.Group(),hg=new THREE.Group(),dome=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({color:lin('#5a78d8'),transparent:true,opacity:0.16,depthWrite:false,side:THREE.BackSide})),ring=new THREE.Mesh(mergeG([[tor(1,0.008),mtx(0,0,0,flatX)],...Array.from({length:60},(_,i)=>{const a=i/60*6.283,L=i%5?0.03:0.08;return[new THREE.BoxGeometry(L,0.01,0.008),mtx(Math.cos(a)*(0.985-L/2),0,Math.sin(a)*(0.985-L/2),0,-a,0)]})]),cgGold);
- hg.add(new THREE.Mesh(hgB,mkBk),new THREE.Mesh(hgW,mkWh),new THREE.Mesh(hgG,cgGold));hg.position.y=4.2;ring.position.y=0.12;g.add(hg,dome,ring);g.position.copy(p);
- Object.assign(TS,{t:D,r:R,x:p.x,y:p.y,z:p.z});sfx('phase');sfx('warp');sfx('thud');impact('#05060c',1);hitStop=Math.max(hitStop,0.12);chroma=Math.max(chroma,1.2);waveFX(p,2.4,0.8,0.7);ringFX(p.x,p.y+0.5,p.z,4);
- for(let i=0;i<50;i++){const a=rnd()*6.28,r=Math.sqrt(rnd())*R;spawn(p.x+Math.cos(a)*r,p.y+0.3+rnd()*3.5,p.z+Math.sin(a)*r,0,0,0,D,0.2,0.16,i%3?CS_MONO:2)}
- let st=0,tk=0;tfx(g,D+0.35,(o,k,dt)=>{const t=k*(D+0.35),e=Math.min(1,t/0.18),c=t>D?1-(t-D)/0.35:1;dome.scale.setScalar(Math.max(0.01,R*e*(t>D?1+(1-c)*0.25:1)));dome.material.opacity=0.16*c;ring.scale.setScalar(Math.max(0.01,R*e*c));ring.rotation.y-=dt*(t>D?14:0.25);hg.scale.setScalar(Math.max(0.01,1.7*e*c));hg.rotation.z=Math.PI*Math.min(1,t/0.25)+(t>D-0.3?Math.PI*Math.min(1,(t-D+0.3)/0.3):0);
-  if(t-tk>=0.5&&t<D){tk+=0.5;sfx('charge')}
-  if(!st&&t>=D-0.02){st=1;TS.t=0;const S=enemies.filter(q=>q.alive&&Math.hypot(q.p.x-p.x,q.p.z-p.z)<R&&Math.abs(q.p.y-p.y)<4),sp=S.slice(0,3).map(q=>v(q.p.x,q.p.y+1,q.p.z));if(nBoss(p,R))sp.unshift(v(boss.p.x+(p.x-boss.p.x)*0.45,boss.p.y+1.5,boss.p.z+(p.z-boss.p.z)*0.45));if(!sp.length)sp.push(v(p.x,p.y+1,p.z));
-   a2Hit(p.x,p.y,p.z,R/UP.rng,4,1.5);sfx('slash');sfx('break');sfx('boom');impact('#ffffff',0.9);hitStop=Math.max(hitStop,0.09);shake=Math.max(shake,0.6);chroma=Math.max(chroma,1.1);waveFX(p,2.4,0.7,0.7);
-   S.slice(0,10).forEach((q,i)=>{for(let j=0;j<2;j++){const a=0.6+j*1.9+rnd()*0.5;slashFX(q.p.x-Math.cos(a)*2.4,q.p.y+0.7-Math.sin(a)*1.6,q.p.z,q.p.x+Math.cos(a)*2.4,q.p.y+0.7+Math.sin(a)*1.6,q.p.z,j?'#f0d27a':'#ffffff',0.9)}sparkFX(v(q.p.x,q.p.y+0.6,q.p.z),'#ffffff',6,16)});
-   for(let i=0;i<40;i++){const a=rnd()*6.28,r=R*(0.3+rnd()*0.6);spawn(p.x+Math.cos(a)*r,p.y+0.5+rnd()*2,p.z+Math.sin(a)*r,Math.cos(a)*9,rnd()*5,Math.sin(a)*9,0.5,0.5,0.05,i%3?CS_MONO:2)}}})}
+function dimStop(fx,fz,G){ykClock(fx,fz,G)}
 // ---- 蒼き巨神：竜角の霊体（天狗の翼・大太刀） ----
 const ugU={uT:{value:0},uR:{value:0},uD:{value:-99},uA:{value:1}};
 const ugVS='attribute vec3 aC;varying vec3 vN,vV,vC,vP;void main(){vC=aC;vN=normalMatrix*normal;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vec4 m=viewMatrix*w;vV=-m.xyz;gl_Position=projectionMatrix*m;}';
